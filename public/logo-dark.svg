@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" fill="none">
+  <rect x="2" y="4" width="48" height="48" rx="12" fill="#0F2744"/>
+  <path d="M12 34C18 22 28 16 40 16C34 21 31 25 38 25C30 29 25 31 21 38C18 35 15 34 12 34Z" fill="#C8962E"/>
+  <path d="M17 39H35" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="60" y="29" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="1.2" fill="#0F2744">EAGLE CABS</text>
+  <text x="61" y="45" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="600" font-size="10.5" letter-spacing="2" fill="#C8962E">FAST • SAFE • RELIABLE</text>
+</svg>

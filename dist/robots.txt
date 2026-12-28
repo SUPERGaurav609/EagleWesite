@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# Update domain before production launch
+Sitemap: https://eaglecabs.in/sitemap.xml
