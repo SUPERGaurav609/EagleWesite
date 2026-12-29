@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import {
   MapPin,
+  Globe,
   Calendar,
   Clock,
   Users,
-  Plane,
   Compass,
   Car,
   CheckCircle2,
@@ -13,6 +13,12 @@ import {
   Tag,
   ArrowRight,
   RotateCcw,
+  LocateFixed,
+  History,
+  User,
+  Mail,
+  Phone,
+  Briefcase,
 } from 'lucide-react';
 import { VEHICLE_CATEGORIES } from '../../constants/schemas';
 import { bookingService } from '../../services/bookingService';
@@ -23,12 +29,18 @@ import { buildBookingWhatsAppPayload, buildBookingEmailPayload } from '../../ser
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { trackAnalyticsEvent } from '../../utils/seoUtils';
 
-const SERVICE_TABS = [
+const SIDEBAR_TABS = [
+  { id: 'outstation', label: 'Outstation', icon: Globe },
+  { id: 'local_taxi', label: 'Local Taxi', icon: Car },
+  { id: 'packages', label: 'Packages', icon: Briefcase },
+];
+
+const FULL_TABS = [
   { id: 'outstation', label: 'Outstation', icon: MapPin },
   { id: 'local_taxi', label: 'Local Taxi', icon: Car },
   { id: 'packages', label: 'Packages', icon: Compass },
   { id: 'local', label: 'Local', icon: Clock },
-  { id: 'airport', label: 'Airport', icon: Plane },
+  { id: 'airport', label: 'Airport', icon: Globe },
 ];
 
 const INITIAL_FORM = {
@@ -51,11 +63,18 @@ const INITIAL_FORM = {
   promoCode: '',
 };
 
-export default function BookingWidget({ preselectedPackageId = '', preselectedCategory = '', prefillRoute = null }) {
+export default function BookingWidget({
+  variant = 'full',
+  preselectedPackageId = '',
+  preselectedCategory = '',
+  prefillRoute = null,
+  externalServiceType = '',
+}) {
+  const isSidebar = variant === 'sidebar';
   const { siteSettings } = useSiteSettings();
   const [form, setForm] = useState({
     ...INITIAL_FORM,
-    serviceType: preselectedPackageId ? 'packages' : 'outstation',
+    serviceType: preselectedPackageId ? 'packages' : isSidebar ? 'local_taxi' : 'outstation',
     packageId: preselectedPackageId || '',
     vehicleCategory: preselectedCategory || 'SEDAN',
   });
@@ -64,6 +83,7 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
   const [estimate, setEstimate] = useState(null);
   const [appliedOffer, setAppliedOffer] = useState(null);
   const [promoError, setPromoError] = useState('');
+  const [showExtras, setShowExtras] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [confirmedBooking, setConfirmedBooking] = useState(null);
@@ -80,11 +100,27 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
       setForm((prev) => ({
         ...prev,
         serviceType: 'outstation',
+        tripSubType: 'one_way',
         pickupLocation: prefillRoute.origin,
         dropLocation: prefillRoute.destination,
       }));
     }
   }, [prefillRoute]);
+
+  useEffect(() => {
+    if (externalServiceType) {
+      setForm((prev) => ({
+        ...prev,
+        serviceType: externalServiceType,
+        tripSubType:
+          externalServiceType === 'airport'
+            ? 'airport_pickup'
+            : externalServiceType === 'outstation'
+              ? 'one_way'
+              : prev.tripSubType,
+      }));
+    }
+  }, [externalServiceType]);
 
   useEffect(() => {
     if (preselectedPackageId) {
@@ -162,7 +198,12 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
     if (!form.pickupLocation.trim()) {
       return setError('Please enter a pickup location.');
     }
-    if (form.serviceType !== 'local' && form.serviceType !== 'local_taxi' && !form.dropLocation.trim() && form.serviceType !== 'packages') {
+    if (
+      form.serviceType !== 'local' &&
+      form.serviceType !== 'local_taxi' &&
+      form.serviceType !== 'packages' &&
+      !form.dropLocation.trim()
+    ) {
       return setError('Please enter a drop location.');
     }
     if (!form.customerName.trim() || !form.customerMobile.trim() || !form.customerEmail.trim()) {
@@ -181,7 +222,6 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
       const created = res.data;
       setConfirmedBooking(created);
 
-      // Build pluggable notification payloads (WhatsApp + Email) & log in Admin Notifications
       const waPayload = buildBookingWhatsAppPayload(created, siteSettings);
       const emailPayload = buildBookingEmailPayload(created, siteSettings);
       await adminService.appendNotificationLog({
@@ -254,144 +294,516 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
   if (confirmedBooking) {
     const waPayload = buildBookingWhatsAppPayload(confirmedBooking, siteSettings);
     return (
-      <div id="booking-widget" className="card-surface overflow-hidden border-2 border-[#C8962E]/30 p-6 sm:p-8">
-        <div className="flex flex-col items-start justify-between gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center">
+      <div
+        id="booking-widget"
+        className={`border-2 border-[#1B4978]/25 bg-white shadow-[0_12px_35px_rgba(15,39,68,0.12)] ${
+          isSidebar ? 'rounded-[5px] p-5' : 'rounded-2xl p-6 sm:p-8'
+        }`}
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
-              <CheckCircle2 className="h-7 w-7" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF3FA] text-[#0F2744]">
+              <CheckCircle2 className="h-6 w-6" />
             </div>
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#1B4978]">
                 Booking Request Received
               </span>
-              <h3 className="font-display text-2xl font-bold text-[#0F2744]">
+              <h3 className="font-display text-lg font-extrabold text-[#0F2744]">
                 Ref: {confirmedBooking.bookingRef}
               </h3>
             </div>
           </div>
           <span
-            className={`rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide ${
+            className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wide ${
               confirmedBooking.paymentStatus === 'paid'
                 ? 'bg-emerald-100 text-emerald-800'
                 : 'bg-amber-100 text-amber-800'
             }`}
           >
-            Payment: {confirmedBooking.paymentStatus}
+            {confirmedBooking.paymentStatus}
           </span>
         </div>
 
-        <div className="mt-6 grid gap-4 rounded-2xl bg-slate-50 p-5 text-sm sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={`mt-4 grid gap-3 rounded-xl bg-slate-50 p-4 text-xs ${
+            isSidebar ? 'grid-cols-1' : 'sm:grid-cols-2 lg:grid-cols-3'
+          }`}
+        >
           <div>
-            <p className="text-xs text-slate-500">Service & Category</p>
+            <p className="text-[11px] text-slate-500">Service & Category</p>
             <p className="font-semibold text-slate-900">
               {confirmedBooking.serviceType.toUpperCase()} • {confirmedBooking.vehicleCategory}
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-500">Route</p>
+            <p className="text-[11px] text-slate-500">Route</p>
             <p className="font-semibold text-slate-900">
               {confirmedBooking.pickupLocation}
               {confirmedBooking.dropLocation ? ` → ${confirmedBooking.dropLocation}` : ''}
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-500">Pickup Schedule</p>
+            <p className="text-[11px] text-slate-500">Pickup Schedule</p>
             <p className="font-semibold text-slate-900">
               {confirmedBooking.pickupDate} at {confirmedBooking.pickupTime}
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-500">Passenger</p>
+            <p className="text-[11px] text-slate-500">Passenger</p>
             <p className="font-semibold text-slate-900">
-              {confirmedBooking.customerName} ({confirmedBooking.passengers} Pax)
+              {confirmedBooking.customerName} ({confirmedBooking.customerMobile})
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-500">Contact</p>
-            <p className="font-semibold text-slate-900">{confirmedBooking.customerMobile}</p>
-          </div>
-          <div>
-            <p className="text-xs text-slate-500">Total Payable</p>
-            <p className="font-display text-lg font-extrabold text-[#0F2744]">
+            <p className="text-[11px] text-slate-500">Total Payable</p>
+            <p className="font-display text-base font-extrabold text-[#0F2744]">
               ₹{Number(confirmedBooking.payableAmount).toLocaleString('en-IN')}
             </p>
           </div>
         </div>
 
         {confirmedBooking.paymentStatus !== 'paid' ? (
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
-            <h4 className="font-display text-base font-bold text-[#0F2744]">
-              Complete Payment (Pluggable Gateway Preview)
+          <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
+            <h4 className="font-display text-sm font-bold text-[#0F2744]">
+              Complete Payment
             </h4>
-            <p className="mt-1 text-xs text-slate-500">
-              Choose Razorpay or Stripe test checkout, or pay directly to chauffeur upon pickup.
+            <p className="mt-0.5 text-[11px] text-slate-500">
+              Test Razorpay/Stripe checkout or confirm on WhatsApp.
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
                 disabled={paymentProcessing}
                 onClick={() => handleSimulatedPayment('razorpay')}
-                className="btn-primary"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0F2744] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#1B4978]"
               >
-                <CreditCard className="h-4 w-4 text-[#C8962E]" />
-                {paymentProcessing ? 'Processing...' : 'Pay via Razorpay (Test)'}
+                <CreditCard className="h-3.5 w-3.5" />
+                {paymentProcessing ? 'Processing...' : 'Razorpay (Test)'}
               </button>
               <button
                 type="button"
                 disabled={paymentProcessing}
                 onClick={() => handleSimulatedPayment('stripe')}
-                className="btn-outline"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50"
               >
-                <CreditCard className="h-4 w-4" />
-                Pay via Stripe (Test)
+                <CreditCard className="h-3.5 w-3.5" />
+                Stripe (Test)
               </button>
               <a
                 href={waPayload.waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#22C55E] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#16A34A]"
               >
-                <MessageCircle className="h-4 w-4" />
+                <MessageCircle className="h-3.5 w-3.5" />
                 Send on WhatsApp
               </a>
             </div>
           </div>
         ) : (
-          <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-            <strong>Payment Verified!</strong> Transaction ID:{' '}
-            <code className="rounded bg-white px-2 py-0.5 text-xs">
+          <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900">
+            <strong>Payment Verified!</strong> ID:{' '}
+            <code className="rounded bg-white px-1.5 py-0.5 text-[11px]">
               {paymentReceipt?.paymentId || confirmedBooking.paymentRef}
             </code>{' '}
-            via <span className="uppercase">{confirmedBooking.paymentProvider}</span>. Your chauffeur details will be shared 2 hours prior to pickup.
+            via <span className="uppercase">{confirmedBooking.paymentProvider}</span>.
           </div>
         )}
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
           <button
             type="button"
             onClick={() => {
               setConfirmedBooking(null);
               setPaymentReceipt(null);
-              setForm(INITIAL_FORM);
+              setForm({
+                ...INITIAL_FORM,
+                serviceType: isSidebar ? 'local_taxi' : 'outstation',
+              });
             }}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F2744] hover:underline"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#0F2744] hover:underline"
           >
-            <RotateCcw className="h-4 w-4" />
+            <RotateCcw className="h-3.5 w-3.5" />
             Book Another Ride
           </button>
-          <a href="/booking-status" className="text-sm font-semibold text-[#C8962E] hover:underline">
-            View Booking & Payment Status Page →
+          <a href="/booking-status" className="font-semibold text-[#1B4978] hover:underline">
+            Track Status →
           </a>
         </div>
       </div>
     );
   }
 
+  // SIDEBAR VARIANT (matches the fixed right-column booking card in reference screenshots)
+  if (isSidebar) {
+    const activeMainTab =
+      form.serviceType === 'local' || form.serviceType === 'local_taxi' || form.serviceType === 'airport'
+        ? 'local_taxi'
+        : form.serviceType;
+
+    const handleMainTabClick = (tabId) => {
+      if (tabId === 'local_taxi') {
+        handleChange('serviceType', 'local_taxi');
+      } else if (tabId === 'outstation') {
+        setForm((prev) => ({ ...prev, serviceType: 'outstation', tripSubType: 'one_way' }));
+      } else {
+        handleChange('serviceType', 'packages');
+      }
+    };
+
+    return (
+      <div
+        id="booking-widget"
+        className="w-full min-w-0 overflow-hidden rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-5 shadow-[0_18px_45px_rgba(15,39,68,0.12)] sm:p-6"
+      >
+        {/* Top 3 Main Tabs */}
+        <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-slate-100/85 p-1.5">
+          {SIDEBAR_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const active = activeMainTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => handleMainTabClick(tab.id)}
+                className={`flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-2.5 text-[11px] transition-all ${
+                  active
+                    ? 'bg-white font-bold text-[#0F2744] shadow-[0_4px_12px_rgba(15,39,68,0.08)] ring-1 ring-slate-200/70'
+                    : 'font-medium text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                <Icon className={`h-4 w-4 ${active ? 'text-[#1B4978]' : 'text-slate-400'}`} />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Sub-Pills (Local / Airport or One-Way / Round Trip) */}
+        {activeMainTab === 'local_taxi' && (
+          <div className="mt-3.5 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handleChange('serviceType', 'local_taxi')}
+              className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
+                form.serviceType !== 'airport'
+                  ? 'border-[#0F2744] bg-[#0F2744] text-white shadow-sm'
+                  : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300'
+              }`}
+            >
+              Local
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setForm((prev) => ({
+                  ...prev,
+                  serviceType: 'airport',
+                  tripSubType: 'airport_pickup',
+                }))
+              }
+              className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
+                form.serviceType === 'airport'
+                  ? 'border-[#0F2744] bg-[#0F2744] text-white shadow-sm'
+                  : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300'
+              }`}
+            >
+              Airport
+            </button>
+          </div>
+        )}
+
+        {activeMainTab === 'outstation' && (
+          <div className="mt-3.5 flex items-center gap-2">
+            {[
+              { id: 'one_way', label: 'One-Way' },
+              { id: 'round_trip', label: 'Round Trip' },
+            ].map((sub) => (
+              <button
+                key={sub.id}
+                type="button"
+                onClick={() => handleChange('tripSubType', sub.id)}
+                className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
+                  form.tripSubType === sub.id
+                    ? 'border-[#0F2744] bg-[#0F2744] text-white shadow-sm'
+                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300'
+                }`}
+              >
+                {sub.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+          {/* Pickup Location */}
+          <div>
+            <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+              Pickup Location
+            </label>
+            <div className="relative">
+              <LocateFixed className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1B4978]" />
+              <input
+                type="text"
+                placeholder="Current Location / City"
+                value={form.pickupLocation}
+                onChange={(e) => handleChange('pickupLocation', e.target.value)}
+                className="w-full rounded-[10px] border border-slate-200/90 bg-slate-50/70 py-2.5 pl-10 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                required
+              />
+            </div>
+          </div>
+
+          {/* Contextual Second Field: Select Package / Rental Slab / Drop Location */}
+          {form.serviceType === 'packages' ? (
+            <div>
+              <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                Select Package
+              </label>
+              <div className="relative">
+                <History className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1B4978]" />
+                <select
+                  value={form.packageId}
+                  onChange={(e) => handleChange('packageId', e.target.value)}
+                  className="w-full rounded-[10px] border border-slate-200/90 bg-slate-50/70 py-2.5 pl-10 pr-3 text-xs font-medium text-slate-900 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                >
+                  <option value="">Choose a destination</option>
+                  {packages.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.title} (₹{p.startingPackagePrice.toLocaleString('en-IN')})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          ) : form.serviceType === 'local_taxi' || form.serviceType === 'local' ? (
+            <div>
+              <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                Select Package
+              </label>
+              <div className="relative">
+                <History className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1B4978]" />
+                <select
+                  value={form.localPackageHours}
+                  onChange={(e) => handleChange('localPackageHours', e.target.value)}
+                  className="w-full rounded-[10px] border border-slate-200/90 bg-slate-50/70 py-2.5 pl-10 pr-3 text-xs font-medium text-slate-900 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                >
+                  <option value="4 Hrs / 40 Km">4 Hrs / 40 Km</option>
+                  <option value="8 Hrs / 80 Km">8 Hrs / 80 Km</option>
+                  <option value="12 Hrs / 120 Km">12 Hrs / 120 Km</option>
+                </select>
+              </div>
+            </div>
+          ) : (
+            <div>
+              <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                {form.serviceType === 'airport' ? 'Airport / Drop Location' : 'Drop Location'}
+              </label>
+              <div className="relative">
+                <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1B4978]" />
+                <input
+                  type="text"
+                  placeholder={form.serviceType === 'airport' ? 'e.g. IGI Airport T3' : 'Destination City'}
+                  value={form.dropLocation}
+                  onChange={(e) => handleChange('dropLocation', e.target.value)}
+                  className="w-full rounded-[10px] border border-slate-200/90 bg-slate-50/70 py-2.5 pl-10 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                  required
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Travel Date & Travel Time */}
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="min-w-0">
+              <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                Travel Date
+              </label>
+              <input
+                type="date"
+                value={form.pickupDate}
+                onChange={(e) => handleChange('pickupDate', e.target.value)}
+                className="w-full min-w-0 rounded-[10px] border border-slate-200/90 bg-slate-50/70 px-2.5 py-2 text-xs text-slate-900 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                required
+              />
+            </div>
+            <div className="min-w-0">
+              <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                Travel Time
+              </label>
+              <input
+                type="time"
+                value={form.pickupTime}
+                onChange={(e) => handleChange('pickupTime', e.target.value)}
+                className="w-full min-w-0 rounded-[10px] border border-slate-200/90 bg-slate-50/70 px-2.5 py-2 text-xs text-slate-900 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                required
+              />
+            </div>
+          </div>
+
+          {/* Vehicle Category & Passengers */}
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="min-w-0">
+              <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                Cab Type
+              </label>
+              <select
+                value={form.vehicleCategory}
+                onChange={(e) => handleChange('vehicleCategory', e.target.value)}
+                className="w-full min-w-0 rounded-[10px] border border-slate-200/90 bg-slate-50/70 px-2.5 py-2 text-xs font-medium text-slate-900 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+              >
+                {VEHICLE_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="min-w-0">
+              <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                Passengers
+              </label>
+              <div className="relative">
+                <Users className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#1B4978]" />
+                <input
+                  type="number"
+                  min={1}
+                  max={30}
+                  value={form.passengers}
+                  onChange={(e) => handleChange('passengers', Number(e.target.value))}
+                  className="w-full min-w-0 rounded-[10px] border border-slate-200/90 bg-slate-50/70 py-2 pl-8 pr-2.5 text-xs text-slate-900 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Full Name & Email Address */}
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="min-w-0">
+              <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                Full Name
+              </label>
+              <div className="relative">
+                <User className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#1B4978]" />
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  value={form.customerName}
+                  onChange={(e) => handleChange('customerName', e.target.value)}
+                  className="w-full min-w-0 rounded-[10px] border border-slate-200/90 bg-slate-50/70 py-2 pl-8 pr-2.5 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                  required
+                />
+              </div>
+            </div>
+            <div className="min-w-0">
+              <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                Email Address
+              </label>
+              <div className="relative">
+                <Mail className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#1B4978]" />
+                <input
+                  type="email"
+                  placeholder="Your Email"
+                  value={form.customerEmail}
+                  onChange={(e) => handleChange('customerEmail', e.target.value)}
+                  className="w-full min-w-0 rounded-[10px] border border-slate-200/90 bg-slate-50/70 py-2 pl-8 pr-2.5 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile Number */}
+          <div>
+            <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+              Mobile Number
+            </label>
+            <div className="relative">
+              <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#1B4978]" />
+              <input
+                type="tel"
+                placeholder="10 Digit Number"
+                value={form.customerMobile}
+                onChange={(e) => handleChange('customerMobile', e.target.value)}
+                className="w-full rounded-[10px] border border-slate-200/90 bg-slate-50/70 py-2.5 pl-10 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                required
+              />
+            </div>
+          </div>
+
+          {/* Optional Promo / Notes Toggle */}
+          <div className="flex items-center justify-between pt-0.5 text-[11px]">
+            <button
+              type="button"
+              onClick={() => setShowExtras((prev) => !prev)}
+              className="font-semibold text-[#1B4978] hover:underline"
+            >
+              {showExtras ? '− Hide Promo / Notes' : '+ Have Promo Code or Note?'}
+            </button>
+            <span className="rounded-full bg-[#EDF3FA] px-3 py-1 font-extrabold text-[#0F2744]">
+              Est: ₹{finalPayable.toLocaleString('en-IN')}
+            </span>
+          </div>
+
+          {showExtras && (
+            <div className="space-y-2 rounded-2xl border border-slate-200/70 bg-slate-50 p-3">
+              <div className="flex gap-1.5">
+                <input
+                  type="text"
+                  placeholder="Promo (e.g. EAGLE10)"
+                  value={form.promoCode}
+                  onChange={(e) => handleChange('promoCode', e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs uppercase outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={handleApplyPromo}
+                  className="rounded-xl bg-[#0F2744] px-3.5 text-[11px] font-bold text-white"
+                >
+                  Apply
+                </button>
+              </div>
+              {promoError && <p className="text-[10px] text-rose-600">{promoError}</p>}
+              {appliedOffer && (
+                <p className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
+                  <Tag className="h-3 w-3" /> {appliedOffer.code} applied (-₹{discountAmount})
+                </p>
+              )}
+              <input
+                type="text"
+                placeholder="Flight no. / special instructions..."
+                value={form.additionalRequirements}
+                onChange={(e) => handleChange('additionalRequirements', e.target.value)}
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs outline-none"
+              />
+            </div>
+          )}
+
+          {error && (
+            <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-[11px] font-medium text-rose-700">
+              {error}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0F2744] to-[#1B4978] py-3.5 text-xs font-bold text-white shadow-[0_8px_20px_rgba(15,39,68,0.28)] transition hover:brightness-110 active:scale-[0.99]"
+          >
+            {submitting ? 'Confirming...' : 'Book Trip Now'}
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </form>
+      </div>
+    );
+  }
+
+  // FULL-WIDTH VARIANT (for FleetDetailsPage, PackageDetailsPage, RoutesPage)
   return (
     <div id="booking-widget" className="card-surface overflow-hidden border border-slate-200/90 bg-white">
-      {/* 5-Tab Switcher */}
       <div className="flex flex-wrap border-b border-slate-200 bg-slate-50/80 p-1.5 sm:gap-1">
-        {SERVICE_TABS.map((tab) => {
+        {FULL_TABS.map((tab) => {
           const Icon = tab.icon;
           const active = form.serviceType === tab.id;
           return (
@@ -399,7 +811,7 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
               key={tab.id}
               type="button"
               onClick={() => handleChange('serviceType', tab.id)}
-              className={`flex flex-1 min-w-[110px] items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold transition sm:text-sm ${
+              className={`flex min-w-[110px] flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold transition sm:text-sm ${
                 active
                   ? 'bg-[#0F2744] text-white shadow-sm'
                   : 'text-slate-600 hover:bg-white hover:text-[#0F2744]'
@@ -413,7 +825,6 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
       </div>
 
       <form onSubmit={handleSubmit} className="p-5 sm:p-6">
-        {/* Contextual Sub-options */}
         {form.serviceType === 'outstation' && (
           <div className="mb-4 flex flex-wrap gap-2">
             {[
@@ -426,7 +837,7 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
                 onClick={() => handleChange('tripSubType', sub.id)}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                   form.tripSubType === sub.id
-                    ? 'bg-[#C8962E] text-slate-950'
+                    ? 'bg-[#0F2744] text-white'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
@@ -448,7 +859,7 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
                 onClick={() => handleChange('tripSubType', sub.id)}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                   form.tripSubType === sub.id
-                    ? 'bg-[#C8962E] text-slate-950'
+                    ? 'bg-[#0F2744] text-white'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
@@ -459,7 +870,6 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
         )}
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Pickup */}
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-700">Pickup City / Address *</label>
             <input
@@ -472,7 +882,6 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
             />
           </div>
 
-          {/* Drop or Package or Hours */}
           {form.serviceType === 'packages' ? (
             <div>
               <label className="mb-1 block text-xs font-semibold text-slate-700">Select Tour Package *</label>
@@ -516,10 +925,9 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
             </div>
           )}
 
-          {/* Date */}
           <div>
             <label className="mb-1 flex items-center gap-1 text-xs font-semibold text-slate-700">
-              <Calendar className="h-3.5 w-3.5 text-[#C8962E]" /> Pickup Date *
+              <Calendar className="h-3.5 w-3.5 text-[#1B4978]" /> Pickup Date *
             </label>
             <input
               type="date"
@@ -530,10 +938,9 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
             />
           </div>
 
-          {/* Time */}
           <div>
             <label className="mb-1 flex items-center gap-1 text-xs font-semibold text-slate-700">
-              <Clock className="h-3.5 w-3.5 text-[#C8962E]" /> Pickup Time *
+              <Clock className="h-3.5 w-3.5 text-[#1B4978]" /> Pickup Time *
             </label>
             <input
               type="time"
@@ -544,7 +951,6 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
             />
           </div>
 
-          {/* Vehicle Category */}
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-700">Vehicle Category</label>
             <select
@@ -560,10 +966,9 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
             </select>
           </div>
 
-          {/* Passengers */}
           <div>
             <label className="mb-1 flex items-center gap-1 text-xs font-semibold text-slate-700">
-              <Users className="h-3.5 w-3.5 text-[#C8962E]" /> Passengers
+              <Users className="h-3.5 w-3.5 text-[#1B4978]" /> Passengers
             </label>
             <input
               type="number"
@@ -575,7 +980,6 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
             />
           </div>
 
-          {/* Optional Return Date or Flight No */}
           {form.serviceType === 'airport' ? (
             <div>
               <label className="mb-1 block text-xs font-semibold text-slate-700">Flight Number (Optional)</label>
@@ -611,7 +1015,7 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
                 <button
                   type="button"
                   onClick={handleApplyPromo}
-                  className="rounded-xl bg-slate-900 px-3 text-xs font-semibold text-white hover:bg-slate-800"
+                  className="rounded-xl bg-[#0F2744] px-3 text-xs font-semibold text-white hover:bg-[#1B4978]"
                 >
                   Apply
                 </button>
@@ -625,7 +1029,6 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
             </div>
           )}
 
-          {/* Customer Name */}
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-700">Full Name *</label>
             <input
@@ -638,7 +1041,6 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
             />
           </div>
 
-          {/* Mobile */}
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-700">Mobile Number *</label>
             <input
@@ -651,7 +1053,6 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
             />
           </div>
 
-          {/* Email */}
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-700">Email Address *</label>
             <input
@@ -664,7 +1065,6 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
             />
           </div>
 
-          {/* Additional Requirements */}
           <div className="sm:col-span-2">
             <label className="mb-1 block text-xs font-semibold text-slate-700">
               Additional Requirements (Luggage carrier, child seat, sightseeing stops)
@@ -685,7 +1085,6 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
           </div>
         )}
 
-        {/* Fare Estimate Bar + Submit */}
         <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-2xl bg-slate-50 p-4 sm:flex-row sm:items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -709,9 +1108,9 @@ export default function BookingWidget({ preselectedPackageId = '', preselectedCa
           <button
             type="submit"
             disabled={submitting}
-            className="btn-gold w-full justify-center px-6 py-3.5 text-sm font-extrabold sm:w-auto"
+            className="btn-primary w-full justify-center px-6 py-3.5 text-sm font-extrabold sm:w-auto"
           >
-            {submitting ? 'Confirming Booking...' : 'Confirm & Get Instant Ref'}
+            {submitting ? 'Confirming Booking...' : 'Book Trip Now'}
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>

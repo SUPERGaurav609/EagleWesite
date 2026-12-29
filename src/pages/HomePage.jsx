@@ -7,35 +7,31 @@ import {
   Plane,
   Bus,
   Compass,
-  ShieldCheck,
-  Clock,
-  Award,
-  CheckCircle2,
   ArrowRight,
   ChevronDown,
-  Users,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Star,
   Briefcase,
   Sparkles,
+  ShieldCheck,
+  Phone,
+  MessageCircle,
+  Award,
 } from 'lucide-react';
 import SeoHead from '../components/seo/SeoHead';
 import BookingWidget from '../components/booking/BookingWidget';
 import TestimonialsSection from '../components/home/TestimonialsSection';
+import FleetCard from '../components/fleet/FleetCard';
 import { useSiteSettings } from '../context/SiteSettingsContext';
-import { VEHICLE_CATEGORIES } from '../constants/schemas';
-import {
-  MOCK_SERVICES,
-  MOCK_FAQS,
-} from '../data/mockData';
+import { MOCK_SERVICES, MOCK_FAQS } from '../data/mockData';
 import { fleetService } from '../services/fleetService';
 import { packageService } from '../services/packageService';
 import { routeService } from '../services/routeService';
 import { galleryService } from '../services/galleryService';
-import { adminService } from '../services/adminService';
 import { seoService } from '../services/seoService';
-import {
-  buildLocalBusinessJsonLd,
-  buildFaqPageJsonLd,
-} from '../utils/seoUtils';
+import { buildLocalBusinessJsonLd, buildFaqPageJsonLd } from '../utils/seoUtils';
 
 const SERVICE_ICONS = {
   Car,
@@ -44,33 +40,72 @@ const SERVICE_ICONS = {
   Plane,
   Bus,
   Compass,
+  Briefcase,
+  Sparkles,
+};
+
+const SERVICE_TAB_MAP = {
+  'cab-service': 'local_taxi',
+  'taxi-service': 'local_taxi',
+  'outstation-cab': 'outstation',
+  'airport-transfer': 'airport',
+  'tempo-traveller': 'outstation',
+  'tour-packages': 'packages',
+  'corporate-cab-rental': 'local_taxi',
+  'wedding-event-fleet': 'outstation',
 };
 
 export default function HomePage() {
   const { siteSettings } = useSiteSettings();
   const [fleet, setFleet] = useState([]);
-  const [activeCategory, setActiveCategory] = useState('ALL');
   const [packages, setPackages] = useState([]);
   const [routes, setRoutes] = useState([]);
   const [cities, setCities] = useState([]);
   const [gallery, setGallery] = useState([]);
-  const [promoBanners, setPromoBanners] = useState([]);
   const [seoMeta, setSeoMeta] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
   const [prefillRoute, setPrefillRoute] = useState(null);
+  const [externalServiceType, setExternalServiceType] = useState('');
+
+  // Carousel pagination states (3 cards per view like reference screenshots)
+  const [heroSlide, setHeroSlide] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+
+  const heroSlides = [
+    {
+      src: siteSettings.heroBannerUrl || '/image.png',
+      alt: siteSettings.heroBannerAlt || 'EAGLE CABS Toyota Innova Crysta family tour',
+    },
+    {
+      src: '/image%20copy.png',
+      alt: 'Explore the World with Eagle Cabs — Luxury Bus & Tour Packages',
+    },
+    {
+      src: '/image%20copy%202.png',
+      alt: 'Explore the Spiritual City Ayodhya with Eagle Cabs 24/7',
+    },
+    {
+      src: '/image%20copy%203.png',
+      alt: 'EAGLE CABS Outstation & Tour Travel Banner',
+    },
+  ];
+
+  useEffect(() => {
+    if (heroPaused) return undefined;
+    const timer = setInterval(() => {
+      setHeroSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 2000);
+    return () => clearInterval(timer);
+  }, [heroPaused, heroSlides.length]);
 
   useEffect(() => {
     fleetService.getFleet().then((r) => setFleet((r?.data || []).filter((f) => f.isActive !== false)));
-    packageService.getPackages(true).then((r) => setPackages(r?.data || []));
-    routeService.getRoutes().then((r) => setRoutes((r?.data || []).filter((rt) => rt.isPopular)));
+    packageService.getPackages().then((r) => setPackages(r?.data || []));
+    routeService.getRoutes().then((r) => setRoutes(r?.data || []));
     routeService.getDestinations().then((r) => setCities(r?.data || []));
-    galleryService.getGallery().then((r) => setGallery((r?.data || []).slice(0, 6)));
-    adminService.getBanners().then((r) => setPromoBanners((r?.data || []).filter((b) => b.isActive)));
+    galleryService.getGallery().then((r) => setGallery(r?.data || []));
     seoService.getSeoMetaByRoute('/').then((r) => setSeoMeta(r?.data || null));
   }, []);
-
-  const filteredFleet =
-    activeCategory === 'ALL' ? fleet : fleet.filter((f) => f.category === activeCategory);
 
   const jsonLdSchemas = [
     buildLocalBusinessJsonLd(siteSettings),
@@ -79,10 +114,13 @@ export default function HomePage() {
 
   const scrollToBooking = () => {
     const el = document.getElementById('booking-widget');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
-  const activePromo = promoBanners.find((b) => b.placement === 'promo') || promoBanners[0];
+  const loopPackages = packages.length ? [...packages, ...packages] : [];
+  const loopFleet = fleet.length ? [...fleet, ...fleet] : [];
+  const latestGallery = gallery.slice(0, 10);
+  const loopGallery = latestGallery.length ? [...latestGallery, ...latestGallery] : [];
 
   return (
     <>
@@ -97,502 +135,531 @@ export default function HomePage() {
         jsonLd={jsonLdSchemas}
       />
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#0F2744] pb-20 pt-14 text-white lg:pb-24 lg:pt-20">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-25"
-          style={{ backgroundImage: `url(${siteSettings.heroBannerUrl})` }}
-          role="img"
-          aria-label={siteSettings.heroBannerAlt}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0F2744]/85 via-[#0F2744]/80 to-[#09192D]" />
-
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#C8962E]/40 bg-[#C8962E]/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#DFB04C]">
-              <Sparkles className="h-3.5 w-3.5" />
-              {siteSettings.brandName} • {siteSettings.tagline}
-            </span>
-            <h1 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
-              {siteSettings.heroHeadline}
-            </h1>
-            <p className="mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">
-              {siteSettings.heroSubheadline}
-            </p>
-
-            <div className="mt-7 flex flex-wrap gap-3.5">
-              <button type="button" onClick={scrollToBooking} className="btn-gold px-6 py-3.5 font-bold">
-                Book Now
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <Link
-                to="/fleet"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
+      {/* TWO-COLUMN SPLIT LAYOUT: Left Scrollable Content + Right Sticky/Fixed Booking Card */}
+      <div
+        id="top"
+        className="w-full bg-[#F8FAFC]"
+        style={{ fontFamily: "'Roboto Variable', 'Roboto', system-ui, sans-serif" }}
+      >
+        <div className="w-full pb-10 pt-0 lg:pr-6">
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_370px] lg:items-start lg:gap-6 xl:grid-cols-[minmax(0,1fr)_390px]">
+            {/* LEFT SCROLLABLE COLUMN */}
+            <div className="min-w-0 space-y-12">
+              {/* 1. HERO BANNER FADE SLIDER (Edge-to-edge object-cover, zero sidebars, flush top & left) */}
+              <section
+                className="group relative h-[240px] w-full overflow-hidden rounded-none bg-[#0F2744] shadow-[0_14px_40px_rgba(15,39,68,0.12)] sm:h-[360px] lg:h-[460px] xl:h-[680px]"
+                onMouseEnter={() => setHeroPaused(true)}
+                onMouseLeave={() => setHeroPaused(false)}
               >
-                Explore Fleet
-              </Link>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-6 text-xs font-medium text-slate-300 sm:text-sm">
-              <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[#C8962E]" /> Verified Chauffeurs
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Clock className="h-4 w-4 text-[#C8962E]" /> 24x7 Punctual Pickup
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Award className="h-4 w-4 text-[#C8962E]" /> Zero Hidden Charges
-              </span>
-            </div>
-          </div>
-
-          {/* Multi-tab Booking Widget */}
-          <div className="mt-10">
-            <BookingWidget prefillRoute={prefillRoute} />
-          </div>
-        </div>
-      </section>
-
-      {/* Services 3x2 Grid */}
-      <section className="py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8962E]">
-              Our Core Services
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0F2744]">
-              Every Journey Covered With Precision
-            </h2>
-            <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600">
-              From quick airport drops to multi-day Himalayan holidays, choose a service tailored to your itinerary.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {MOCK_SERVICES.map((srv) => {
-              const Icon = SERVICE_ICONS[srv.icon] || Car;
-              return (
-                <div
-                  key={srv.id}
-                  className="card-surface group flex flex-col justify-between p-6 transition hover:-translate-y-1 hover:border-[#C8962E]/50"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F2744] text-[#C8962E] transition group-hover:bg-[#C8962E] group-hover:text-[#0F2744]">
-                        <Icon className="h-6 w-6" />
-                      </div>
-                      <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-[#A97B1E]">
-                        Starts {srv.startingPrice}
-                      </span>
-                    </div>
-                    <h3 className="mt-5 font-display text-xl font-bold text-[#0F2744]">{srv.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{srv.description}</p>
-                  </div>
-                  <div className="mt-5 pt-3">
-                    <button
-                      type="button"
-                      onClick={scrollToBooking}
-                      className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F2744] group-hover:text-[#C8962E]"
-                    >
-                      Book {srv.title} <ArrowRight className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Trending Tour Packages */}
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8962E]">
-                Curated Holidays
-              </span>
-              <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0F2744]">
-                Trending Tour Packages
-              </h2>
-            </div>
-            <Link to="/packages" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F2744] hover:text-[#C8962E]">
-              View All Packages <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {packages.map((pkg) => (
-              <div key={pkg.id} className="card-surface flex flex-col overflow-hidden">
-                <div className="relative h-52 overflow-hidden">
-                  <img
-                    src={pkg.imageUrl}
-                    alt={pkg.imageAlt}
-                    className="h-full w-full object-cover transition duration-500 hover:scale-105"
-                  />
-                  {pkg.discountPercent > 0 && (
-                    <span className="absolute left-3 top-3 rounded-full bg-[#C8962E] px-3 py-1 text-xs font-extrabold text-slate-950">
-                      {pkg.discountPercent}% OFF
-                    </span>
-                  )}
-                  <span className="absolute bottom-3 left-3 rounded-lg bg-[#0F2744]/90 px-3 py-1 text-xs font-semibold text-white">
-                    {pkg.duration}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-5">
-                  <div>
-                    <p className="text-xs font-semibold text-[#C8962E]">{pkg.destination}</p>
-                    <h3 className="mt-1 font-display text-xl font-bold text-[#0F2744]">{pkg.title}</h3>
-                    <p className="mt-2 line-clamp-2 text-sm text-slate-600">{pkg.summary}</p>
-                  </div>
-                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-                    <div>
-                      <span className="text-xs text-slate-500">Cab Package From</span>
-                      <p className="font-display text-lg font-extrabold text-[#0F2744]">
-                        ₹{pkg.startingPackagePrice.toLocaleString('en-IN')}
-                      </p>
-                    </div>
-                    <Link to={`/packages/${pkg.slug}`} className="btn-primary py-2.5 text-xs">
-                      View Details
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* About Us Snapshot */}
-      <section className="py-16">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl shadow-elevated">
-            <img
-              src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80"
-              alt="EAGLE CABS executive fleet ready for chauffeur service"
-              className="h-80 w-full object-cover sm:h-[420px]"
-            />
-            <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-[#0F2744]/90 p-5 text-white backdrop-blur">
-              <div className="grid grid-cols-3 gap-4 text-center">
-                <div>
-                  <p className="font-display text-2xl font-extrabold text-[#C8962E]">250+</p>
-                  <p className="text-xs text-slate-300">Cities Served</p>
-                </div>
-                <div>
-                  <p className="font-display text-2xl font-extrabold text-[#C8962E]">15K+</p>
-                  <p className="text-xs text-slate-300">Safe Trips</p>
-                </div>
-                <div>
-                  <p className="font-display text-2xl font-extrabold text-[#C8962E]">99.4%</p>
-                  <p className="text-xs text-slate-300">On-Time Rate</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8962E]">
-              About {siteSettings.brandName}
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0F2744]">
-              Built on Safety, Punctuality & Honest Pricing
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Whether you need an early-morning airport drop, an executive sedan for corporate roadshows,
-              or a 17-seater Maharaja Tempo Traveller for a family pilgrimage, {siteSettings.brandName} delivers
-              well-maintained vehicles and courteous, police-verified chauffeurs.
-            </p>
-            <ul className="mt-6 space-y-3 text-sm text-slate-700">
-              {[
-                'Sanitized vehicles inspected before every dispatch',
-                'Live GPS tracking & instant WhatsApp driver details',
-                'Clear billing with GST invoices for business travellers',
-                '24x7 human support desk — never stuck with a bot',
-              ].map((pt) => (
-                <li key={pt} className="flex items-center gap-2.5">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#C8962E]" />
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-7 flex gap-3">
-              <Link to="/about" className="btn-primary">
-                More About Us
-              </Link>
-              <Link to="/drive-with-us" className="btn-outline">
-                Drive With Us
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Fleet & Pricing */}
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8962E]">
-                Fleet & Transparent Tariffs
-              </span>
-              <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0F2744]">
-                Choose Your Ideal Ride
-              </h2>
-            </div>
-            <Link to="/fleet" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0F2744] hover:text-[#C8962E]">
-              Full Fleet & Tariff Sheet <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          {/* Category Filter Tabs */}
-          <div className="mt-6 flex flex-wrap gap-2">
-            {['ALL', ...VEHICLE_CATEGORIES].map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`rounded-full px-4 py-2 text-xs font-bold transition ${
-                  activeCategory === cat
-                    ? 'bg-[#0F2744] text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredFleet.slice(0, 6).map((item) => (
-              <div key={item.id} className="card-surface flex flex-col overflow-hidden">
-                <div className="relative h-48 overflow-hidden bg-slate-100">
-                  <img
-                    src={item.imageUrl}
-                    alt={item.imageAlt}
-                    className="h-full w-full object-cover transition duration-300 hover:scale-105"
-                  />
-                  <span className="absolute left-3 top-3 rounded-full bg-[#0F2744] px-3 py-1 text-[11px] font-bold text-[#C8962E]">
-                    {item.category}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-5">
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-display text-lg font-bold text-[#0F2744]">{item.name}</h3>
-                      <span className="font-display text-base font-extrabold text-[#C8962E]">
-                        ₹{item.ratePerKm}/km
-                      </span>
-                    </div>
-                    <div className="mt-3 flex items-center gap-4 text-xs text-slate-600">
-                      <span className="inline-flex items-center gap-1">
-                        <Users className="h-3.5 w-3.5 text-[#C8962E]" /> {item.seats} Seats
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Briefcase className="h-3.5 w-3.5 text-[#C8962E]" /> {item.luggageCapacity} Bags
-                      </span>
-                      <span>{item.ac ? 'AC' : 'Non-AC'}</span>
-                    </div>
-                  </div>
-                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs">
-                    <span className="text-slate-500">8Hr/80Km: ₹{item.local8Hr80KmRate}</span>
-                    <Link to={`/fleet/${item.slug}`} className="font-bold text-[#0F2744] hover:text-[#C8962E]">
-                      Specs & Book →
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Promo Banner */}
-      {activePromo && (
-        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl bg-[#0F2744] p-8 text-white shadow-elevated sm:p-12">
-            <img
-              src={activePromo.imageUrl}
-              alt={activePromo.imageAlt}
-              className="absolute inset-0 h-full w-full object-cover opacity-20"
-            />
-            <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
-              <div className="max-w-xl">
-                <span className="rounded-full bg-[#C8962E] px-3 py-1 text-xs font-extrabold text-slate-950">
-                  LIMITED OFFER
-                </span>
-                <h2 className="mt-3 font-display text-2xl font-extrabold sm:text-3xl">
-                  {activePromo.title}
-                </h2>
-                <p className="mt-2 text-sm text-slate-200">{activePromo.subtitle}</p>
-              </div>
-              <Link to={activePromo.ctaLink || '/packages'} className="btn-gold shrink-0 px-6 py-3.5 font-bold">
-                {activePromo.ctaText || 'Claim Offer'}
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Popular Cities & Most Popular Routes */}
-      <section className="py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-2">
-            {/* Popular Cities */}
-            <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8962E]">
-                Pan-India Presence
-              </span>
-              <h2 className="mt-2 font-display text-2xl font-extrabold text-[#0F2744]">
-                Popular Cities We Serve
-              </h2>
-              <div className="mt-6 grid grid-cols-2 gap-3.5">
-                {cities.map((c) => (
-                  <div key={c.id} className="card-surface p-4">
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-display text-base font-bold text-[#0F2744]">{c.name}</h3>
-                      <span className="text-[11px] font-bold text-[#C8962E]">{c.cabsAvailable}</span>
-                    </div>
-                    <p className="mt-1 text-xs text-slate-500">{c.tagline}</p>
+                {heroSlides.map((slide, idx) => (
+                  <div
+                    key={idx}
+                    className={`absolute inset-0 h-full w-full transition-all duration-700 ease-in-out ${
+                      heroSlide === idx
+                        ? 'z-10 scale-100 opacity-100'
+                        : 'pointer-events-none z-0 scale-[1.02] opacity-0'
+                    }`}
+                  >
+                    <img
+                      src={slide.src}
+                      alt={slide.alt}
+                      className="h-full w-full object-cover object-center"
+                    />
                   </div>
                 ))}
-              </div>
-            </div>
 
-            {/* Most Popular Routes */}
-            <div>
-              <div className="flex items-end justify-between">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8962E]">
-                    Intercity Specials
-                  </span>
-                  <h2 className="mt-2 font-display text-2xl font-extrabold text-[#0F2744]">
-                    Most Popular Routes
-                  </h2>
+                {/* Prev / Next Arrows */}
+                <button
+                  type="button"
+                  aria-label="Previous hero slide"
+                  onClick={() =>
+                    setHeroSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
+                  }
+                  className="absolute left-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-slate-950/45 text-white opacity-80 backdrop-blur-sm transition hover:bg-[#0F2744] hover:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next hero slide"
+                  onClick={() => setHeroSlide((prev) => (prev + 1) % heroSlides.length)}
+                  className="absolute right-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-slate-950/45 text-white opacity-80 backdrop-blur-sm transition hover:bg-[#0F2744] hover:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </section>
+
+              <div className="space-y-12 px-4 sm:px-6 lg:pl-6 lg:pr-0">
+
+              {/* 2. SERVICES SECTION (4-column grid matching screenshot) */}
+              <section style={{ fontFamily: "'Roboto Variable', 'Roboto', system-ui, sans-serif" }}>
+                <div className="text-center">
+                  <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                    Premier <span className="text-[#1B4978]">Cab & Taxi Service</span>
+                  </h1>
+                  <p className="mt-2 text-sm font-normal text-slate-500">
+                    Comprehensive Travel Solutions by {siteSettings.brandName}
+                  </p>
                 </div>
-                <Link to="/routes" className="text-xs font-bold text-[#0F2744] hover:text-[#C8962E]">
-                  All Routes →
-                </Link>
-              </div>
-              <div className="mt-6 space-y-3">
-                {routes.slice(0, 5).map((rt) => (
-                  <div
-                    key={rt.id}
-                    className="card-surface flex flex-wrap items-center justify-between gap-3 p-4"
-                  >
-                    <div>
-                      <h3 className="font-display text-base font-bold text-[#0F2744]">
-                        {rt.origin} → {rt.destination}
-                      </h3>
-                      <p className="text-xs text-slate-500">
-                        {rt.distanceKm} km • {rt.estimatedDuration} • {rt.highwayInfo}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="text-right">
-                        <span className="block text-[11px] text-slate-400">Sedan From</span>
-                        <span className="font-display text-base font-extrabold text-[#0F2744]">
-                          ₹{rt.sedanFare.toLocaleString('en-IN')}
-                        </span>
-                      </div>
+
+                <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                  {MOCK_SERVICES.map((srv) => {
+                    const Icon = SERVICE_ICONS[srv.icon] || Car;
+                    return (
                       <button
+                        key={srv.id}
                         type="button"
                         onClick={() => {
-                          setPrefillRoute({ origin: rt.origin, destination: rt.destination });
+                          setExternalServiceType(SERVICE_TAB_MAP[srv.slug] || 'outstation');
                           scrollToBooking();
                         }}
-                        className="btn-gold px-3.5 py-2 text-xs font-bold"
+                        className="group flex flex-col justify-between rounded-[5px] border border-slate-200/80 bg-white p-5 text-left shadow-[0_6px_22px_rgba(15,39,68,0.10)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:shadow-[0_14px_32px_rgba(15,39,68,0.16)]"
                       >
-                        Book
+                        <div>
+                          <div className="flex h-10 w-10 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978] transition group-hover:bg-[#0F2744] group-hover:text-white">
+                            <Icon className="h-5 w-5" />
+                          </div>
+                          <h3 className="mt-4 text-[15px] font-bold tracking-tight text-slate-900">
+                            {srv.title}
+                          </h3>
+                          <p className="mt-2 text-xs font-normal leading-relaxed text-slate-500">
+                            {srv.description}
+                          </p>
+                        </div>
                       </button>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* 3. TRENDING TOUR PACKAGES (Smooth continuous auto-scrolling cards, 5px radius & shadow) */}
+              <section>
+                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                  <div>
+                    <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                      Trending <span className="text-[#1B4978]">Tour Packages</span>
+                    </h2>
+                    <p className="mt-1.5 text-sm text-slate-500">
+                      Curated Holiday &amp; Outstation Packages by {siteSettings.brandName}
+                    </p>
+                  </div>
+                  <Link
+                    to="/packages"
+                    className="inline-flex w-fit items-center gap-2 rounded-[5px] border border-slate-800 bg-white px-5 py-2 text-xs font-semibold text-slate-900 shadow-sm transition hover:bg-slate-900 hover:text-white"
+                  >
+                    View All <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+
+                <div className="mt-7 w-full overflow-hidden py-3">
+                  <div className="animate-marquee-packages flex w-max hover:[animation-play-state:paused]">
+                    {loopPackages.map((pkg, idx) => (
+                      <div
+                        key={`${pkg.id}-${idx}`}
+                        className="w-[290px] shrink-0 pr-5 sm:w-[320px]"
+                      >
+                        <div className="group flex h-full flex-col justify-between rounded-[5px] border border-slate-200/80 bg-white p-3.5 shadow-[0_6px_22px_rgba(15,39,68,0.10)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:shadow-[0_14px_32px_rgba(15,39,68,0.16)]">
+                          <div>
+                            <div className="relative h-44 overflow-hidden rounded-[5px] bg-slate-100">
+                              <img
+                                src={pkg.imageUrl}
+                                alt={pkg.imageAlt}
+                                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                              />
+                              <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-[5px] bg-white/95 px-2.5 py-1 text-[10px] font-bold text-slate-800 shadow-sm">
+                                <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                                Best Seller
+                              </span>
+                            </div>
+
+                            <div className="px-1 pt-3.5">
+                              <h3 className="line-clamp-1 text-base font-semibold text-[#0F2744] group-hover:text-[#1B4978]">
+                                {pkg.title}
+                              </h3>
+                              <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-500">
+                                <span className="inline-flex items-center gap-1 text-[#1B4978]">
+                                  <Clock className="h-3 w-3" /> {pkg.duration}
+                                </span>
+                                <span className="inline-flex items-center gap-1">
+                                  <MapPin className="h-3 w-3 text-[#1B4978]" /> {pkg.destination}
+                                </span>
+                              </div>
+                              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                                {pkg.summary}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="mt-4 flex items-center justify-between border-t border-slate-100 px-1 pt-3">
+                            <div>
+                              <span className="block text-[10px] text-slate-400">Starting From</span>
+                              <span className="text-base font-bold text-[#1B4978]">
+                                ₹{pkg.startingPackagePrice.toLocaleString('en-IN')}
+                              </span>
+                            </div>
+                            <Link
+                              to={`/packages/${pkg.slug}`}
+                              className="rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:brightness-110"
+                            >
+                              Book Now
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* 4. ABOUT SNAPSHOT (Main Card, 5px radius & shadow) */}
+              <section className="rounded-[5px] border border-slate-200/80 border-l-4 border-l-[#1B4978] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
+                <div className="grid items-center gap-8 md:grid-cols-2">
+                  <div className="relative overflow-hidden rounded-[5px] bg-slate-100 shadow-[0_10px_28px_rgba(15,39,68,0.14)]">
+                    <img
+                      src="/image.png"
+                      alt={`${siteSettings.brandName} executive fleet and family tour`}
+                      className="h-72 w-full object-cover object-center sm:h-80"
+                    />
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#1B4978]">
+                      ABOUT {siteSettings.brandName}
+                    </p>
+                    <h2 className="mt-1.5 text-2xl font-extrabold leading-snug tracking-tight text-slate-900 sm:text-3xl">
+                      Best Cab &amp; Taxi Service with{' '}
+                      <span className="text-[#1B4978]">{siteSettings.brandName}</span>
+                    </h2>
+                    <span className="mt-2.5 block h-1 w-12 rounded-full bg-[#C8962E]" />
+
+                    <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                      At <strong>{siteSettings.brandName}</strong>, we take pride in delivering
+                      sanitized, GPS-tracked cabs and punctual chauffeurs across 250+ Indian cities.
+                      Every ride is backed by transparent billing and GST-ready invoices.
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                      Whether you require a quick <strong>Airport Transfer</strong>, an{' '}
+                      <strong>Outstation Cab</strong> for long-distance journeys, a luxury{' '}
+                      <strong>Tempo Traveller</strong> for family trips, or curated{' '}
+                      <strong>Tour Packages</strong>, we ensure 24/7 support and zero hidden charges.
+                    </p>
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      <Link
+                        to="/about"
+                        className="inline-flex items-center gap-2 rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110"
+                      >
+                        Know More <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                      <Link
+                        to="/drive-with-us"
+                        className="inline-flex items-center gap-2 rounded-[5px] border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-[#0F2744] transition hover:border-[#1B4978] hover:bg-slate-50"
+                      >
+                        Drive With Us
+                      </Link>
                     </div>
                   </div>
+                </div>
+              </section>
+
+              {/* 5. OUR FLEET & TEMPO TRAVELLER COLLECTION (Reusable FleetPage Card Component + Auto-Scroll) */}
+              <section>
+                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                  <div>
+                    <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                      Our Fleet &amp; <span className="text-[#1B4978]">Tempo Traveller Collection</span>
+                    </h2>
+                    <p className="mt-1.5 text-sm text-slate-500">
+                      Experience luxury, comfort, and safety with our top-rated cars &amp; Tempo
+                      Travellers for Outstation Cabs and Airport Transfers.
+                    </p>
+                  </div>
+                  <Link
+                    to="/fleet"
+                    className="inline-flex w-fit items-center gap-2 rounded-[5px] border border-slate-800 bg-white px-5 py-2 text-xs font-semibold text-slate-900 shadow-sm transition hover:bg-slate-900 hover:text-white"
+                  >
+                    View All <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+
+                <div className="mt-7 w-full overflow-hidden py-3">
+                  <div className="animate-marquee-fleet flex w-max hover:[animation-play-state:paused]">
+                    {loopFleet.map((item, idx) => (
+                      <div
+                        key={`${item.id}-${idx}`}
+                        className="w-[310px] shrink-0 pr-5 sm:w-[340px]"
+                      >
+                        <FleetCard item={item} />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* 6. OUR TRAVEL GALLERY (10 Latest Images Auto-Scrolling) */}
+              <section>
+                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                  <div>
+                    <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                      Our <span className="text-[#1B4978]">Travel Gallery</span>
+                    </h2>
+                    <p className="mt-1.5 text-sm text-slate-500">
+                      Capturing memories of premium journeys across India ({latestGallery.length} latest moments).
+                    </p>
+                  </div>
+                  <Link
+                    to="/gallery"
+                    className="inline-flex w-fit items-center gap-2 rounded-[5px] border border-slate-800 bg-white px-5 py-2 text-xs font-semibold text-slate-900 shadow-sm transition hover:bg-slate-900 hover:text-white"
+                  >
+                    View All <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+
+                <div className="mt-7 w-full overflow-hidden py-3">
+                  <div className="animate-marquee-gallery flex w-max hover:[animation-play-state:paused]">
+                    {loopGallery.map((g, idx) => (
+                      <div
+                        key={`${g.id}-${idx}`}
+                        className="w-[270px] shrink-0 pr-5 sm:w-[300px]"
+                      >
+                        <Link
+                          to="/gallery"
+                          className="group relative block h-48 overflow-hidden rounded-[5px] border border-slate-200/80 bg-slate-200 shadow-[0_6px_22px_rgba(15,39,68,0.10)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(15,39,68,0.16)]"
+                        >
+                          <img
+                            src={g.imageUrl}
+                            alt={g.imageAlt}
+                            className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                          />
+                          <span className="absolute left-2.5 top-2.5 rounded-[5px] bg-[#0F2744]/90 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#C8962E]">
+                            {g.category}
+                          </span>
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-3 text-xs font-semibold text-white">
+                            {g.title}
+                          </div>
+                        </Link>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+              </div>
+            </div>
+
+            {/* RIGHT FIXED/STICKY BOOKING FORM */}
+            <aside className="min-w-0 px-4 pt-4 sm:px-6 lg:sticky lg:top-20 lg:self-start lg:px-0 lg:pt-4">
+              <BookingWidget
+                variant="sidebar"
+                prefillRoute={prefillRoute}
+                externalServiceType={externalServiceType}
+              />
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      {/* FULL-WIDTH BOTTOM SECTIONS (Full-width Main Cards, 5px radius & shadow) */}
+      <section
+        className="w-full bg-[#F8FAFC] pb-12 pt-6"
+        style={{ fontFamily: "'Roboto Variable', 'Roboto', system-ui, sans-serif" }}
+      >
+        <div className="w-full space-y-7 px-4 sm:px-6 lg:px-6">
+          {/* ROW: POPULAR CITIES WE SERVE + FREQUENTLY ASKED QUESTIONS SIDE-BY-SIDE */}
+          <div className={`grid gap-6 ${cities.length > 0 ? 'lg:grid-cols-2 lg:items-stretch' : ''}`}>
+            {/* MAIN CARD 1: POPULAR CITIES WE SERVE */}
+            {cities.length > 0 && (
+              <div className="flex flex-col rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#1B4978] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                      Popular Cities <span className="text-[#1B4978]">We Serve</span>
+                    </h3>
+                    <span className="mt-2 block h-1 w-12 rounded-full bg-[#C8962E]" />
+                  </div>
+                  <Link
+                    to="/routes"
+                    className="rounded-[5px] border border-[#1B4978]/30 bg-[#EDF3FA] px-4 py-2 text-xs font-semibold text-[#0F2744] transition hover:bg-[#0F2744] hover:text-white"
+                  >
+                    View Tariffs &amp; Routes →
+                  </Link>
+                </div>
+
+                <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {cities.map((c) => (
+                    <div
+                      key={c.id}
+                      className="rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] p-3.5 shadow-[0_4px_14px_rgba(15,39,68,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:bg-white hover:shadow-[0_10px_24px_rgba(15,39,68,0.12)]"
+                    >
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="truncate text-sm font-semibold text-slate-900">{c.name}</span>
+                        <span className="shrink-0 text-[11px] font-semibold text-[#1B4978]">
+                          {c.cabsAvailable}
+                        </span>
+                      </div>
+                      <p className="mt-1 line-clamp-1 text-[11px] text-slate-500">{c.tagline}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* MAIN CARD 2: FREQUENTLY ASKED QUESTIONS */}
+            <div className="flex flex-col rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
+              <div>
+                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                  Frequently Asked <span className="text-[#1B4978]">Questions</span>
+                </h2>
+                <span className="mt-2 block h-1 w-12 rounded-full bg-[#C8962E]" />
+                <p className="mt-2 text-sm text-slate-500">
+                  Quick answers to common cab booking &amp; billing questions.
+                </p>
+              </div>
+
+              <div className="mt-6 space-y-3">
+                {MOCK_FAQS.map((item, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div
+                      key={item.q}
+                      className="overflow-hidden rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] shadow-[0_3px_12px_rgba(15,39,68,0.05)]"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                        className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left transition hover:bg-white"
+                      >
+                        <span className="text-sm font-semibold text-slate-900 sm:text-base">
+                          {item.q}
+                        </span>
+                        <ChevronDown
+                          className={`h-5 w-5 shrink-0 text-[#1B4978] transition ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                      {isOpen && (
+                        <div className="border-t border-slate-200/70 bg-white px-5 pb-5 pt-3 text-sm leading-relaxed text-slate-600">
+                          {item.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* ROW: MOST POPULAR ROUTES + WHY BOOK WITH US SIDE-BY-SIDE (Directly above Reviews) */}
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-stretch">
+            {/* LEFT CARD: MOST POPULAR ROUTES */}
+            <div className="flex flex-col rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
+              <div>
+                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                  Most Popular <span className="text-[#1B4978]">Routes</span>
+                </h2>
+                <span className="mt-2 block h-1 w-12 rounded-full bg-[#C8962E]" />
+                <p className="mt-2 text-sm text-slate-500">
+                  Explore our top-rated outstation taxi routes.
+                </p>
+              </div>
+
+              <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
+                {routes.map((rt) => (
+                  <button
+                    key={rt.id}
+                    type="button"
+                    onClick={() => {
+                      setPrefillRoute({ origin: rt.origin, destination: rt.destination });
+                      scrollToBooking();
+                    }}
+                    className="flex items-center gap-2.5 rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] px-4 py-3 text-left text-xs font-semibold text-slate-800 shadow-[0_4px_14px_rgba(15,39,68,0.07)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/50 hover:bg-white hover:text-[#0F2744] hover:shadow-[0_10px_24px_rgba(15,39,68,0.14)]"
+                  >
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#1B4978]" />
+                    <span className="truncate">
+                      {rt.origin} to {rt.destination} Cab
+                    </span>
+                  </button>
                 ))}
+              </div>
+            </div>
+
+            {/* RIGHT CARD: WHY BOOK WITH EAGLE CABS */}
+            <div className="flex flex-col justify-between rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#1B4978] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
+              <div>
+                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                  Why Book With <span className="text-[#1B4978]">{siteSettings.brandName}</span>
+                </h2>
+                <span className="mt-2 block h-1 w-12 rounded-full bg-[#C8962E]" />
+                <p className="mt-2 text-sm text-slate-500">
+                  Trusted safety standards, fixed tariffs, and 24x7 support on every ride.
+                </p>
+
+                <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
+                  {[
+                    {
+                      icon: ShieldCheck,
+                      title: 'Verified Chauffeurs',
+                      desc: 'Police-verified, uniformed & highway-experienced drivers.',
+                    },
+                    {
+                      icon: Award,
+                      title: 'Zero Hidden Charges',
+                      desc: 'Upfront per-km pricing with clear toll & GST breakdown.',
+                    },
+                    {
+                      icon: Clock,
+                      title: '24x7 Dispatch Support',
+                      desc: 'Human support desk on call & WhatsApp day and night.',
+                    },
+                    {
+                      icon: Car,
+                      title: 'Sanitized AC Fleet',
+                      desc: 'GPS-tracked Sedans, SUVs & Tempo Travellers inspected daily.',
+                    },
+                  ].map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div
+                        key={item.title}
+                        className="flex items-start gap-3 rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] p-3.5 shadow-[0_4px_14px_rgba(15,39,68,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:bg-white hover:shadow-[0_10px_24px_rgba(15,39,68,0.12)]"
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978]">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <div>
+                          <h3 className="text-xs font-bold text-[#0F2744] sm:text-sm">{item.title}</h3>
+                          <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500">{item.desc}</p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5">
+                <a
+                  href={`tel:${(siteSettings.phone || '+919876543210').replace(/\s+/g, '')}`}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110"
+                >
+                  <Phone className="h-3.5 w-3.5" />
+                  Call {siteSettings.phone}
+                </a>
+                <a
+                  href={`https://wa.me/${(siteSettings.whatsappNumber || '919876543210').replace(/\D/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-[5px] bg-[#22C55E] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#16A34A]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  Chat on WhatsApp
+                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Gallery Preview */}
-      <section className="bg-slate-100/70 py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8962E]">
-                Visual Showcase
-              </span>
-              <h2 className="mt-2 font-display text-2xl font-extrabold text-[#0F2744]">
-                Fleet & Tour Gallery
-              </h2>
-            </div>
-            <Link to="/gallery" className="text-sm font-bold text-[#0F2744] hover:text-[#C8962E]">
-              Open Gallery →
-            </Link>
-          </div>
-          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-            {gallery.map((g) => (
-              <Link
-                key={g.id}
-                to="/gallery"
-                className="group relative h-40 overflow-hidden rounded-2xl bg-slate-200"
-              >
-                <img
-                  src={g.imageUrl}
-                  alt={g.imageAlt}
-                  className="h-full w-full object-cover transition duration-300 group-hover:scale-110"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 p-2.5 text-[11px] font-semibold text-white">
-                  {g.title}
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials + Share Experience */}
+      {/* 9. WHY PEOPLE LOVE US (Full-width auto-scrolling testimonials right above Footer) */}
       <TestimonialsSection />
-
-      {/* FAQ Accordion */}
-      <section className="py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8962E]">
-              Got Questions?
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0F2744]">
-              Frequently Asked Questions
-            </h2>
-          </div>
-
-          <div className="mt-8 space-y-3">
-            {MOCK_FAQS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={item.q} className="card-surface overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="flex w-full items-center justify-between px-6 py-4 text-left"
-                  >
-                    <span className="font-display text-base font-bold text-[#0F2744]">{item.q}</span>
-                    <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#C8962E] transition ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="border-t border-slate-100 px-6 pb-5 pt-3 text-sm leading-relaxed text-slate-600">
-                      {item.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
     </>
   );
 }

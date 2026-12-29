@@ -232,11 +232,11 @@ export const VEHICLE_CATEGORIES = [
 export const DEFAULT_SITE_SETTINGS = {
   brandName: 'EAGLE CABS',
   tagline: 'Fast, Safe, Reliable',
-  logoLightUrl: '/eagle-cabs-logo.jpg',
-  logoDarkUrl: '/eagle-cabs-logo.jpg',
+  logoLightUrl: '/eagle-cabs-logo.png',
+  logoDarkUrl: '/eagle-cabs-logo.png',
   logoAlt: 'EAGLE CABS — Fast, Safe, Reliable',
-  faviconUrl: '/eagle-cabs-logo.jpg',
-  logoWidth: 64,
+  faviconUrl: '/eagle-cabs-logo.png',
+  logoWidth: 84,
   showBrandTextAlongside: true,
   primaryColor: '#0F2744',
   secondaryColor: '#C8962E',
@@ -248,7 +248,6 @@ export const DEFAULT_SITE_SETTINGS = {
   heroHeadline: 'Reliable Outstation Cabs, Airport Transfers & Curated Tours',
   heroSubheadline:
     'Travel across India in sanitized, GPS-tracked vehicles with verified chauffeurs, transparent billing, and zero hidden charges.',
-  heroBannerUrl:
-    'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1800&q=80',
-  heroBannerAlt: 'EAGLE CABS chauffeur-driven sedan cruising on scenic highway',
+  heroBannerUrl: '/image.png',
+  heroBannerAlt: 'EAGLE CABS Toyota Innova Crysta family tour on scenic mountain highway',
 };

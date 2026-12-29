@@ -1,5 +1,19 @@
 import { useState, useEffect } from 'react';
-import { CarFront, Wallet, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import {
+  CarFront,
+  Wallet,
+  ShieldCheck,
+  CheckCircle2,
+  User,
+  Phone,
+  Mail,
+  MapPin,
+  FileBadge,
+  Clock,
+  ArrowRight,
+  Award,
+  RotateCcw,
+} from 'lucide-react';
 import SeoHead from '../components/seo/SeoHead';
 import { enquiryService } from '../services/enquiryService';
 import { seoService } from '../services/seoService';
@@ -20,6 +34,19 @@ export default function DriveWithUsPage() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [bannerSlide, setBannerSlide] = useState(0);
+
+  const heroBanners = [
+    siteSettings.heroBannerUrl || '/image.png',
+    '/image%20copy.png',
+    '/image%20copy%202.png',
+    '/image%20copy%203.png',
+  ];
+
+  useEffect(() => {
+    const t = setInterval(() => setBannerSlide((prev) => (prev + 1) % heroBanners.length), 2000);
+    return () => clearInterval(t);
+  }, [heroBanners.length]);
 
   useEffect(() => {
     seoService.getSeoMetaByRoute('/drive-with-us').then((r) => setSeoMeta(r?.data || null));
@@ -29,149 +56,361 @@ export default function DriveWithUsPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      await enquiryService.createEnquiry({ ...form, type: 'driver', subject: 'Driver / Fleet Partner Application' });
+      await enquiryService.createEnquiry({
+        ...form,
+        type: 'driver',
+        subject: 'Driver / Fleet Partner Application',
+      });
       setSubmitted(true);
     } finally {
       setLoading(false);
     }
   };
 
+  const benefits = [
+    {
+      icon: Wallet,
+      title: 'Weekly Transparent Payouts',
+      desc: 'Direct bank settlements every week with zero hidden deductions and clear trip statements.',
+    },
+    {
+      icon: CarFront,
+      title: 'Consistent Outstation & Corporate Trips',
+      desc: 'High-value multi-day tour packages, airport rosters, and corporate executive retainers.',
+    },
+    {
+      icon: ShieldCheck,
+      title: '24x7 Dispatch Assistance',
+      desc: 'Dedicated partner support team for route guidance, FASTag reconciliation, and emergencies.',
+    },
+    {
+      icon: Award,
+      title: 'Zero Registration Charges',
+      desc: 'Simple KYC verification and quick onboarding for commercial Sedans, SUVs & Tempo Travellers.',
+    },
+  ];
+
+  const onboardingSteps = [
+    { step: '01', title: 'Apply Online', desc: 'Fill the partner form with city & vehicle details.' },
+    { step: '02', title: 'Document KYC', desc: 'Commercial DL, RC, Insurance & All-India/State permit.' },
+    { step: '03', title: 'Quality Check', desc: 'Quick cab cleanliness & AC safety inspection.' },
+    { step: '04', title: 'Start Earning', desc: 'Receive instant airport, local & outstation bookings.' },
+  ];
+
+  const eligibleVehicles = [
+    'Swift Dzire / Etios (Sedan)',
+    'Maruti Ertiga / Carens (MPV)',
+    'Innova Crysta / Hycross (SUV)',
+    'Force Urbania / Tempo Traveller (12–17 Seater)',
+    'Mini Bus & Luxury Coaches (22–27 Seater)',
+    'Executive Luxury Sedans (Camry / BMW / Mercedes)',
+  ];
+
   return (
     <>
-      <SeoHead title={seoMeta?.title} description={seoMeta?.description} canonical={seoMeta?.canonical} />
-      <section className="bg-[#0F2744] py-14 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8962E]">
-            Partner & Chauffeur Onboarding
+      <SeoHead
+        title={seoMeta?.title || `Drive With ${siteSettings.brandName}`}
+        description={seoMeta?.description}
+        canonical={seoMeta?.canonical}
+      />
+
+      {/* 1. Top Header Banner (Auto-fading scenic slider like AboutPage, aligned with max-w-[1400px] navbar) */}
+      <section className="relative overflow-hidden bg-[#0F2744] py-16 text-white sm:py-20">
+        {heroBanners.map((src, idx) => (
+          <img
+            key={src}
+            src={src}
+            alt={siteSettings.heroBannerAlt || `Drive With ${siteSettings.brandName}`}
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 ease-in-out ${
+              bannerSlide === idx ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
+            }`}
+          />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#09192D]/75 via-[#0F2744]/60 to-[#09192D]/70" />
+
+        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 text-center sm:px-6 lg:px-8">
+          <span className="inline-block rounded-[5px] bg-[#C8962E] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-950">
+            Partner &amp; Chauffeur Onboarding
           </span>
-          <h1 className="mt-2 font-display text-3xl font-extrabold sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white drop-shadow-sm sm:text-4xl">
             Drive With {siteSettings.brandName}
           </h1>
-          <p className="mt-3 max-w-2xl text-sm text-slate-300">
-            Attach your commercial Sedan, SUV, or Tempo Traveller, or apply as a verified professional chauffeur.
+          <p className="mx-auto mt-2.5 max-w-2xl text-sm text-slate-100 drop-shadow-sm">
+            Attach your commercial Sedan, MPV, SUV, or Tempo Traveller, or join us as a verified
+            professional chauffeur across 250+ Indian cities.
           </p>
         </div>
       </section>
 
-      <section className="py-14">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div className="space-y-6">
-            <h2 className="font-display text-2xl font-extrabold text-[#0F2744]">
-              Why Fleet Owners & Chauffeurs Prefer Us
-            </h2>
-            {[
-              {
-                icon: Wallet,
-                title: 'Weekly Transparent Payouts',
-                desc: 'Direct bank settlements with zero hidden commission deductions and clear trip statements.',
-              },
-              {
-                icon: CarFront,
-                title: 'Consistent Outstation & Corporate Trips',
-                desc: 'High-value multi-day tour packages, airport rosters, and corporate retainers.',
-              },
-              {
-                icon: ShieldCheck,
-                title: '24x7 Dispatch Assistance',
-                desc: 'Dedicated partner support team for route guidance, FASTag reconciliation, and emergencies.',
-              },
-            ].map((b) => {
-              const Icon = b.icon;
-              return (
-                <div key={b.title} className="card-surface flex gap-4 p-5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0F2744] text-[#C8962E]">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-base font-bold text-[#0F2744]">{b.title}</h3>
-                    <p className="mt-1 text-sm text-slate-600">{b.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+      {/* 2. Two-Column Layout (aligned with max-w-[1400px] navbar) */}
+      <section className="w-full bg-[#F8FAFC] py-12">
+        <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start xl:grid-cols-[minmax(0,1fr)_450px]">
+            {/* LEFT COLUMN */}
+            <div className="min-w-0 space-y-6">
+              {/* Main Card 1: Partner Benefits */}
+              <div className="rounded-[5px] border border-slate-200/80 border-l-4 border-l-[#1B4978] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
+                <h2 className="text-2xl font-semibold text-[#0F2744]">
+                  Why Fleet Owners &amp; Chauffeurs <span className="text-[#1B4978]">Prefer Us</span>
+                </h2>
+                <span className="mt-2 block h-1 w-12 rounded-full bg-[#C8962E]" />
 
-          <div className="card-surface p-6 sm:p-8">
-            <h2 className="font-display text-xl font-bold text-[#0F2744]">Partner / Driver Application</h2>
-            {submitted ? (
-              <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-emerald-900">
-                <CheckCircle2 className="h-8 w-8 text-emerald-600" />
-                <h3 className="mt-3 font-display text-lg font-bold">Application Received!</h3>
-                <p className="mt-1 text-sm">
-                  Our Fleet Onboarding Team will verify your details and call you within 24 hours.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <input
-                    type="text"
-                    placeholder="Full Name *"
-                    value={form.name}
-                    onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                    className="input-field"
-                    required
-                  />
-                  <input
-                    type="tel"
-                    placeholder="Mobile Number *"
-                    value={form.mobile}
-                    onChange={(e) => setForm((p) => ({ ...p, mobile: e.target.value }))}
-                    className="input-field"
-                    required
-                  />
-                  <input
-                    type="email"
-                    placeholder="Email (Optional)"
-                    value={form.email}
-                    onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
-                    className="input-field"
-                  />
-                  <input
-                    type="text"
-                    placeholder="Base City *"
-                    value={form.city}
-                    onChange={(e) => setForm((p) => ({ ...p, city: e.target.value }))}
-                    className="input-field"
-                    required
-                  />
-                  <input
-                    type="text"
-                    placeholder="Vehicle Model & Year (e.g. Crysta 2023)"
-                    value={form.vehicleModel}
-                    onChange={(e) => setForm((p) => ({ ...p, vehicleModel: e.target.value }))}
-                    className="input-field"
-                  />
-                  <input
-                    type="text"
-                    placeholder="Commercial DL Number"
-                    value={form.licenseNumber}
-                    onChange={(e) => setForm((p) => ({ ...p, licenseNumber: e.target.value }))}
-                    className="input-field"
-                  />
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  {benefits.map((b) => {
+                    const Icon = b.icon;
+                    return (
+                      <div
+                        key={b.title}
+                        className="flex gap-4 rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] p-5 shadow-[0_4px_16px_rgba(15,39,68,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:bg-white hover:shadow-[0_10px_24px_rgba(15,39,68,0.12)]"
+                      >
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978]">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-semibold text-[#0F2744]">{b.title}</h3>
+                          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{b.desc}</p>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-                <input
-                  type="number"
-                  min={0}
-                  max={40}
-                  placeholder="Years of Commercial Driving Experience"
-                  value={form.experienceYears}
-                  onChange={(e) => setForm((p) => ({ ...p, experienceYears: Number(e.target.value) }))}
-                  className="input-field"
-                />
-                <textarea
-                  rows={3}
-                  placeholder="Tell us about your permit type (All-India / State) or availability..."
-                  value={form.message}
-                  onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
-                  className="input-field"
-                  required
-                />
-                <button type="submit" disabled={loading} className="btn-gold w-full justify-center font-bold">
-                  {loading ? 'Submitting...' : 'Submit Partner Application'}
-                </button>
-              </form>
-            )}
+              </div>
+
+              {/* Main Card 2: Onboarding Steps */}
+              <div className="rounded-[5px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_28px_rgba(15,39,68,0.08)] sm:p-8">
+                <h2 className="text-xl font-semibold text-[#0F2744]">
+                  4-Step Quick <span className="text-[#1B4978]">Onboarding</span>
+                </h2>
+                <span className="mt-2 block h-1 w-12 rounded-full bg-[#C8962E]" />
+
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {onboardingSteps.map((s) => (
+                    <div
+                      key={s.step}
+                      className="rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] p-4 shadow-[0_4px_14px_rgba(15,39,68,0.05)]"
+                    >
+                      <span className="inline-block rounded-[5px] bg-[#0F2744] px-2.5 py-1 text-[11px] font-bold text-[#C8962E]">
+                        Step {s.step}
+                      </span>
+                      <h3 className="mt-3 text-sm font-semibold text-[#0F2744]">{s.title}</h3>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-500">{s.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Main Card 3: Eligible Vehicles & Requirements */}
+              <div className="rounded-[5px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_28px_rgba(15,39,68,0.08)] sm:p-8">
+                <h2 className="text-xl font-semibold text-[#0F2744]">
+                  Eligible <span className="text-[#1B4978]">Commercial Vehicles</span>
+                </h2>
+                <span className="mt-2 block h-1 w-12 rounded-full bg-[#C8962E]" />
+
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {eligibleVehicles.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-2.5 rounded-[5px] border border-slate-200/70 bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-slate-700"
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1B4978]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* RIGHT STICKY APPLICATION FORM CARD */}
+            <aside className="min-w-0 lg:sticky lg:top-20 lg:self-start">
+              <div className="rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_16px_42px_rgba(15,39,68,0.12)] sm:p-7">
+                <h2 className="text-xl font-semibold text-[#0F2744]">
+                  Partner / Driver <span className="text-[#1B4978]">Application</span>
+                </h2>
+                <span className="mt-2 block h-1 w-12 rounded-full bg-[#C8962E]" />
+                <p className="mt-3 text-xs text-slate-500">
+                  Submit your details and our Fleet Onboarding Team will connect within 24 hours.
+                </p>
+
+                {submitted ? (
+                  <div className="mt-6 rounded-[5px] border border-emerald-200 bg-emerald-50 p-6 text-emerald-900">
+                    <CheckCircle2 className="h-8 w-8 text-emerald-600" />
+                    <h3 className="mt-3 text-lg font-semibold">Application Received!</h3>
+                    <p className="mt-1 text-xs leading-relaxed">
+                      Our Fleet Onboarding Team will verify your details and call you within 24
+                      hours.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setForm({
+                          name: '',
+                          mobile: '',
+                          email: '',
+                          city: '',
+                          vehicleModel: '',
+                          licenseNumber: '',
+                          experienceYears: 3,
+                          message: '',
+                        });
+                      }}
+                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 hover:underline"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" /> Submit Another Application
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div className="min-w-0">
+                        <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          Full Name *
+                        </label>
+                        <div className="relative">
+                          <User className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#1B4978]" />
+                          <input
+                            type="text"
+                            placeholder="Your Name"
+                            value={form.name}
+                            onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
+                            className="w-full rounded-xl border border-slate-200/90 bg-slate-50/70 py-2.5 pl-9 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      <div className="min-w-0">
+                        <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          Mobile Number *
+                        </label>
+                        <div className="relative">
+                          <Phone className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#1B4978]" />
+                          <input
+                            type="tel"
+                            placeholder="10 Digit Number"
+                            value={form.mobile}
+                            onChange={(e) => setForm((p) => ({ ...p, mobile: e.target.value }))}
+                            className="w-full rounded-xl border border-slate-200/90 bg-slate-50/70 py-2.5 pl-9 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      <div className="min-w-0">
+                        <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          Email (Optional)
+                        </label>
+                        <div className="relative">
+                          <Mail className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#1B4978]" />
+                          <input
+                            type="email"
+                            placeholder="you@example.com"
+                            value={form.email}
+                            onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
+                            className="w-full rounded-xl border border-slate-200/90 bg-slate-50/70 py-2.5 pl-9 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="min-w-0">
+                        <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          Base City *
+                        </label>
+                        <div className="relative">
+                          <MapPin className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#1B4978]" />
+                          <input
+                            type="text"
+                            placeholder="e.g. Lucknow / Delhi"
+                            value={form.city}
+                            onChange={(e) => setForm((p) => ({ ...p, city: e.target.value }))}
+                            className="w-full rounded-xl border border-slate-200/90 bg-slate-50/70 py-2.5 pl-9 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      <div className="min-w-0">
+                        <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          Vehicle Model &amp; Year
+                        </label>
+                        <div className="relative">
+                          <CarFront className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#1B4978]" />
+                          <input
+                            type="text"
+                            placeholder="e.g. Crysta 2023"
+                            value={form.vehicleModel}
+                            onChange={(e) =>
+                              setForm((p) => ({ ...p, vehicleModel: e.target.value }))
+                            }
+                            className="w-full rounded-xl border border-slate-200/90 bg-slate-50/70 py-2.5 pl-9 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="min-w-0">
+                        <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          Commercial DL No.
+                        </label>
+                        <div className="relative">
+                          <FileBadge className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#1B4978]" />
+                          <input
+                            type="text"
+                            placeholder="DL-01-XXXX"
+                            value={form.licenseNumber}
+                            onChange={(e) =>
+                              setForm((p) => ({ ...p, licenseNumber: e.target.value }))
+                            }
+                            className="w-full rounded-xl border border-slate-200/90 bg-slate-50/70 py-2.5 pl-9 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                        Commercial Driving Experience (Years)
+                      </label>
+                      <div className="relative">
+                        <Clock className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#1B4978]" />
+                        <input
+                          type="number"
+                          min={0}
+                          max={40}
+                          value={form.experienceYears}
+                          onChange={(e) =>
+                            setForm((p) => ({ ...p, experienceYears: Number(e.target.value) }))
+                          }
+                          className="w-full rounded-xl border border-slate-200/90 bg-slate-50/70 py-2.5 pl-9 pr-3 text-xs text-slate-900 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                        Permit Type / Availability *
+                      </label>
+                      <textarea
+                        rows={3}
+                        placeholder="Tell us about your permit type (All-India / State) or availability..."
+                        value={form.message}
+                        onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
+                        className="w-full rounded-xl border border-slate-200/90 bg-slate-50/70 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#1B4978] focus:bg-white focus:ring-2 focus:ring-[#1B4978]/15"
+                        required
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="flex w-full items-center justify-center gap-2 rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] py-3.5 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(15,39,68,0.28)] transition hover:brightness-110 active:scale-[0.99]"
+                    >
+                      {loading ? 'Submitting Application...' : 'Submit Partner Application'}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </form>
+                )}
+              </div>
+            </aside>
           </div>
         </div>
       </section>

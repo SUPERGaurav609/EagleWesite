@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { SiteSettingsProvider } from './context/SiteSettingsContext';
+import ScrollToTop from './components/common/ScrollToTop';
 import PublicLayout from './components/layout/PublicLayout';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -28,6 +29,7 @@ export default function App() {
   return (
     <SiteSettingsProvider>
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           {/* Public Routes */}
           <Route element={<PublicLayout />}>

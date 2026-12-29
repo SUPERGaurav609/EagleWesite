@@ -25,19 +25,22 @@ export default function BrandLogo({
     setImgError(false);
   }, [logoUrl]);
 
-  const resolvedWidth = width || Number(siteSettings.logoWidth) || 64;
+  const resolvedWidth = width || Number(siteSettings.logoWidth) || 84;
   const isLight = variant === 'light';
-  const showSideText = siteSettings.showBrandTextAlongside ?? resolvedWidth <= 90;
+  const showSideText = siteSettings.showBrandTextAlongside ?? resolvedWidth <= 110;
   const isRasterOnDark = isLight && logoUrl && !logoUrl.endsWith('.svg');
 
   const content =
     logoUrl && !imgError ? (
-      <div className={`inline-flex items-center gap-3 ${className}`}>
+      <div
+        className={`inline-flex items-center gap-3 ${className}`}
+        style={{ fontFamily: "'Roboto Variable', 'Roboto', system-ui, sans-serif" }}
+      >
         <img
           src={logoUrl}
           alt={siteSettings.logoAlt || siteSettings.brandName}
-          style={{ width: `${resolvedWidth}px`, maxWidth: '100%' }}
-          className={`h-auto shrink-0 object-contain select-none ${
+          style={{ maxWidth: '100%' }}
+          className={`h-12 w-auto shrink-0 object-contain select-none sm:h-14 ${
             isRasterOnDark
               ? 'rounded-xl bg-white p-1 shadow-sm'
               : 'rounded-xl'
@@ -45,9 +48,9 @@ export default function BrandLogo({
           onError={() => setImgError(true)}
         />
         {showSideText && (
-          <div className="leading-tight">
+          <div className="leading-none">
             <div
-              className={`font-display text-lg font-extrabold tracking-wide sm:text-xl ${
+              className={`text-xl font-extrabold tracking-tight sm:text-2xl ${
                 isLight ? 'text-white' : 'text-[#0F2744]'
               }`}
             >
@@ -55,7 +58,7 @@ export default function BrandLogo({
             </div>
             {siteSettings.tagline && (
               <div
-                className="text-[10px] font-bold uppercase tracking-[0.18em]"
+                className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em]"
                 style={{ color: siteSettings.secondaryColor || '#C8962E' }}
               >
                 {siteSettings.tagline}
@@ -65,9 +68,12 @@ export default function BrandLogo({
         )}
       </div>
     ) : (
-      <div className={`inline-flex items-center gap-2.5 ${className}`}>
+      <div
+        className={`inline-flex items-center gap-2.5 ${className}`}
+        style={{ fontFamily: "'Roboto Variable', 'Roboto', system-ui, sans-serif" }}
+      >
         <span
-          className="flex h-10 w-10 items-center justify-center rounded-xl font-display text-lg font-extrabold shadow-sm"
+          className="flex h-10 w-10 items-center justify-center rounded-xl text-lg font-extrabold shadow-sm"
           style={{
             backgroundColor: isLight ? siteSettings.secondaryColor : siteSettings.primaryColor,
             color: isLight ? siteSettings.primaryColor : '#FFFFFF',
@@ -75,9 +81,9 @@ export default function BrandLogo({
         >
           {(siteSettings.brandName || 'EC').slice(0, 2).toUpperCase()}
         </span>
-        <div className="leading-tight">
+        <div className="leading-none">
           <div
-            className={`font-display text-lg font-extrabold tracking-wide ${
+            className={`text-xl font-extrabold tracking-tight sm:text-2xl ${
               isLight ? 'text-white' : 'text-navy-900'
             }`}
           >
@@ -85,7 +91,7 @@ export default function BrandLogo({
           </div>
           {showTaglineFallback && siteSettings.tagline && (
             <div
-              className="text-[10px] font-semibold uppercase tracking-[0.18em]"
+              className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em]"
               style={{ color: siteSettings.secondaryColor }}
             >
               {siteSettings.tagline}

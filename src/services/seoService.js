@@ -1,37 +1,28 @@
-import { apiClient, USE_MOCKS, readMockStore, writeMockStore, mockSuccess } from './apiClient';
+import { readMockStore, writeMockStore, mockSuccess } from './apiClient';
 import { MOCK_SEO_RECORDS } from '../data/mockData';
 
 const STORE_KEY = 'seo_records';
 
 export const seoService = {
   async getAllSeoMeta() {
-    if (USE_MOCKS) {
-      return mockSuccess(readMockStore(STORE_KEY, MOCK_SEO_RECORDS));
-    }
-    return apiClient.get('/seo');
+    return mockSuccess(readMockStore(STORE_KEY, MOCK_SEO_RECORDS));
   },
 
   async getSeoMetaByRoute(routePath) {
-    if (USE_MOCKS) {
-      const list = readMockStore(STORE_KEY, MOCK_SEO_RECORDS);
-      return mockSuccess(list.find((s) => s.routePath === routePath) || null);
-    }
-    return apiClient.get('/seo/route', { params: { path: routePath } });
+    const list = readMockStore(STORE_KEY, MOCK_SEO_RECORDS);
+    return mockSuccess(list.find((s) => s.routePath === routePath) || null);
   },
 
   async saveSeoMeta(record) {
-    if (USE_MOCKS) {
-      const list = readMockStore(STORE_KEY, MOCK_SEO_RECORDS);
-      const idx = list.findIndex((s) => s.routePath === record.routePath);
-      if (idx >= 0) {
-        list[idx] = { ...list[idx], ...record };
-      } else {
-        list.push(record);
-      }
-      writeMockStore(STORE_KEY, list);
-      return mockSuccess(record, 'SEO metadata saved');
+    const list = readMockStore(STORE_KEY, MOCK_SEO_RECORDS);
+    const idx = list.findIndex((s) => s.routePath === record.routePath);
+    if (idx >= 0) {
+      list[idx] = { ...list[idx], ...record };
+    } else {
+      list.push(record);
     }
-    return apiClient.put('/seo', record);
+    writeMockStore(STORE_KEY, list);
+    return mockSuccess(record, 'SEO metadata saved');
   },
 
   generateSitemapXml(baseUrl = 'https://eaglecabs.in', dynamicPaths = []) {

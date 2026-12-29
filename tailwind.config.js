@@ -24,8 +24,8 @@ export default {
         surface: '#F8FAFC',
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
+        sans: ['"Roboto Variable"', '"Roboto"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Roboto Variable"', '"Roboto"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
         card: '0 10px 30px -10px rgba(15, 39, 68, 0.10)',

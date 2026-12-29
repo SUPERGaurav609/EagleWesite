@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Star, Quote, Send, CheckCircle2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Star, Send, CheckCircle2, ArrowRight, PenSquare, X } from 'lucide-react';
 import { reviewService } from '../../services/reviewService';
 
 export default function TestimonialsSection() {
   const [reviews, setReviews] = useState([]);
+  const [showFormModal, setShowFormModal] = useState(false);
   const [form, setForm] = useState({
     customerName: '',
     city: '',
@@ -37,58 +39,116 @@ export default function TestimonialsSection() {
     }
   };
 
-  return (
-    <section className="bg-white py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8962E]">
-              Traveller Stories
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0F2744]">
-              Trusted by Thousands of Families & Corporate Flyers
-            </h2>
-          </div>
-          <p className="max-w-md text-sm text-slate-600">
-            4.9 / 5 average rating across outstation trips, airport pickups, and multi-day tour packages.
-          </p>
-        </div>
+  const loopReviews = reviews.length ? [...reviews, ...reviews] : [];
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-3">
-          {/* Approved Reviews */}
-          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-2">
-            {reviews.slice(0, 4).map((rev) => (
-              <div key={rev.id} className="card-surface flex flex-col justify-between p-6">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex gap-1 text-[#C8962E]">
-                      {Array.from({ length: rev.rating }).map((_, idx) => (
-                        <Star key={idx} className="h-4 w-4 fill-current" />
+  return (
+    <section
+      className="w-full bg-white py-16"
+      style={{ fontFamily: "'Roboto Variable', 'Roboto', system-ui, sans-serif" }}
+    >
+      <div className="w-full px-4 sm:px-6 lg:px-10">
+        {/* Header Row */}
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              Why People <span className="text-[#1B4978]">Love Us</span>
+            </h2>
+            <p className="mt-2 text-sm font-normal text-slate-500">
+              See what our customers have to say about their journey with us.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setSubmittedMsg('');
+                setShowFormModal(true);
+              }}
+              className="inline-flex items-center gap-2 rounded-full bg-[#0F2744] px-5 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(15,39,68,0.22)] transition hover:bg-[#1B4978]"
+            >
+              <PenSquare className="h-3.5 w-3.5" />
+              Share Your Experience
+            </button>
+            <Link
+              to="/contact"
+              className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-800 bg-white px-5 py-2 text-xs font-semibold text-slate-900 transition hover:bg-slate-900 hover:text-white"
+            >
+              View All <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Full-Width Continuous Auto-Scrolling Marquee */}
+      <div className="mt-10 w-full overflow-hidden py-3">
+        <div className="animate-marquee-reviews flex w-max hover:[animation-play-state:paused]">
+          {loopReviews.map((rev, idx) => {
+            const initials = (rev.customerName || 'EC')
+              .split(' ')
+              .map((w) => w[0])
+              .join('')
+              .slice(0, 2)
+              .toUpperCase();
+            return (
+              <div key={`${rev.id}-${idx}`} className="w-[320px] shrink-0 pr-6 sm:w-[370px] lg:w-[400px]">
+                <div className="flex h-full flex-col items-center justify-between rounded-[5px] border border-slate-200/80 bg-white px-7 py-8 text-center shadow-[0_6px_22px_rgba(15,39,68,0.10)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:shadow-[0_14px_32px_rgba(15,39,68,0.16)]">
+                  <div className="flex flex-col items-center">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#EDF3FA] bg-gradient-to-br from-[#0F2744] to-[#1B4978] font-display text-lg font-extrabold text-white shadow-sm">
+                      {initials}
+                    </div>
+
+                    <div className="mt-4 flex gap-1 text-amber-400">
+                      {Array.from({ length: rev.rating }).map((_, starIdx) => (
+                        <Star key={starIdx} className="h-4 w-4 fill-current" />
                       ))}
                     </div>
-                    <Quote className="h-5 w-5 text-slate-200" />
+
+                    <p className="mt-4 text-sm leading-relaxed text-slate-600">{rev.comment}</p>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-700">“{rev.comment}”</p>
-                </div>
-                <div className="mt-5 border-t border-slate-100 pt-4">
-                  <p className="font-display text-sm font-bold text-[#0F2744]">{rev.customerName}</p>
-                  <p className="text-xs text-slate-500">
-                    {rev.city} • {rev.serviceUsed}
-                  </p>
+
+                  <div className="mt-6">
+                    <p className="text-sm font-semibold text-slate-900">
+                      {rev.customerName}
+                    </p>
+                    <p className="mt-0.5 text-xs font-semibold text-[#1B4978]">
+                      {rev.city ? `${rev.city} • ` : ''}
+                      {rev.serviceUsed}
+                    </p>
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
+            );
+          })}
+        </div>
+      </div>
 
-          {/* Share Your Experience Form */}
-          <div className="card-surface border-2 border-[#0F2744]/10 bg-slate-50/70 p-6">
+      {/* Review Modal */}
+      {showFormModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+          onClick={() => setShowFormModal(false)}
+        >
+          <div
+            className="relative w-full max-w-md rounded-[5px] bg-white p-6 shadow-elevated"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setShowFormModal(false)}
+              aria-label="Close review modal"
+              className="absolute right-4 top-4 rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
             <h3 className="font-display text-xl font-bold text-[#0F2744]">Share Your Experience</h3>
             <p className="mt-1 text-xs text-slate-500">
               Travelled with us recently? Your feedback helps fellow travellers.
             </p>
 
             {submittedMsg ? (
-              <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+              <div className="mt-5 rounded-[5px] border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
                 <div className="flex items-center gap-2 font-bold">
                   <CheckCircle2 className="h-5 w-5 text-emerald-600" />
                   Review Submitted
@@ -163,7 +223,7 @@ export default function TestimonialsSection() {
             )}
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }
