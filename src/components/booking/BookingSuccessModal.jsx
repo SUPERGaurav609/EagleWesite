@@ -52,7 +52,7 @@ export default function BookingSuccessModal({ booking, onClose, onBookAnother })
           <button
             type="button"
             onClick={onClose}
-            className="rounded-[5px] border border-slate-200 p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-[#0F2744]"
+            className="rounded-[10px] border border-slate-200 p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-[#0F2744]"
             aria-label="Close popup"
           >
             <X className="h-4 w-4" />
@@ -61,14 +61,14 @@ export default function BookingSuccessModal({ booking, onClose, onBookAnother })
 
         {/* Body */}
         <div className="p-6">
-          <div className="flex items-center justify-between rounded-[5px] border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs">
+          <div className="flex items-center justify-between rounded-[10px] border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs">
             <span className="font-semibold text-amber-900">Booking Status</span>
-            <span className="rounded-[5px] bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-800">
+            <span className="rounded-[10px] bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-800">
               {booking.status || 'pending'}
             </span>
           </div>
 
-          <div className="mt-4 space-y-2.5 rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] p-4 text-xs">
+          <div className="mt-4 space-y-2.5 rounded-[10px] border border-slate-200/80 bg-[#F8FAFC] p-4 text-xs">
             <div className="flex items-start justify-between gap-3">
               <span className="text-slate-500">Service</span>
               <span className="text-right font-bold text-[#0F2744]">{serviceLabel}</span>
@@ -107,7 +107,7 @@ export default function BookingSuccessModal({ booking, onClose, onBookAnother })
             href={waPayload.waLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[5px] bg-[#22C55E] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#16A34A]"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#22C55E] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#16A34A]"
           >
             <MessageCircle className="h-4 w-4" />
             Send Booking on WhatsApp

@@ -65,14 +65,14 @@ export default function TestimonialsSection() {
                 setSubmittedMsg('');
                 setShowFormModal(true);
               }}
-              className="inline-flex h-10 items-center gap-2 rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(15,39,68,0.20)] transition hover:brightness-110"
+              className="inline-flex h-10 items-center gap-2 rounded-[10px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(15,39,68,0.20)] transition hover:brightness-110"
             >
               <PenSquare className="h-3.5 w-3.5" />
               Share Your Experience
             </button>
             <Link
               to="/contact"
-              className="inline-flex h-10 w-fit items-center gap-2 rounded-[5px] border border-slate-800 bg-white px-5 text-xs font-semibold text-slate-900 shadow-sm transition hover:bg-slate-900 hover:text-white"
+              className="inline-flex h-10 w-fit items-center gap-2 rounded-[10px] border border-slate-800 bg-white px-5 text-xs font-semibold text-slate-900 shadow-sm transition hover:bg-slate-900 hover:text-white"
             >
               View All <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -92,7 +92,7 @@ export default function TestimonialsSection() {
               .toUpperCase();
             return (
               <div key={`${rev.id}-${idx}`} className="w-[320px] shrink-0 pr-6 sm:w-[370px] lg:w-[400px]">
-                <div className="flex h-full flex-col items-center justify-between rounded-[5px] border border-slate-200/80 bg-white px-7 py-8 text-center shadow-[0_6px_22px_rgba(15,39,68,0.10)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:shadow-[0_14px_32px_rgba(15,39,68,0.16)]">
+                <div className="flex h-full flex-col items-center justify-between rounded-[10px] border border-slate-200/80 bg-white px-7 py-8 text-center shadow-[0_6px_22px_rgba(15,39,68,0.10)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:shadow-[0_14px_32px_rgba(15,39,68,0.16)]">
                   <div className="flex flex-col items-center">
                     <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#EDF3FA] bg-gradient-to-br from-[#0F2744] to-[#1B4978] font-display text-lg font-extrabold text-white shadow-sm">
                       {initials}
@@ -129,7 +129,7 @@ export default function TestimonialsSection() {
           onClick={() => setShowFormModal(false)}
         >
           <div
-            className="relative w-full max-w-md rounded-[5px] bg-white p-6 shadow-elevated"
+            className="relative w-full max-w-md rounded-[10px] bg-white p-6 shadow-elevated"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -147,7 +147,7 @@ export default function TestimonialsSection() {
             </p>
 
             {submittedMsg ? (
-              <div className="mt-5 rounded-[5px] border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+              <div className="mt-5 rounded-[10px] border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
                 <div className="flex items-center gap-2 font-bold">
                   <CheckCircle2 className="h-5 w-5 text-emerald-600" />
                   Review Submitted

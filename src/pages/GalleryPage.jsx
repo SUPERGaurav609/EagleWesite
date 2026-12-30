@@ -114,7 +114,7 @@ export default function GalleryPage() {
           {loading ? (
             <div className="py-16 text-center text-sm text-slate-500">Loading gallery photos...</div>
           ) : items.length === 0 ? (
-            <div className="mt-8 rounded-[5px] border border-slate-200/80 bg-white py-16 text-center shadow-[0_6px_22px_rgba(15,39,68,0.08)]">
+            <div className="mt-8 rounded-[10px] border border-slate-200/80 bg-white py-16 text-center shadow-[0_6px_22px_rgba(15,39,68,0.08)]">
               <ImageIcon className="mx-auto h-10 w-10 text-slate-300" />
               <p className="mt-3 text-sm font-semibold text-slate-700">
                 No gallery photos available yet.
@@ -127,15 +127,15 @@ export default function GalleryPage() {
                   key={item.id}
                   type="button"
                   onClick={() => setLightboxIdx(idx)}
-                  className="group flex flex-col overflow-hidden rounded-[5px] border border-slate-200/80 bg-white text-left shadow-[0_8px_28px_rgba(15,39,68,0.10)] transition duration-200 hover:-translate-y-1 hover:border-[#1B4978]/40 hover:shadow-[0_16px_38px_rgba(15,39,68,0.16)]"
+                  className="group flex flex-col overflow-hidden rounded-[10px] border border-slate-200/80 bg-white text-left shadow-[0_8px_28px_rgba(15,39,68,0.10)] transition duration-200 hover:-translate-y-1 hover:border-[#1B4978]/40 hover:shadow-[0_16px_38px_rgba(15,39,68,0.16)]"
                 >
                   <div className="relative flex h-56 w-full items-center justify-center overflow-hidden bg-slate-50 p-2">
                     <img
                       src={item.image}
                       alt={item.title}
-                      className="h-full w-full rounded-[5px] object-contain transition duration-500 group-hover:scale-[1.03]"
+                      className="h-full w-full rounded-[10px] object-contain transition duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-[5px] bg-white/90 text-[#0F2744] opacity-0 shadow-sm transition group-hover:opacity-100">
+                    <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/90 text-[#0F2744] opacity-0 shadow-sm transition group-hover:opacity-100">
                       <Maximize2 className="h-4 w-4" />
                     </span>
                   </div>
@@ -166,14 +166,14 @@ export default function GalleryPage() {
           onClick={() => setLightboxIdx(-1)}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-[5px] border border-slate-700/60 bg-white shadow-2xl"
+            className="relative w-full max-w-4xl overflow-hidden rounded-[10px] border border-slate-700/60 bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setLightboxIdx(-1)}
               aria-label="Close lightbox"
-              className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-[5px] border border-slate-200 bg-white/95 text-[#0F2744] shadow-sm transition hover:bg-[#0F2744] hover:text-white"
+              className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-[10px] border border-slate-200 bg-white/95 text-[#0F2744] shadow-sm transition hover:bg-[#0F2744] hover:text-white"
             >
               <X className="h-5 w-5" />
             </button>
@@ -191,7 +191,7 @@ export default function GalleryPage() {
                     type="button"
                     aria-label="Previous photo"
                     onClick={handlePrev}
-                    className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[5px] border border-slate-200 bg-white/95 text-[#0F2744] shadow-sm transition hover:bg-[#0F2744] hover:text-white"
+                    className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[10px] border border-slate-200 bg-white/95 text-[#0F2744] shadow-sm transition hover:bg-[#0F2744] hover:text-white"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -199,7 +199,7 @@ export default function GalleryPage() {
                     type="button"
                     aria-label="Next photo"
                     onClick={handleNext}
-                    className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[5px] border border-slate-200 bg-white/95 text-[#0F2744] shadow-sm transition hover:bg-[#0F2744] hover:text-white"
+                    className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[10px] border border-slate-200 bg-white/95 text-[#0F2744] shadow-sm transition hover:bg-[#0F2744] hover:text-white"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -214,7 +214,7 @@ export default function GalleryPage() {
                   <p className="mt-1 text-xs text-slate-600">{activeItem.description}</p>
                 )}
               </div>
-              <span className="rounded-[5px] bg-[#EDF3FA] px-3 py-1 text-xs font-semibold text-[#0F2744]">
+              <span className="rounded-[10px] bg-[#EDF3FA] px-3 py-1 text-xs font-semibold text-[#0F2744]">
                 {lightboxIdx + 1} / {items.length}
               </span>
             </div>

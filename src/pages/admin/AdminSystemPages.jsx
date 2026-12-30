@@ -170,7 +170,7 @@ export function AdminProfilePage() {
 
       {feedback.text && (
         <div
-          className={`flex items-center gap-2 rounded-[5px] border px-4 py-3 text-xs font-semibold ${
+          className={`flex items-center gap-2 rounded-[10px] border px-4 py-3 text-xs font-semibold ${
             feedback.type === 'error'
               ? 'border-rose-200 bg-rose-50 text-rose-700'
               : 'border-emerald-200 bg-emerald-50 text-emerald-800'
@@ -186,23 +186,23 @@ export function AdminProfilePage() {
       )}
 
       {/* Top Profile Summary + Photo Upload Card */}
-      <div className="flex flex-wrap items-center justify-between gap-6 rounded-[5px] border border-slate-200/80 border-l-4 border-l-[#0F2744] bg-white p-6 shadow-[0_8px_28px_rgba(15,39,68,0.08)]">
+      <div className="flex flex-wrap items-center justify-between gap-6 rounded-[10px] border border-slate-200/80 border-l-4 border-l-[#0F2744] bg-white p-6 shadow-[0_8px_28px_rgba(15,39,68,0.08)]">
         <div className="flex items-center gap-5">
           <div className="relative h-20 w-20 shrink-0">
             {profile.photo ? (
               <img
                 src={profile.photo}
                 alt={profile.name || 'Admin'}
-                className="h-20 w-20 rounded-[5px] border border-slate-200 object-cover shadow-sm"
+                className="h-20 w-20 rounded-[10px] border border-slate-200 object-cover shadow-sm"
               />
             ) : (
-              <div className="flex h-20 w-20 items-center justify-center rounded-[5px] bg-gradient-to-br from-[#0F2744] to-[#1B4978] text-xl font-extrabold text-white shadow-sm">
+              <div className="flex h-20 w-20 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#0F2744] to-[#1B4978] text-xl font-extrabold text-white shadow-sm">
                 {initials}
               </div>
             )}
             <label
               title="Change profile photo"
-              className="absolute -bottom-2 -right-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-[5px] bg-[#C8962E] text-slate-950 shadow-md transition hover:brightness-95"
+              className="absolute -bottom-2 -right-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-[10px] bg-[#C8962E] text-slate-950 shadow-md transition hover:brightness-95"
             >
               <Camera className="h-4 w-4" />
               <input
@@ -215,7 +215,7 @@ export function AdminProfilePage() {
           </div>
 
           <div>
-            <span className="inline-block rounded-[5px] bg-[#EDF3FA] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1B4978]">
+            <span className="inline-block rounded-[10px] bg-[#EDF3FA] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1B4978]">
               {profile.role || 'Super Admin'}
             </span>
             <h3 className="mt-1 text-lg font-extrabold text-[#0F2744]">
@@ -226,7 +226,7 @@ export function AdminProfilePage() {
           </div>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-[5px] border border-[#1B4978]/30 bg-[#EDF3FA] px-4 py-2.5 text-xs font-semibold text-[#0F2744] transition hover:bg-[#0F2744] hover:text-white">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-[10px] border border-[#1B4978]/30 bg-[#EDF3FA] px-4 py-2.5 text-xs font-semibold text-[#0F2744] transition hover:bg-[#0F2744] hover:text-white">
           <Camera className="h-4 w-4" />
           {savingPhoto ? 'Uploading...' : 'Change Profile Photo'}
           <input
@@ -242,7 +242,7 @@ export function AdminProfilePage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <form
           onSubmit={handleProfile}
-          className="space-y-4 rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_8px_28px_rgba(15,39,68,0.08)]"
+          className="space-y-4 rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_8px_28px_rgba(15,39,68,0.08)]"
         >
           <div>
             <h3 className="text-lg font-bold text-[#0F2744]">Edit Profile Details</h3>
@@ -319,7 +319,7 @@ export function AdminProfilePage() {
           <button
             type="submit"
             disabled={savingProfile}
-            className="inline-flex items-center justify-center gap-2 rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-5 py-2.5 text-xs font-bold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110 disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-5 py-2.5 text-xs font-bold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110 disabled:opacity-60"
           >
             <Save className="h-4 w-4" />
             {savingProfile ? 'Saving...' : 'Save Profile Changes'}
@@ -328,7 +328,7 @@ export function AdminProfilePage() {
 
         <form
           onSubmit={handlePwd}
-          className="flex flex-col justify-between space-y-4 rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#1B4978] bg-white p-6 shadow-[0_8px_28px_rgba(15,39,68,0.08)]"
+          className="flex flex-col justify-between space-y-4 rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#1B4978] bg-white p-6 shadow-[0_8px_28px_rgba(15,39,68,0.08)]"
         >
           <div className="space-y-4">
             <div>
@@ -374,7 +374,7 @@ export function AdminProfilePage() {
           <button
             type="submit"
             disabled={savingPwd}
-            className="inline-flex w-fit items-center justify-center gap-2 rounded-[5px] bg-[#C8962E] px-5 py-2.5 text-xs font-bold text-slate-950 shadow-sm transition hover:brightness-95 disabled:opacity-60"
+            className="inline-flex w-fit items-center justify-center gap-2 rounded-[10px] bg-[#C8962E] px-5 py-2.5 text-xs font-bold text-slate-950 shadow-sm transition hover:brightness-95 disabled:opacity-60"
           >
             <Lock className="h-4 w-4" />
             {savingPwd ? 'Updating...' : 'Change Password'}

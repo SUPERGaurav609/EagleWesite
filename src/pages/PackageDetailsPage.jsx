@@ -243,7 +243,7 @@ export default function PackageDetailsPage() {
           {/* Dedicated Package Booking Form (Full Package / Per Person auto price) */}
           <div
             id="book-package"
-            className="overflow-hidden rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_10px_30px_rgba(15,39,68,0.10)]"
+            className="overflow-hidden rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_10px_30px_rgba(15,39,68,0.10)]"
           >
             <div className="border-b border-slate-100 bg-[#F8FAFC] px-6 py-5 sm:px-8">
               <h2 className="text-lg font-bold tracking-tight text-[#0F2744] sm:text-xl">
@@ -256,7 +256,7 @@ export default function PackageDetailsPage() {
 
             <div className="p-6 sm:p-8">
               {bookingSuccess ? (
-                <div className="rounded-[5px] border border-emerald-200 bg-emerald-50 p-6 text-center">
+                <div className="rounded-[10px] border border-emerald-200 bg-emerald-50 p-6 text-center">
                   <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
                   <h3 className="mt-3 text-lg font-extrabold text-emerald-900">
                     Booking Request Received!
@@ -287,14 +287,14 @@ export default function PackageDetailsPage() {
                       ).waLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-[5px] bg-[#22C55E] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#16A34A]"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-[10px] bg-[#22C55E] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#16A34A]"
                     >
                       <MessageCircle className="h-4 w-4" />
                       Send on WhatsApp
                     </a>
                     <Link
                       to={`/booking-status?ref=${bookingSuccess.bookingRef}`}
-                      className="rounded-[5px] bg-[#0F2744] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#1B4978]"
+                      className="rounded-[10px] bg-[#0F2744] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#1B4978]"
                     >
                       Track Booking Status →
                     </Link>
@@ -311,7 +311,7 @@ export default function PackageDetailsPage() {
                           mobile: '',
                         });
                       }}
-                      className="rounded-[5px] border border-[#0F2744] bg-white px-5 py-2.5 text-xs font-bold text-[#0F2744] transition hover:bg-slate-50"
+                      className="rounded-[10px] border border-[#0F2744] bg-white px-5 py-2.5 text-xs font-bold text-[#0F2744] transition hover:bg-slate-50"
                     >
                       Book Another Trip
                     </button>
@@ -381,7 +381,7 @@ export default function PackageDetailsPage() {
                   </div>
 
                   {formError && (
-                    <div className="rounded-[5px] border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-semibold text-rose-700">
+                    <div className="rounded-[10px] border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-semibold text-rose-700">
                       {formError}
                     </div>
                   )}
@@ -542,7 +542,7 @@ export default function PackageDetailsPage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex items-center justify-center gap-2 rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-7 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(15,39,68,0.25)] transition hover:brightness-110 disabled:opacity-60"
+                      className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-7 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(15,39,68,0.25)] transition hover:brightness-110 disabled:opacity-60"
                     >
                       {submitting ? 'Confirming...' : 'Confirm Package Booking'}
                     </button>

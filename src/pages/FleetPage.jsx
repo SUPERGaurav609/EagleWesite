@@ -70,7 +70,7 @@ export default function FleetPage() {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`rounded-[5px] px-4 py-2 text-xs font-semibold transition ${
+                className={`rounded-[10px] px-4 py-2 text-xs font-semibold transition ${
                   category === cat
                     ? 'bg-[#0F2744] text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)]'
                     : 'border border-slate-200/80 bg-white text-slate-700 shadow-[0_3px_10px_rgba(15,39,68,0.06)] hover:border-[#1B4978] hover:text-[#0F2744]'

@@ -83,7 +83,7 @@ export default function AdminLegalPages() {
           href={currentTab.publicUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-[5px] border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0F2744] shadow-sm transition hover:border-[#1B4978] hover:bg-[#EDF3FA]"
+          className="inline-flex items-center gap-1.5 rounded-[10px] border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0F2744] shadow-sm transition hover:border-[#1B4978] hover:bg-[#EDF3FA]"
         >
           Preview {currentTab.label} <ExternalLink className="h-3.5 w-3.5" />
         </a>
@@ -99,7 +99,7 @@ export default function AdminLegalPages() {
               key={tab.slug}
               type="button"
               onClick={() => setActiveSlug(tab.slug)}
-              className={`inline-flex items-center gap-2 rounded-[5px] border px-4 py-2.5 text-xs font-bold transition ${
+              className={`inline-flex items-center gap-2 rounded-[10px] border px-4 py-2.5 text-xs font-bold transition ${
                 active
                   ? 'border-[#0F2744] bg-[#0F2744] text-white shadow-sm'
                   : 'border-slate-200 bg-white text-[#0F2744] hover:border-[#1B4978]/40 hover:bg-[#EDF3FA]'
@@ -115,7 +115,7 @@ export default function AdminLegalPages() {
       {/* Feedback Banner */}
       {feedback.message && (
         <div
-          className={`flex items-center gap-2 rounded-[5px] border px-4 py-2.5 text-xs font-semibold ${
+          className={`flex items-center gap-2 rounded-[10px] border px-4 py-2.5 text-xs font-semibold ${
             feedback.type === 'success'
               ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
               : 'border-rose-200 bg-rose-50 text-rose-700'
@@ -133,7 +133,7 @@ export default function AdminLegalPages() {
       {/* Editor Form */}
       <form
         onSubmit={handleSave}
-        className="space-y-5 rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_6px_22px_rgba(15,39,68,0.08)]"
+        className="space-y-5 rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_6px_22px_rgba(15,39,68,0.08)]"
       >
         {loading ? (
           <div className="py-12 text-center text-sm text-slate-500">Loading editor...</div>
@@ -182,7 +182,7 @@ export default function AdminLegalPages() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-[5px] bg-[#0F2744] px-6 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#1B4978] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#0F2744] px-6 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#1B4978] disabled:opacity-60"
               >
                 <Save className="h-4 w-4" />
                 {saving ? 'Saving...' : `Save ${currentTab.label}`}

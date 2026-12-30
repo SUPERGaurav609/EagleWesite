@@ -107,9 +107,9 @@ export default function ContactPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <a
               href={telHref}
-              className="group rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#1B4978] bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,39,68,0.15)]"
+              className="group rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#1B4978] bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,39,68,0.15)]"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978] transition group-hover:bg-[#0F2744] group-hover:text-white">
+              <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978] transition group-hover:bg-[#0F2744] group-hover:text-white">
                 <Phone className="h-5 w-5" />
               </span>
               <h2 className="mt-4 font-display text-base font-bold text-[#0F2744]">
@@ -121,9 +121,9 @@ export default function ContactPage() {
 
             <a
               href={`mailto:${siteSettings.email}`}
-              className="group rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#C8962E] bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,39,68,0.15)]"
+              className="group rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#C8962E] bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,39,68,0.15)]"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-[5px] bg-[#FDF8EC] text-[#C8962E] transition group-hover:bg-[#C8962E] group-hover:text-slate-950">
+              <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#FDF8EC] text-[#C8962E] transition group-hover:bg-[#C8962E] group-hover:text-slate-950">
                 <Mail className="h-5 w-5" />
               </span>
               <h2 className="mt-4 font-display text-base font-bold text-[#0F2744]">Email Desk</h2>
@@ -133,8 +133,8 @@ export default function ContactPage() {
               <p className="mt-1 text-xs text-slate-500">Corporate quotes &amp; GST invoices</p>
             </a>
 
-            <div className="group rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#1B4978] bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,39,68,0.15)]">
-              <span className="flex h-10 w-10 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978] transition group-hover:bg-[#0F2744] group-hover:text-white">
+            <div className="group rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#1B4978] bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,39,68,0.15)]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978] transition group-hover:bg-[#0F2744] group-hover:text-white">
                 <MapPin className="h-5 w-5" />
               </span>
               <h2 className="mt-4 font-display text-base font-bold text-[#0F2744]">Head Office</h2>
@@ -145,9 +145,9 @@ export default function ContactPage() {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#22C55E] bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,39,68,0.15)]"
+              className="group rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#22C55E] bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,39,68,0.15)]"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-[5px] bg-emerald-50 text-[#16A34A] transition group-hover:bg-[#22C55E] group-hover:text-white">
+              <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-emerald-50 text-[#16A34A] transition group-hover:bg-[#22C55E] group-hover:text-white">
                 <MessageCircle className="h-5 w-5" />
               </span>
               <h2 className="mt-4 font-display text-base font-bold text-[#0F2744]">
@@ -167,7 +167,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
             {/* Left: Send an Enquiry Form */}
-            <div className="rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#1B4978] bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] sm:p-8 lg:col-span-7">
+            <div className="rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#1B4978] bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] sm:p-8 lg:col-span-7">
               <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#C8962E]">
                 Quick Response Desk
               </span>
@@ -179,7 +179,7 @@ export default function ContactPage() {
               </p>
 
               {sent ? (
-                <div className="mt-6 rounded-[5px] border border-emerald-200 bg-emerald-50 p-6 text-emerald-900">
+                <div className="mt-6 rounded-[10px] border border-emerald-200 bg-emerald-50 p-6 text-emerald-900">
                   <CheckCircle2 className="h-8 w-8 text-emerald-600" />
                   <h3 className="mt-2 font-display text-lg font-bold">Thank You!</h3>
                   <p className="mt-1 text-sm">
@@ -199,7 +199,7 @@ export default function ContactPage() {
                         message: '',
                       });
                     }}
-                    className="mt-4 rounded-[5px] bg-[#0F2744] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#1B4978]"
+                    className="mt-4 rounded-[10px] bg-[#0F2744] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#1B4978]"
                   >
                     Send Another Enquiry
                   </button>
@@ -214,7 +214,7 @@ export default function ContactPage() {
                       <select
                         value={form.type}
                         onChange={(e) => setForm((p) => ({ ...p, type: e.target.value }))}
-                        className="input-field rounded-[5px]"
+                        className="input-field rounded-[10px]"
                       >
                         <option value="contact">General Contact</option>
                         <option value="customer">Customer / Corporate Quote</option>
@@ -229,7 +229,7 @@ export default function ContactPage() {
                         placeholder="Your Full Name"
                         value={form.name}
                         onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                        className="input-field rounded-[5px]"
+                        className="input-field rounded-[10px]"
                         required
                       />
                     </div>
@@ -242,7 +242,7 @@ export default function ContactPage() {
                         placeholder="+91 98765 43210"
                         value={form.mobile}
                         onChange={(e) => setForm((p) => ({ ...p, mobile: e.target.value }))}
-                        className="input-field rounded-[5px]"
+                        className="input-field rounded-[10px]"
                         required
                       />
                     </div>
@@ -255,7 +255,7 @@ export default function ContactPage() {
                         placeholder="you@example.com"
                         value={form.email}
                         onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
-                        className="input-field rounded-[5px]"
+                        className="input-field rounded-[10px]"
                       />
                     </div>
                     <div>
@@ -267,7 +267,7 @@ export default function ContactPage() {
                         placeholder="e.g. New Delhi"
                         value={form.city}
                         onChange={(e) => setForm((p) => ({ ...p, city: e.target.value }))}
-                        className="input-field rounded-[5px]"
+                        className="input-field rounded-[10px]"
                       />
                     </div>
                     <div>
@@ -279,7 +279,7 @@ export default function ContactPage() {
                         placeholder="Outstation / Wedding / Corporate"
                         value={form.subject}
                         onChange={(e) => setForm((p) => ({ ...p, subject: e.target.value }))}
-                        className="input-field rounded-[5px]"
+                        className="input-field rounded-[10px]"
                       />
                     </div>
                   </div>
@@ -292,14 +292,14 @@ export default function ContactPage() {
                       placeholder="How can we help with your trip? *"
                       value={form.message}
                       onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
-                      className="input-field rounded-[5px]"
+                      className="input-field rounded-[10px]"
                       required
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={loading}
-                    className="btn-primary rounded-[5px] px-6 py-3"
+                    className="btn-primary rounded-[10px] px-6 py-3"
                   >
                     <Send className="h-4 w-4 text-[#C8962E]" />
                     {loading ? 'Sending...' : 'Send Enquiry'}
@@ -309,7 +309,7 @@ export default function ContactPage() {
             </div>
 
             {/* Right: Google Map with Location Marker */}
-            <div className="flex flex-col overflow-hidden rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#C8962E] bg-white shadow-[0_4px_18px_rgba(15,39,68,0.08)] lg:col-span-5">
+            <div className="flex flex-col overflow-hidden rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#C8962E] bg-white shadow-[0_4px_18px_rgba(15,39,68,0.08)] lg:col-span-5">
               <div className="border-b border-slate-100 px-6 py-5">
                 <div className="flex items-center justify-between gap-3">
                   <div>
@@ -320,7 +320,7 @@ export default function ContactPage() {
                       Head Office Map
                     </h2>
                   </div>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] bg-[#FDF8EC] text-[#C8962E]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#FDF8EC] text-[#C8962E]">
                     <MapPin className="h-5 w-5" />
                   </span>
                 </div>
@@ -347,7 +347,7 @@ export default function ContactPage() {
                   href={mapDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#0F2744] px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-[#1B4978]"
+                  className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#0F2744] px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-[#1B4978]"
                 >
                   Get Directions <ExternalLink className="h-3.5 w-3.5" />
                 </a>

@@ -98,7 +98,7 @@ function CategoryDonutChart({ items, total }) {
             <Link
               key={item.key}
               to={TYPE_LINKS[item.key] || '/admin/bookings'}
-              className="flex items-center justify-between gap-2 rounded-[5px] border border-slate-100 bg-[#F8FAFC] px-3 py-2 text-xs transition hover:border-[#1B4978]/30 hover:bg-white"
+              className="flex items-center justify-between gap-2 rounded-[10px] border border-slate-100 bg-[#F8FAFC] px-3 py-2 text-xs transition hover:border-[#1B4978]/30 hover:bg-white"
             >
               <span className="flex items-center gap-2 font-semibold text-[#0F2744]">
                 <span
@@ -138,7 +138,7 @@ function DailyTrendBarChart({ data, metric }) {
               className="relative flex h-full flex-1 flex-col items-center justify-end"
             >
               {isHov && (
-                <div className="pointer-events-none absolute -top-2 z-10 -translate-y-full whitespace-nowrap rounded-[5px] bg-[#0F2744] px-2.5 py-1.5 text-[10px] font-bold text-white shadow-lg">
+                <div className="pointer-events-none absolute -top-2 z-10 -translate-y-full whitespace-nowrap rounded-[10px] bg-[#0F2744] px-2.5 py-1.5 text-[10px] font-bold text-white shadow-lg">
                   <div>{d.label}</div>
                   <div className="text-[#C8962E]">
                     {metric === 'revenue'
@@ -209,14 +209,14 @@ export default function AdminDashboardPage() {
 
   if (error || !data) {
     return (
-      <div className="rounded-[5px] border border-rose-200 bg-rose-50 p-6 text-center">
+      <div className="rounded-[10px] border border-rose-200 bg-rose-50 p-6 text-center">
         <p className="text-sm font-bold text-rose-700">
           {error || 'Dashboard API response failed. Please make sure backend server is running.'}
         </p>
         <button
           type="button"
           onClick={loadStats}
-          className="mt-3 inline-flex items-center gap-1.5 rounded-[5px] bg-[#0F2744] px-4 py-2 text-xs font-bold text-white"
+          className="mt-3 inline-flex items-center gap-1.5 rounded-[10px] bg-[#0F2744] px-4 py-2 text-xs font-bold text-white"
         >
           <RefreshCw className="h-3.5 w-3.5" /> Retry
         </button>
@@ -304,7 +304,7 @@ export default function AdminDashboardPage() {
         <button
           type="button"
           onClick={loadStats}
-          className="inline-flex items-center gap-1.5 rounded-[5px] border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0F2744] shadow-sm transition hover:border-[#1B4978] hover:bg-[#EDF3FA]"
+          className="inline-flex items-center gap-1.5 rounded-[10px] border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-[#0F2744] shadow-sm transition hover:border-[#1B4978] hover:bg-[#EDF3FA]"
         >
           <RefreshCw className="h-3.5 w-3.5" /> Refresh Data
         </button>
@@ -318,7 +318,7 @@ export default function AdminDashboardPage() {
             <Link
               key={c.label}
               to={c.to}
-              className={`rounded-[5px] border border-slate-200/80 border-t-4 ${c.accent} bg-white p-4 shadow-[0_4px_16px_rgba(15,39,68,0.06)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,39,68,0.12)]`}
+              className={`rounded-[10px] border border-slate-200/80 border-t-4 ${c.accent} bg-white p-4 shadow-[0_4px_16px_rgba(15,39,68,0.06)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(15,39,68,0.12)]`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
@@ -336,7 +336,7 @@ export default function AdminDashboardPage() {
       {/* Charts Row: Bar Chart + Donut Chart */}
       <div className="grid gap-6 lg:grid-cols-3">
         {/* 7-Day Trend Bar Chart */}
-        <div className="rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-5 shadow-[0_6px_22px_rgba(15,39,68,0.08)] sm:p-6 lg:col-span-2">
+        <div className="rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-5 shadow-[0_6px_22px_rgba(15,39,68,0.08)] sm:p-6 lg:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <BarChart3 className="h-5 w-5 text-[#1B4978]" />
@@ -350,7 +350,7 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="inline-flex rounded-[5px] border border-slate-200 bg-slate-50 p-0.5 text-xs font-bold">
+            <div className="inline-flex rounded-[10px] border border-slate-200 bg-slate-50 p-0.5 text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setChartMetric('bookings')}
@@ -380,7 +380,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Booking Categories Donut Diagram */}
-        <div className="rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#C8962E] bg-white p-5 shadow-[0_6px_22px_rgba(15,39,68,0.08)] sm:p-6">
+        <div className="rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#C8962E] bg-white p-5 shadow-[0_6px_22px_rgba(15,39,68,0.08)] sm:p-6">
           <div className="mb-4 flex items-center gap-2">
             <PieChart className="h-5 w-5 text-[#C8962E]" />
             <div>
@@ -398,7 +398,7 @@ export default function AdminDashboardPage() {
       {/* Middle Row: Status Pipeline Diagram + Inventory Grid */}
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Booking Status Diagram */}
-        <div className="rounded-[5px] border border-slate-200/80 bg-white p-5 shadow-[0_6px_22px_rgba(15,39,68,0.07)] sm:p-6 lg:col-span-2">
+        <div className="rounded-[10px] border border-slate-200/80 bg-white p-5 shadow-[0_6px_22px_rgba(15,39,68,0.07)] sm:p-6 lg:col-span-2">
           <h3 className="text-base font-extrabold text-[#0F2744]">
             Booking Status Breakdown
           </h3>
@@ -440,7 +440,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Platform Modules Overview */}
-        <div className="rounded-[5px] border border-slate-200/80 bg-white p-5 shadow-[0_6px_22px_rgba(15,39,68,0.07)] sm:p-6">
+        <div className="rounded-[10px] border border-slate-200/80 bg-white p-5 shadow-[0_6px_22px_rgba(15,39,68,0.07)] sm:p-6">
           <h3 className="text-base font-extrabold text-[#0F2744]">Platform Modules</h3>
           <p className="mt-0.5 text-[11px] text-slate-500">Quick inventory overview</p>
 
@@ -451,7 +451,7 @@ export default function AdminDashboardPage() {
                 <Link
                   key={m.label}
                   to={m.to}
-                  className="rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] p-3 transition hover:border-[#1B4978]/40 hover:bg-white"
+                  className="rounded-[10px] border border-slate-200/80 bg-[#F8FAFC] p-3 transition hover:border-[#1B4978]/40 hover:bg-white"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-bold text-slate-500">{m.label}</span>
@@ -468,7 +468,7 @@ export default function AdminDashboardPage() {
 
       {/* Bottom Row: Recent Bookings + Quick Shortcuts */}
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="overflow-hidden rounded-[5px] border border-slate-200/80 bg-white shadow-[0_6px_22px_rgba(15,39,68,0.07)] lg:col-span-2">
+        <div className="overflow-hidden rounded-[10px] border border-slate-200/80 bg-white shadow-[0_6px_22px_rgba(15,39,68,0.07)] lg:col-span-2">
           <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
             <h3 className="text-base font-extrabold text-[#0F2744]">Recent Bookings</h3>
             <Link
@@ -521,7 +521,7 @@ export default function AdminDashboardPage() {
                         </td>
                         <td className="whitespace-nowrap px-5 py-3">
                           <span
-                            className={`rounded-[5px] px-2 py-0.5 text-[10px] font-bold uppercase ${meta.badge}`}
+                            className={`rounded-[10px] px-2 py-0.5 text-[10px] font-bold uppercase ${meta.badge}`}
                           >
                             {b.status}
                           </span>
@@ -535,7 +535,7 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="space-y-3 rounded-[5px] border border-slate-200/80 bg-white p-6 shadow-[0_6px_22px_rgba(15,39,68,0.07)]">
+        <div className="space-y-3 rounded-[10px] border border-slate-200/80 bg-white p-6 shadow-[0_6px_22px_rgba(15,39,68,0.07)]">
           <h3 className="text-base font-extrabold text-[#0F2744]">Quick Admin Shortcuts</h3>
           {[
             { label: 'Tour Packages', to: '/admin/packages' },
@@ -549,7 +549,7 @@ export default function AdminDashboardPage() {
             <Link
               key={item.to}
               to={item.to}
-              className="flex items-center justify-between rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] px-4 py-2.5 text-xs font-bold text-[#0F2744] transition hover:border-[#1B4978] hover:bg-[#EDF3FA]"
+              className="flex items-center justify-between rounded-[10px] border border-slate-200/80 bg-[#F8FAFC] px-4 py-2.5 text-xs font-bold text-[#0F2744] transition hover:border-[#1B4978] hover:bg-[#EDF3FA]"
             >
               <span>{item.label}</span>
               <ArrowRight className="h-4 w-4 text-[#C8962E]" />

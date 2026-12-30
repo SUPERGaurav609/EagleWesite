@@ -34,13 +34,13 @@ export default function AdminLoginPage() {
         className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#09192D] via-[#0F2744] to-[#1B4978] px-4 py-12"
         style={{ fontFamily: "'Roboto Variable', 'Roboto', system-ui, sans-serif" }}
       >
-        <div className="w-full max-w-md rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#C8962E] bg-white p-8 shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+        <div className="w-full max-w-md rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#C8962E] bg-white p-8 shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
           <div className="flex justify-center">
             <BrandLogo variant="dark" to="/" />
           </div>
 
           <div className="mt-6 text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#EDF3FA] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1B4978]">
+            <span className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#EDF3FA] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1B4978]">
               <ShieldCheck className="h-3.5 w-3.5" /> Secure Admin Access
             </span>
             <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0F2744]">
@@ -95,7 +95,7 @@ export default function AdminLoginPage() {
             </div>
 
             {error && (
-              <div className="rounded-[5px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+              <div className="rounded-[10px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
                 {error}
               </div>
             )}
@@ -103,7 +103,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] py-3 text-xs font-bold text-white shadow-[0_8px_20px_rgba(15,39,68,0.28)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] py-3 text-xs font-bold text-white shadow-[0_8px_20px_rgba(15,39,68,0.28)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
             >
               {loading ? 'Signing In...' : 'Sign In to Dashboard'}
               <ArrowRight className="h-4 w-4" />

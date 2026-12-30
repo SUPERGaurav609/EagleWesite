@@ -43,7 +43,7 @@ export default function RoutesPage() {
         style={{ fontFamily: "'Roboto Variable', 'Roboto', system-ui, sans-serif" }}
       >
         <div className="mx-auto max-w-[1400px] space-y-12 px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_8px_28px_rgba(15,39,68,0.08)]">
+          <div className="overflow-hidden rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_8px_28px_rgba(15,39,68,0.08)]">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-600">
@@ -83,7 +83,7 @@ export default function RoutesPage() {
                       <td className="whitespace-nowrap px-6 py-4 text-right">
                         <Link
                           to={`/routes/${rt.slug}`}
-                          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[5px] bg-[#0F2744] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#1B4978]"
+                          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] bg-[#0F2744] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#1B4978]"
                         >
                           View &amp; Book <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                         </Link>
@@ -104,7 +104,7 @@ export default function RoutesPage() {
                 <Link
                   key={c.id}
                   to={`/city/${c.slug}`}
-                  className="rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-5 shadow-[0_6px_18px_rgba(15,39,68,0.08)] transition hover:-translate-y-0.5 hover:border-[#1B4978]"
+                  className="rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-5 shadow-[0_6px_18px_rgba(15,39,68,0.08)] transition hover:-translate-y-0.5 hover:border-[#1B4978]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="inline-flex items-center gap-1.5 font-bold text-[#0F2744]">

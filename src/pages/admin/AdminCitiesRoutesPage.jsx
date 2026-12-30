@@ -123,14 +123,14 @@ export function AdminCitiesPage() {
         <button
           type="button"
           onClick={openAdd}
-          className="inline-flex items-center gap-2 rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-5 py-2.5 text-xs font-bold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110"
+          className="inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-5 py-2.5 text-xs font-bold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110"
         >
           <Plus className="h-4 w-4" /> Add City
         </button>
       </div>
 
       {feedback.text && (
-        <div className="flex items-center gap-2 rounded-[5px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
+        <div className="flex items-center gap-2 rounded-[10px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
           <CheckCircle2 className="h-4 w-4" /> {feedback.text}
         </div>
       )}
@@ -156,7 +156,7 @@ export function AdminCitiesPage() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-[5px] bg-white/10 text-white hover:bg-white/20"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/10 text-white hover:bg-white/20"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -164,7 +164,7 @@ export function AdminCitiesPage() {
             <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
               <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto p-6">
                 {modalError && (
-                  <div className="flex items-center gap-2 rounded-[5px] border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
+                  <div className="flex items-center gap-2 rounded-[10px] border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
                     <AlertCircle className="h-4 w-4" /> {modalError}
                   </div>
                 )}
@@ -234,7 +234,7 @@ export function AdminCitiesPage() {
                       onChange={(e) => setForm((p) => ({ ...p, imageUrl: e.target.value }))}
                       className="input-field !rounded-[10px] flex-1 min-w-[200px]"
                     />
-                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-[5px] border border-[#1B4978]/30 bg-[#EDF3FA] px-4 py-2.5 text-xs font-semibold text-[#0F2744] transition hover:bg-[#0F2744] hover:text-white">
+                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-[10px] border border-[#1B4978]/30 bg-[#EDF3FA] px-4 py-2.5 text-xs font-semibold text-[#0F2744] transition hover:bg-[#0F2744] hover:text-white">
                       <Upload className="h-4 w-4" />
                       Upload Image
                       <input
@@ -250,7 +250,7 @@ export function AdminCitiesPage() {
                       <img
                         src={form.imageUrl}
                         alt={form.name || 'City preview'}
-                        className="h-36 w-full rounded-[5px] bg-white object-contain"
+                        className="h-36 w-full rounded-[10px] bg-white object-contain"
                       />
                     </div>
                   )}
@@ -282,14 +282,14 @@ export function AdminCitiesPage() {
                   <button
                     type="button"
                     onClick={closeModal}
-                    className="rounded-[5px] border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700"
+                    className="rounded-[10px] border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-5 py-2 text-xs font-bold text-white"
+                    className="rounded-[10px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-5 py-2 text-xs font-bold text-white"
                   >
                     {saving ? 'Saving...' : form.id ? 'Update City' : 'Add City'}
                   </button>
@@ -303,11 +303,11 @@ export function AdminCitiesPage() {
       {loading ? (
         <p className="text-sm text-slate-500">Loading cities...</p>
       ) : cities.length === 0 ? (
-        <div className="rounded-[5px] border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
+        <div className="rounded-[10px] border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
           No cities added yet. Click <strong>Add City</strong> to add your first city.
         </div>
       ) : (
-        <div className="overflow-hidden rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_6px_22px_rgba(15,39,68,0.08)]">
+        <div className="overflow-hidden rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_6px_22px_rgba(15,39,68,0.08)]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-600">
@@ -339,7 +339,7 @@ export function AdminCitiesPage() {
                       /city/{c.slug}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3.5">
-                      <span className="rounded-[5px] bg-[#EDF3FA] px-2.5 py-0.5 text-[11px] font-bold text-[#0F2744]">
+                      <span className="rounded-[10px] bg-[#EDF3FA] px-2.5 py-0.5 text-[11px] font-bold text-[#0F2744]">
                         {c.cabsAvailable}
                       </span>
                     </td>
@@ -357,7 +357,7 @@ export function AdminCitiesPage() {
                           load();
                         }}
                         title="Click to toggle Active / Inactive"
-                        className={`rounded-[5px] px-2.5 py-1 text-[10px] font-bold uppercase transition ${
+                        className={`rounded-[10px] px-2.5 py-1 text-[10px] font-bold uppercase transition ${
                           c.isActive !== false
                             ? 'bg-emerald-600 text-white hover:bg-emerald-700'
                             : 'bg-slate-500 text-white hover:bg-slate-600'
@@ -373,7 +373,7 @@ export function AdminCitiesPage() {
                           onClick={() => setViewCity(c)}
                           title="View city details"
                           aria-label="View city details"
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[5px] border border-slate-200 bg-slate-50 text-[#1B4978] transition hover:bg-[#EDF3FA]"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-slate-200 bg-slate-50 text-[#1B4978] transition hover:bg-[#EDF3FA]"
                         >
                           <Eye className="h-3.5 w-3.5" />
                         </button>
@@ -394,7 +394,7 @@ export function AdminCitiesPage() {
                           }}
                           title="Edit city"
                           aria-label="Edit city"
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[5px] border border-slate-200 bg-slate-50 text-[#0F2744] transition hover:bg-[#EDF3FA]"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-slate-200 bg-slate-50 text-[#0F2744] transition hover:bg-[#EDF3FA]"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                         </button>
@@ -403,7 +403,7 @@ export function AdminCitiesPage() {
                           onClick={() => routeService.deleteDestination(c.id).then(load)}
                           title="Delete city"
                           aria-label="Delete city"
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[5px] text-rose-600 transition hover:bg-rose-50"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] text-rose-600 transition hover:bg-rose-50"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -445,7 +445,7 @@ export function AdminCitiesPage() {
               <button
                 type="button"
                 onClick={() => setViewCity(null)}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-[5px] bg-white/10 text-white hover:bg-white/20"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/10 text-white hover:bg-white/20"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
@@ -458,7 +458,7 @@ export function AdminCitiesPage() {
                   <img
                     src={viewCity.imageUrl}
                     alt={viewCity.name}
-                    className="h-48 w-full rounded-[5px] bg-white object-contain"
+                    className="h-48 w-full rounded-[10px] bg-white object-contain"
                   />
                 </div>
               )}
@@ -513,7 +513,7 @@ export function AdminCitiesPage() {
               <button
                 type="button"
                 onClick={() => setViewCity(null)}
-                className="rounded-[5px] bg-[#0F2744] px-5 py-2 text-xs font-bold text-white hover:bg-[#1B4978]"
+                className="rounded-[10px] bg-[#0F2744] px-5 py-2 text-xs font-bold text-white hover:bg-[#1B4978]"
               >
                 Close
               </button>
@@ -752,7 +752,7 @@ export function AdminRoutesPage() {
           <button
             type="button"
             onClick={openAdd}
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-5 text-xs font-bold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-[10px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-5 text-xs font-bold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110"
           >
             <Plus className="h-4 w-4" /> Add Route
           </button>
@@ -760,7 +760,7 @@ export function AdminRoutesPage() {
       </div>
 
       {feedback.text && (
-        <div className="flex items-center gap-2 rounded-[5px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
+        <div className="flex items-center gap-2 rounded-[10px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
           <CheckCircle2 className="h-4 w-4" /> {feedback.text}
         </div>
       )}
@@ -787,7 +787,7 @@ export function AdminRoutesPage() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-[5px] bg-white/10 text-white transition hover:bg-white/20"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/10 text-white transition hover:bg-white/20"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
@@ -798,7 +798,7 @@ export function AdminRoutesPage() {
               {/* Scrollable Form Body */}
               <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto p-6">
                 {modalError && (
-                  <div className="flex items-center gap-2 rounded-[5px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+                  <div className="flex items-center gap-2 rounded-[10px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
                     <AlertCircle className="h-4 w-4 shrink-0" /> {modalError}
                   </div>
                 )}
@@ -1008,14 +1008,14 @@ export function AdminRoutesPage() {
                   <button
                     type="button"
                     onClick={closeModal}
-                    className="rounded-[5px] border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+                    className="rounded-[10px] border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-5 py-2 text-xs font-bold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110 disabled:opacity-60"
+                    className="rounded-[10px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-5 py-2 text-xs font-bold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110 disabled:opacity-60"
                   >
                     {saving ? 'Saving...' : form.id ? 'Update Route' : 'Add Route'}
                   </button>
@@ -1029,7 +1029,7 @@ export function AdminRoutesPage() {
       {loading ? (
         <p className="text-sm text-slate-500">Loading routes...</p>
       ) : (
-        <div className="overflow-hidden rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_6px_22px_rgba(15,39,68,0.08)]">
+        <div className="overflow-hidden rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_6px_22px_rgba(15,39,68,0.08)]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -1086,7 +1086,7 @@ export function AdminRoutesPage() {
                             ? 'Shown on HomePage (click to remove)'
                             : 'Click to mark as Popular (show on HomePage)'
                         }
-                        className={`inline-flex items-center gap-1 rounded-[5px] px-2.5 py-1 text-[10px] font-bold uppercase transition ${
+                        className={`inline-flex items-center gap-1 rounded-[10px] px-2.5 py-1 text-[10px] font-bold uppercase transition ${
                           rt.isPopular
                             ? 'bg-amber-100 text-amber-800 hover:bg-amber-200'
                             : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
@@ -1105,7 +1105,7 @@ export function AdminRoutesPage() {
                           onClick={() => setViewRoute(rt)}
                           title="View route details"
                           aria-label="View route details"
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[5px] border border-slate-200 bg-slate-50 text-[#1B4978] transition hover:bg-[#EDF3FA]"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-slate-200 bg-slate-50 text-[#1B4978] transition hover:bg-[#EDF3FA]"
                         >
                           <Eye className="h-3.5 w-3.5" />
                         </button>
@@ -1127,14 +1127,14 @@ export function AdminRoutesPage() {
                             initFleetSelections(rt.distanceKm, rt.vehiclePrices || []);
                             setIsModalOpen(true);
                           }}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[5px] border border-slate-200 bg-slate-50 text-[#0F2744]"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-slate-200 bg-slate-50 text-[#0F2744]"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                         </button>
                         <button
                           type="button"
                           onClick={() => routeService.deleteRoute(rt.id).then(load)}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[5px] text-rose-600 hover:bg-rose-50"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] text-rose-600 hover:bg-rose-50"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -1179,7 +1179,7 @@ export function AdminRoutesPage() {
               <button
                 type="button"
                 onClick={() => setViewRoute(null)}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-[5px] bg-white/10 text-white transition hover:bg-white/20"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/10 text-white transition hover:bg-white/20"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
@@ -1271,7 +1271,7 @@ export function AdminRoutesPage() {
                               <img
                                 src={imgSrc}
                                 alt={vp.name}
-                                className="h-11 w-16 shrink-0 rounded-[5px] border border-slate-200 bg-white object-contain"
+                                className="h-11 w-16 shrink-0 rounded-[10px] border border-slate-200 bg-white object-contain"
                               />
                             )}
                             <div className="min-w-0">
@@ -1296,7 +1296,7 @@ export function AdminRoutesPage() {
               <button
                 type="button"
                 onClick={() => setViewRoute(null)}
-                className="rounded-[5px] bg-[#0F2744] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#1B4978]"
+                className="rounded-[10px] bg-[#0F2744] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#1B4978]"
               >
                 Close
               </button>

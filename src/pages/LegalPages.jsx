@@ -69,7 +69,7 @@ function LegalDocumentLayout({ slug, fallbackTitle, fallbackSubtitle, fallbackDe
       >
         <div className="mx-auto grid max-w-[1200px] items-start gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:px-8">
           {/* Main Document Card */}
-          <article className="rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_6px_24px_rgba(15,39,68,0.07)] sm:p-10">
+          <article className="rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_6px_24px_rgba(15,39,68,0.07)] sm:p-10">
             {loading ? (
               <div className="py-16 text-center text-sm text-slate-500">
                 Loading {title}...
@@ -88,14 +88,14 @@ function LegalDocumentLayout({ slug, fallbackTitle, fallbackSubtitle, fallbackDe
 
           {/* Sticky Sidebar */}
           <aside className="space-y-5 lg:sticky lg:top-24">
-            <div className="rounded-[5px] border border-slate-200/80 bg-white p-5 shadow-[0_4px_18px_rgba(15,39,68,0.06)]">
+            <div className="rounded-[10px] border border-slate-200/80 bg-white p-5 shadow-[0_4px_18px_rgba(15,39,68,0.06)]">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
                 Legal Documents
               </h3>
               <div className="mt-3 space-y-2">
                 <Link
                   to="/terms"
-                  className={`flex items-center justify-between rounded-[5px] border px-3.5 py-2.5 text-xs font-bold transition ${
+                  className={`flex items-center justify-between rounded-[10px] border px-3.5 py-2.5 text-xs font-bold transition ${
                     slug === 'terms'
                       ? 'border-[#0F2744] bg-[#0F2744] text-white'
                       : 'border-slate-200 bg-[#F8FAFC] text-[#0F2744] hover:border-[#1B4978]/40'
@@ -108,7 +108,7 @@ function LegalDocumentLayout({ slug, fallbackTitle, fallbackSubtitle, fallbackDe
                 </Link>
                 <Link
                   to="/privacy"
-                  className={`flex items-center justify-between rounded-[5px] border px-3.5 py-2.5 text-xs font-bold transition ${
+                  className={`flex items-center justify-between rounded-[10px] border px-3.5 py-2.5 text-xs font-bold transition ${
                     slug === 'privacy'
                       ? 'border-[#0F2744] bg-[#0F2744] text-white'
                       : 'border-slate-200 bg-[#F8FAFC] text-[#0F2744] hover:border-[#1B4978]/40'
@@ -122,7 +122,7 @@ function LegalDocumentLayout({ slug, fallbackTitle, fallbackSubtitle, fallbackDe
               </div>
             </div>
 
-            <div className="rounded-[5px] border border-[#0F2744]/15 bg-[#0F2744] p-5 text-white shadow-[0_6px_22px_rgba(15,39,68,0.14)]">
+            <div className="rounded-[10px] border border-[#0F2744]/15 bg-[#0F2744] p-5 text-white shadow-[0_6px_22px_rgba(15,39,68,0.14)]">
               <h3 className="text-sm font-extrabold text-[#C8962E]">Need Clarification?</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
                 Our 24×7 support team is happy to help with any booking, billing, or privacy query.
@@ -145,7 +145,7 @@ function LegalDocumentLayout({ slug, fallbackTitle, fallbackSubtitle, fallbackDe
               </div>
               <Link
                 to="/contact"
-                className="mt-4 inline-flex w-full items-center justify-center rounded-[5px] bg-[#C8962E] px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-[#b58624]"
+                className="mt-4 inline-flex w-full items-center justify-center rounded-[10px] bg-[#C8962E] px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-[#b58624]"
               >
                 Contact Support
               </Link>

@@ -209,7 +209,7 @@ export default function AdminLayout() {
               <Link
                 to="/"
                 target="_blank"
-                className="inline-flex items-center gap-1.5 rounded-[5px] border border-slate-200 px-3 py-1.5 text-xs font-semibold text-[#0F2744] transition hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-[10px] border border-slate-200 px-3 py-1.5 text-xs font-semibold text-[#0F2744] transition hover:bg-slate-50"
               >
                 Live Site <ExternalLink className="h-3.5 w-3.5" />
               </Link>
@@ -219,16 +219,16 @@ export default function AdminLayout() {
                 <button
                   type="button"
                   onClick={() => setProfileMenuOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-2 rounded-[5px] border border-slate-200 bg-white px-2 py-1 text-left transition hover:border-[#1B4978]/40 hover:bg-slate-50"
+                  className="inline-flex items-center gap-2 rounded-[10px] border border-slate-200 bg-white px-2 py-1 text-left transition hover:border-[#1B4978]/40 hover:bg-slate-50"
                 >
                   {user?.photo ? (
                     <img
                       src={user.photo}
                       alt={user?.name || 'Admin'}
-                      className="h-7 w-7 rounded-[5px] object-cover"
+                      className="h-7 w-7 rounded-[10px] object-cover"
                     />
                   ) : (
-                    <span className="flex h-7 w-7 items-center justify-center rounded-[5px] bg-gradient-to-br from-[#0F2744] to-[#1B4978] text-[11px] font-bold text-white">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#0F2744] to-[#1B4978] text-[11px] font-bold text-white">
                       {initials}
                     </span>
                   )}
@@ -243,7 +243,7 @@ export default function AdminLayout() {
                 </button>
 
                 {profileMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-56 overflow-hidden rounded-[5px] border border-slate-200 bg-white shadow-[0_14px_34px_rgba(15,39,68,0.16)]">
+                  <div className="absolute right-0 mt-2 w-56 overflow-hidden rounded-[10px] border border-slate-200 bg-white shadow-[0_14px_34px_rgba(15,39,68,0.16)]">
                     <div className="border-b border-slate-100 bg-[#F8FAFC] px-4 py-3">
                       <p className="truncate text-xs font-bold text-[#0F2744]">
                         {user?.name || 'Admin'}
@@ -257,7 +257,7 @@ export default function AdminLayout() {
                       <Link
                         to="/admin/profile"
                         onClick={() => setProfileMenuOpen(false)}
-                        className="flex w-full items-center gap-2.5 rounded-[5px] px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[#EDF3FA] hover:text-[#0F2744]"
+                        className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[#EDF3FA] hover:text-[#0F2744]"
                       >
                         <User className="h-4 w-4 text-[#1B4978]" />
                         Profile
@@ -268,7 +268,7 @@ export default function AdminLayout() {
                           setProfileMenuOpen(false);
                           handleLogout();
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-[5px] px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50"
+                        className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-50"
                       >
                         <LogOut className="h-4 w-4" />
                         Logout

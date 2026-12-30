@@ -81,7 +81,7 @@ export default function PackagesPage() {
             {/* LEFT SCROLLABLE COLUMN */}
             <div className="min-w-0 space-y-8">
               {/* 1. Hero Banner Card */}
-              <section className="relative h-[50vh] min-h-[340px] overflow-hidden rounded-[5px] border border-slate-200/80 bg-[#0F2744] shadow-[0_6px_24px_rgba(15,39,68,0.12)] sm:h-[65vh] lg:h-[80vh]">
+              <section className="relative h-[50vh] min-h-[340px] overflow-hidden rounded-[10px] border border-slate-200/80 bg-[#0F2744] shadow-[0_6px_24px_rgba(15,39,68,0.12)] sm:h-[65vh] lg:h-[80vh]">
                 <img
                   src={siteSettings.heroBannerUrl || '/image.png'}
                   alt={siteSettings.heroBannerAlt}
@@ -89,7 +89,7 @@ export default function PackagesPage() {
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/65 via-black/25 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
-                  <span className="inline-block rounded-[5px] bg-[#C8962E] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-950">
+                  <span className="inline-block rounded-[10px] bg-[#C8962E] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-950">
                     All-India Holiday Cabs
                   </span>
                   <h1 className="mt-2.5 font-display text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
@@ -102,7 +102,7 @@ export default function PackagesPage() {
               </section>
 
               {/* 2. Trending Cab Packages Info Card (with Read More) */}
-              <section className="rounded-[5px] border border-slate-200/80 border-l-4 border-l-[#1B4978] bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] sm:p-8">
+              <section className="rounded-[10px] border border-slate-200/80 border-l-4 border-l-[#1B4978] bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] sm:p-8">
                 <h2 className="font-display text-xl font-extrabold text-[#0F2744] sm:text-2xl">
                   Trending Cab Packages – {siteSettings.brandName}
                 </h2>
@@ -151,17 +151,17 @@ export default function PackagesPage() {
                   {packages.map((pkg) => (
                     <article
                       key={pkg.id}
-                      className="group flex flex-col gap-6 rounded-[5px] border border-slate-200/80 bg-white p-5 shadow-[0_4px_18px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:shadow-[0_12px_28px_rgba(15,39,68,0.15)] sm:min-h-[240px] sm:flex-row sm:items-center sm:p-6"
+                      className="group flex flex-col gap-6 rounded-[10px] border border-slate-200/80 bg-white p-5 shadow-[0_4px_18px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:shadow-[0_12px_28px_rgba(15,39,68,0.15)] sm:min-h-[240px] sm:flex-row sm:items-center sm:p-6"
                     >
                       {/* Left Image */}
-                      <div className="relative h-52 w-full shrink-0 overflow-hidden rounded-[5px] bg-slate-100 sm:h-56 sm:w-72 md:w-80">
+                      <div className="relative h-52 w-full shrink-0 overflow-hidden rounded-[10px] bg-slate-100 sm:h-56 sm:w-72 md:w-80">
                         <img
                           src={pkg.imageUrl}
                           alt={pkg.imageAlt}
                           className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                         />
                         {pkg.discountPercent > 0 && (
-                          <span className="absolute left-2.5 top-2.5 rounded-[5px] bg-[#C8962E] px-2.5 py-1 text-[11px] font-extrabold text-slate-950 shadow-sm">
+                          <span className="absolute left-2.5 top-2.5 rounded-[10px] bg-[#C8962E] px-2.5 py-1 text-[11px] font-extrabold text-slate-950 shadow-sm">
                             Save {pkg.discountPercent}%
                           </span>
                         )}
@@ -197,14 +197,14 @@ export default function PackagesPage() {
                         <div className="mt-5 flex flex-wrap items-center gap-3">
                           <Link
                             to={`/packages/${pkg.slug}`}
-                            className="inline-flex items-center gap-1.5 rounded-[5px] border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#0F2744] shadow-sm transition hover:border-[#1B4978] hover:bg-slate-50"
+                            className="inline-flex items-center gap-1.5 rounded-[10px] border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#0F2744] shadow-sm transition hover:border-[#1B4978] hover:bg-slate-50"
                           >
                             <Eye className="h-3.5 w-3.5 text-[#1B4978]" />
                             View Details
                           </Link>
                           <Link
                             to={`/packages/${pkg.slug}#book-package`}
-                            className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#0F2744] px-5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#1B4978]"
+                            className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#0F2744] px-5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#1B4978]"
                           >
                             <CalendarCheck className="h-3.5 w-3.5 text-[#C8962E]" />
                             Book Now
@@ -217,7 +217,7 @@ export default function PackagesPage() {
               </section>
 
               {/* 5. Tour Services in Popular Cities */}
-              <section className="rounded-[5px] border border-slate-200/80 bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] sm:p-8">
+              <section className="rounded-[10px] border border-slate-200/80 bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] sm:p-8">
                 <h2 className="font-display text-xl font-extrabold text-slate-900 sm:text-2xl">
                   Tour Services in <span className="text-[#1B4978]">Popular Cities</span>
                 </h2>
@@ -228,7 +228,7 @@ export default function PackagesPage() {
                     <Link
                       key={c.id}
                       to="/routes"
-                      className="rounded-[5px] border border-slate-200/80 bg-white px-3 py-3 text-center text-xs font-semibold text-[#0F2744] shadow-[0_4px_14px_rgba(15,39,68,0.07)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/50 hover:text-[#1B4978] hover:shadow-[0_10px_22px_rgba(15,39,68,0.13)]"
+                      className="rounded-[10px] border border-slate-200/80 bg-white px-3 py-3 text-center text-xs font-semibold text-[#0F2744] shadow-[0_4px_14px_rgba(15,39,68,0.07)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/50 hover:text-[#1B4978] hover:shadow-[0_10px_22px_rgba(15,39,68,0.13)]"
                     >
                       {c.name}
                     </Link>
@@ -240,7 +240,7 @@ export default function PackagesPage() {
                     <button
                       type="button"
                       onClick={() => setShowAllCities((prev) => !prev)}
-                      className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#1B4978] bg-white px-5 py-2 text-xs font-bold text-[#1B4978] shadow-[0_3px_10px_rgba(15,39,68,0.08)] transition hover:bg-[#1B4978] hover:text-white"
+                      className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#1B4978] bg-white px-5 py-2 text-xs font-bold text-[#1B4978] shadow-[0_3px_10px_rgba(15,39,68,0.08)] transition hover:bg-[#1B4978] hover:text-white"
                     >
                       {showAllCities ? (
                         <>
@@ -294,10 +294,10 @@ export default function PackagesPage() {
                     block: 'center',
                   });
                 }}
-                className="group flex items-center justify-between gap-3 rounded-[5px] border border-slate-200/80 bg-white px-4 py-3.5 text-left shadow-[0_4px_18px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/50 hover:shadow-[0_12px_28px_rgba(15,39,68,0.15)]"
+                className="group flex items-center justify-between gap-3 rounded-[10px] border border-slate-200/80 bg-white px-4 py-3.5 text-left shadow-[0_4px_18px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/50 hover:shadow-[0_12px_28px_rgba(15,39,68,0.15)]"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978] transition group-hover:bg-[#0F2744] group-hover:text-white">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978] transition group-hover:bg-[#0F2744] group-hover:text-white">
                     <MapPin className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
@@ -338,7 +338,7 @@ export default function PackagesPage() {
                 type="button"
                 onClick={() => setDetailPkg(null)}
                 aria-label="Close package details"
-                className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-[5px] bg-black/55 text-white transition hover:bg-black"
+                className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-[10px] bg-black/55 text-white transition hover:bg-black"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -361,7 +361,7 @@ export default function PackagesPage() {
 
               {/* Highlights */}
               {detailPkg.highlights?.length > 0 && (
-                <div className="rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] p-4">
+                <div className="rounded-[10px] border border-slate-200/80 bg-[#F8FAFC] p-4">
                   <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#0F2744]">
                     Trip Highlights
                   </h4>
@@ -386,7 +386,7 @@ export default function PackagesPage() {
                     {detailPkg.itinerary.map((step) => (
                       <div
                         key={step.day}
-                        className="rounded-[5px] border border-slate-200/80 border-l-4 border-l-[#C8962E] bg-white p-3.5 shadow-[0_2px_10px_rgba(15,39,68,0.04)]"
+                        className="rounded-[10px] border border-slate-200/80 border-l-4 border-l-[#C8962E] bg-white p-3.5 shadow-[0_2px_10px_rgba(15,39,68,0.04)]"
                       >
                         <span className="text-[11px] font-bold uppercase tracking-wider text-[#C8962E]">
                           Day {step.day}
@@ -405,7 +405,7 @@ export default function PackagesPage() {
 
               {/* Inclusions & Exclusions */}
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-[5px] border border-emerald-200/80 bg-emerald-50/50 p-4">
+                <div className="rounded-[10px] border border-emerald-200/80 bg-emerald-50/50 p-4">
                   <h4 className="font-display text-xs font-bold uppercase tracking-wider text-emerald-900">
                     Inclusions
                   </h4>
@@ -419,7 +419,7 @@ export default function PackagesPage() {
                   </ul>
                 </div>
 
-                <div className="rounded-[5px] border border-rose-200/80 bg-rose-50/50 p-4">
+                <div className="rounded-[10px] border border-rose-200/80 bg-rose-50/50 p-4">
                   <h4 className="font-display text-xs font-bold uppercase tracking-wider text-rose-900">
                     Exclusions
                   </h4>
@@ -451,14 +451,14 @@ export default function PackagesPage() {
               <div className="flex items-center gap-2.5">
                 <Link
                   to={`/packages/${detailPkg.slug}`}
-                  className="rounded-[5px] border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-[#0F2744] transition hover:bg-slate-50"
+                  className="rounded-[10px] border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-[#0F2744] transition hover:bg-slate-50"
                 >
                   Open Full Page
                 </Link>
                 <button
                   type="button"
                   onClick={() => handleOpenBookingModal(detailPkg)}
-                  className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#0F2744] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#1B4978]"
+                  className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#0F2744] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#1B4978]"
                 >
                   Book Now <ArrowRight className="h-3.5 w-3.5 text-[#C8962E]" />
                 </button>
@@ -495,7 +495,7 @@ export default function PackagesPage() {
                 type="button"
                 onClick={() => setBookingPkg(null)}
                 aria-label="Close booking modal"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] bg-white/10 text-white transition hover:bg-white/20"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-white/10 text-white transition hover:bg-white/20"
               >
                 <X className="h-5 w-5" />
               </button>

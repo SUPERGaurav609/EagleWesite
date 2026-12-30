@@ -243,10 +243,10 @@ export default function HomePage() {
                           setExternalServiceType(SERVICE_TAB_MAP[srv.slug] || 'outstation');
                           scrollToBooking();
                         }}
-                        className="group flex flex-col justify-between rounded-[5px] border border-slate-200/80 bg-white p-5 text-left shadow-[0_6px_22px_rgba(15,39,68,0.10)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:shadow-[0_14px_32px_rgba(15,39,68,0.16)]"
+                        className="group flex flex-col justify-between rounded-[10px] border border-slate-200/80 bg-white p-5 text-left shadow-[0_6px_22px_rgba(15,39,68,0.10)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:shadow-[0_14px_32px_rgba(15,39,68,0.16)]"
                       >
                         <div>
-                          <div className="flex h-10 w-10 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978] transition group-hover:bg-[#0F2744] group-hover:text-white">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978] transition group-hover:bg-[#0F2744] group-hover:text-white">
                             <Icon className="h-5 w-5" />
                           </div>
                           <h3 className="mt-4 text-[15px] font-bold tracking-tight text-slate-900">
@@ -275,7 +275,7 @@ export default function HomePage() {
                   </div>
                   <Link
                     to="/packages"
-                    className="inline-flex w-fit items-center gap-2 rounded-[5px] border border-slate-800 bg-white px-5 py-2 text-xs font-semibold text-slate-900 shadow-sm transition hover:bg-slate-900 hover:text-white"
+                    className="inline-flex w-fit items-center gap-2 rounded-[10px] border border-slate-800 bg-white px-5 py-2 text-xs font-semibold text-slate-900 shadow-sm transition hover:bg-slate-900 hover:text-white"
                   >
                     View All <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -288,15 +288,15 @@ export default function HomePage() {
                         key={`${pkg.id}-${idx}`}
                         className="w-[290px] shrink-0 pr-5 sm:w-[320px]"
                       >
-                        <div className="group flex h-full flex-col justify-between rounded-[5px] border border-slate-200/80 bg-white p-3.5 shadow-[0_6px_22px_rgba(15,39,68,0.10)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:shadow-[0_14px_32px_rgba(15,39,68,0.16)]">
+                        <div className="group flex h-full flex-col justify-between rounded-[10px] border border-slate-200/80 bg-white p-3.5 shadow-[0_6px_22px_rgba(15,39,68,0.10)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:shadow-[0_14px_32px_rgba(15,39,68,0.16)]">
                           <div>
-                            <div className="relative h-44 overflow-hidden rounded-[5px] bg-slate-100">
+                            <div className="relative h-44 overflow-hidden rounded-[10px] bg-slate-100">
                               <img
                                 src={pkg.imageUrl}
                                 alt={pkg.imageAlt}
                                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                               />
-                              <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-[5px] bg-white/95 px-2.5 py-1 text-[10px] font-bold text-slate-800 shadow-sm">
+                              <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-[10px] bg-white/95 px-2.5 py-1 text-[10px] font-bold text-slate-800 shadow-sm">
                                 <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                                 Best Seller
                               </span>
@@ -329,7 +329,7 @@ export default function HomePage() {
                             </div>
                             <Link
                               to={`/packages/${pkg.slug}`}
-                              className="rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:brightness-110"
+                              className="rounded-[10px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:brightness-110"
                             >
                               Book Now
                             </Link>
@@ -342,9 +342,9 @@ export default function HomePage() {
               </section>
 
               {/* 4. ABOUT SNAPSHOT (Main Card, 5px radius & shadow) */}
-              <section className="rounded-[5px] border border-slate-200/80 border-l-4 border-l-[#1B4978] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
+              <section className="rounded-[10px] border border-slate-200/80 border-l-4 border-l-[#1B4978] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
                 <div className="grid items-center gap-8 md:grid-cols-2">
-                  <div className="relative overflow-hidden rounded-[5px] bg-slate-100 shadow-[0_10px_28px_rgba(15,39,68,0.14)]">
+                  <div className="relative overflow-hidden rounded-[10px] bg-slate-100 shadow-[0_10px_28px_rgba(15,39,68,0.14)]">
                     <img
                       src="/image.png"
                       alt={`${siteSettings.brandName} executive fleet and family tour`}
@@ -376,13 +376,13 @@ export default function HomePage() {
                     <div className="mt-6 flex flex-wrap gap-3">
                       <Link
                         to="/about"
-                        className="inline-flex items-center gap-2 rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110"
+                        className="inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110"
                       >
                         Know More <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                       <Link
                         to="/drive-with-us"
-                        className="inline-flex items-center gap-2 rounded-[5px] border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-[#0F2744] transition hover:border-[#1B4978] hover:bg-slate-50"
+                        className="inline-flex items-center gap-2 rounded-[10px] border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-[#0F2744] transition hover:border-[#1B4978] hover:bg-slate-50"
                       >
                         Drive With Us
                       </Link>
@@ -405,7 +405,7 @@ export default function HomePage() {
                   </div>
                   <Link
                     to="/fleet"
-                    className="inline-flex w-fit items-center gap-2 rounded-[5px] border border-slate-800 bg-white px-5 py-2 text-xs font-semibold text-slate-900 shadow-sm transition hover:bg-slate-900 hover:text-white"
+                    className="inline-flex w-fit items-center gap-2 rounded-[10px] border border-slate-800 bg-white px-5 py-2 text-xs font-semibold text-slate-900 shadow-sm transition hover:bg-slate-900 hover:text-white"
                   >
                     View All <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -439,7 +439,7 @@ export default function HomePage() {
                   </div>
                   <Link
                     to="/gallery"
-                    className="inline-flex w-fit items-center gap-2 rounded-[5px] border border-slate-800 bg-white px-5 py-2 text-xs font-semibold text-slate-900 shadow-sm transition hover:bg-slate-900 hover:text-white"
+                    className="inline-flex w-fit items-center gap-2 rounded-[10px] border border-slate-800 bg-white px-5 py-2 text-xs font-semibold text-slate-900 shadow-sm transition hover:bg-slate-900 hover:text-white"
                   >
                     View All <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -454,7 +454,7 @@ export default function HomePage() {
                       >
                         <Link
                           to="/gallery"
-                          className="group relative block h-48 overflow-hidden rounded-[5px] border border-slate-200/80 bg-slate-100 shadow-[0_6px_22px_rgba(15,39,68,0.10)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(15,39,68,0.16)]"
+                          className="group relative block h-48 overflow-hidden rounded-[10px] border border-slate-200/80 bg-slate-100 shadow-[0_6px_22px_rgba(15,39,68,0.10)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(15,39,68,0.16)]"
                         >
                           <img
                             src={g.image}
@@ -501,7 +501,7 @@ export default function HomePage() {
           <div className={`grid gap-6 ${cities.length > 0 ? 'lg:grid-cols-2 lg:items-stretch' : ''}`}>
             {/* MAIN CARD 1: POPULAR CITIES WE SERVE */}
             {cities.length > 0 && (
-              <div className="flex flex-col rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#1B4978] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
+              <div className="flex flex-col rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#1B4978] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
@@ -511,7 +511,7 @@ export default function HomePage() {
                   </div>
                   <Link
                     to="/routes"
-                    className="rounded-[5px] border border-[#1B4978]/30 bg-[#EDF3FA] px-4 py-2 text-xs font-semibold text-[#0F2744] transition hover:bg-[#0F2744] hover:text-white"
+                    className="rounded-[10px] border border-[#1B4978]/30 bg-[#EDF3FA] px-4 py-2 text-xs font-semibold text-[#0F2744] transition hover:bg-[#0F2744] hover:text-white"
                   >
                     View Tariffs &amp; Routes →
                   </Link>
@@ -522,7 +522,7 @@ export default function HomePage() {
                     <Link
                       key={c.id}
                       to={`/city/${c.slug || (c.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                      className="rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] p-3.5 shadow-[0_4px_14px_rgba(15,39,68,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:bg-white hover:shadow-[0_10px_24px_rgba(15,39,68,0.12)]"
+                      className="rounded-[10px] border border-slate-200/80 bg-[#F8FAFC] p-3.5 shadow-[0_4px_14px_rgba(15,39,68,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:bg-white hover:shadow-[0_10px_24px_rgba(15,39,68,0.12)]"
                     >
                       <div className="flex items-center justify-between gap-1.5">
                         <span className="truncate text-sm font-semibold text-slate-900">{c.name}</span>
@@ -538,7 +538,7 @@ export default function HomePage() {
             )}
 
             {/* MAIN CARD 2: FREQUENTLY ASKED QUESTIONS */}
-            <div className="flex flex-col rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
+            <div className="flex flex-col rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
               <div>
                 <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
                   Frequently Asked <span className="text-[#1B4978]">Questions</span>
@@ -555,7 +555,7 @@ export default function HomePage() {
                   return (
                     <div
                       key={item.id || item.q}
-                      className="overflow-hidden rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] shadow-[0_3px_12px_rgba(15,39,68,0.05)]"
+                      className="overflow-hidden rounded-[10px] border border-slate-200/80 bg-[#F8FAFC] shadow-[0_3px_12px_rgba(15,39,68,0.05)]"
                     >
                       <button
                         type="button"
@@ -586,7 +586,7 @@ export default function HomePage() {
           {/* ROW: MOST POPULAR ROUTES + WHY BOOK WITH US SIDE-BY-SIDE (Directly above Reviews) */}
           <div className="grid gap-6 lg:grid-cols-2 lg:items-stretch">
             {/* LEFT CARD: MOST POPULAR ROUTES */}
-            <div className="flex flex-col rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
+            <div className="flex flex-col rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
@@ -599,7 +599,7 @@ export default function HomePage() {
                 </div>
                 <Link
                   to="/routes"
-                  className="rounded-[5px] border border-[#1B4978]/30 bg-[#EDF3FA] px-4 py-2 text-xs font-semibold text-[#0F2744] transition hover:bg-[#0F2744] hover:text-white"
+                  className="rounded-[10px] border border-[#1B4978]/30 bg-[#EDF3FA] px-4 py-2 text-xs font-semibold text-[#0F2744] transition hover:bg-[#0F2744] hover:text-white"
                 >
                   View All →
                 </Link>
@@ -610,10 +610,10 @@ export default function HomePage() {
                   <Link
                     key={rt.id}
                     to={`/routes/${rt.slug || `${rt.origin}-to-${rt.destination}-cab`.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                    className="group flex items-center justify-between gap-3 rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] px-3.5 py-3 text-left shadow-[0_4px_14px_rgba(15,39,68,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/50 hover:bg-white hover:shadow-[0_10px_24px_rgba(15,39,68,0.12)]"
+                    className="group flex items-center justify-between gap-3 rounded-[10px] border border-slate-200/80 bg-[#F8FAFC] px-3.5 py-3 text-left shadow-[0_4px_14px_rgba(15,39,68,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/50 hover:bg-white hover:shadow-[0_10px_24px_rgba(15,39,68,0.12)]"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978] transition group-hover:bg-[#0F2744] group-hover:text-[#C8962E]">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978] transition group-hover:bg-[#0F2744] group-hover:text-[#C8962E]">
                         <MapPin className="h-4 w-4" />
                       </span>
                       <div className="min-w-0">
@@ -640,7 +640,7 @@ export default function HomePage() {
             </div>
 
             {/* RIGHT CARD: WHY BOOK WITH EAGLE CABS */}
-            <div className="flex flex-col justify-between rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#1B4978] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
+            <div className="flex flex-col justify-between rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#1B4978] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
               <div>
                 <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
                   Why Book With <span className="text-[#1B4978]">{siteSettings.brandName}</span>
@@ -677,9 +677,9 @@ export default function HomePage() {
                     return (
                       <div
                         key={item.title}
-                        className="flex items-start gap-3 rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] p-3.5 shadow-[0_4px_14px_rgba(15,39,68,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:bg-white hover:shadow-[0_10px_24px_rgba(15,39,68,0.12)]"
+                        className="flex items-start gap-3 rounded-[10px] border border-slate-200/80 bg-[#F8FAFC] p-3.5 shadow-[0_4px_14px_rgba(15,39,68,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:bg-white hover:shadow-[0_10px_24px_rgba(15,39,68,0.12)]"
                       >
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978]">
                           <Icon className="h-4 w-4" />
                         </span>
                         <div>
@@ -695,7 +695,7 @@ export default function HomePage() {
               <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5">
                 <a
                   href={`tel:${(siteSettings.phone || '+919876543210').replace(/\s+/g, '')}`}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-[10px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110"
                 >
                   <Phone className="h-3.5 w-3.5" />
                   Call {siteSettings.phone}
@@ -704,7 +704,7 @@ export default function HomePage() {
                   href={`https://wa.me/${(siteSettings.whatsappNumber || '919876543210').replace(/\D/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-[5px] bg-[#22C55E] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#16A34A]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-[10px] bg-[#22C55E] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#16A34A]"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   Chat on WhatsApp

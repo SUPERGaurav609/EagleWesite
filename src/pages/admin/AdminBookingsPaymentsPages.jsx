@@ -317,7 +317,7 @@ export function AdminBookingsPage({ mode = 'packages' }) {
                 setTripTab(tab.id);
                 setPage(1);
               }}
-              className={`inline-flex items-center gap-2 rounded-[5px] border px-3.5 py-2 text-xs font-bold transition ${
+              className={`inline-flex items-center gap-2 rounded-[10px] border px-3.5 py-2 text-xs font-bold transition ${
                 tripTab === tab.id
                   ? 'border-[#0F2744] bg-[#0F2744] text-white shadow-sm'
                   : 'border-slate-200 bg-white text-[#0F2744] hover:border-[#1B4978]/40 hover:bg-[#EDF3FA]'
@@ -325,7 +325,7 @@ export function AdminBookingsPage({ mode = 'packages' }) {
             >
               <span>{tab.label}</span>
               <span
-                className={`rounded-[5px] px-1.5 py-0.5 text-[10px] font-extrabold ${
+                className={`rounded-[10px] px-1.5 py-0.5 text-[10px] font-extrabold ${
                   tripTab === tab.id ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
                 }`}
               >
@@ -350,7 +350,7 @@ export function AdminBookingsPage({ mode = 'packages' }) {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="rounded-[5px] border border-slate-200/80 bg-white px-4 py-3 shadow-[0_4px_14px_rgba(15,39,68,0.06)]"
+            className="rounded-[10px] border border-slate-200/80 bg-white px-4 py-3 shadow-[0_4px_14px_rgba(15,39,68,0.06)]"
           >
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               {stat.label}
@@ -362,7 +362,7 @@ export function AdminBookingsPage({ mode = 'packages' }) {
 
       {/* Main Split: Table + Booking Inspector */}
       <div className="grid items-start gap-6 lg:grid-cols-3">
-        <div className="overflow-hidden rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_6px_22px_rgba(15,39,68,0.08)] lg:col-span-2">
+        <div className="overflow-hidden rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_6px_22px_rgba(15,39,68,0.08)] lg:col-span-2">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -422,7 +422,7 @@ export function AdminBookingsPage({ mode = 'packages' }) {
                         <select
                           value={b.status}
                           onChange={(e) => handleStatusChange(b.id, e.target.value)}
-                          className={`rounded-[5px] border border-slate-200 px-2.5 py-1 text-[10px] font-bold uppercase outline-none ${STATUS_STYLES[b.status] || 'bg-white'}`}
+                          className={`rounded-[10px] border border-slate-200 px-2.5 py-1 text-[10px] font-bold uppercase outline-none ${STATUS_STYLES[b.status] || 'bg-white'}`}
                         >
                           {STATUS_OPTIONS.map((s) => (
                             <option key={s} value={s}>{s}</option>
@@ -433,7 +433,7 @@ export function AdminBookingsPage({ mode = 'packages' }) {
                         <button
                           type="button"
                           onClick={() => handleDelete(b.id)}
-                          className="rounded-[5px] p-1.5 text-rose-600 transition hover:bg-rose-50"
+                          className="rounded-[10px] p-1.5 text-rose-600 transition hover:bg-rose-50"
                           title="Delete booking"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -456,11 +456,11 @@ export function AdminBookingsPage({ mode = 'packages' }) {
         </div>
 
         {/* Booking Inspector Card */}
-        <div className="rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-5 shadow-[0_6px_22px_rgba(15,39,68,0.08)]">
+        <div className="rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-5 shadow-[0_6px_22px_rgba(15,39,68,0.08)]">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 className="text-base font-extrabold text-[#0F2744]">Booking Inspector</h3>
             {selected && (
-              <span className={`rounded-[5px] px-2 py-0.5 text-[10px] font-bold uppercase ${STATUS_STYLES[selected.status] || 'bg-slate-100'}`}>
+              <span className={`rounded-[10px] px-2 py-0.5 text-[10px] font-bold uppercase ${STATUS_STYLES[selected.status] || 'bg-slate-100'}`}>
                 {selected.status}
               </span>
             )}
@@ -469,7 +469,7 @@ export function AdminBookingsPage({ mode = 'packages' }) {
           {selected ? (
             <>
               {showVehicleInfo && matchedVehicle && (
-                <div className="mt-4 overflow-hidden rounded-[5px] border border-slate-200/80 bg-[#F8FAFC]">
+                <div className="mt-4 overflow-hidden rounded-[10px] border border-slate-200/80 bg-[#F8FAFC]">
                   {matchedVehicle.imageUrl && (
                     <div className="relative h-40 w-full overflow-hidden bg-slate-100">
                       <img
@@ -478,7 +478,7 @@ export function AdminBookingsPage({ mode = 'packages' }) {
                         className="h-full w-full object-cover"
                       />
                       {(matchedVehicle.type || matchedVehicle.category) && (
-                        <span className="absolute left-2.5 top-2.5 rounded-[5px] bg-[#0F2744]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                        <span className="absolute left-2.5 top-2.5 rounded-[10px] bg-[#0F2744]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                           {matchedVehicle.type || matchedVehicle.category}
                         </span>
                       )}
@@ -498,7 +498,7 @@ export function AdminBookingsPage({ mode = 'packages' }) {
               )}
 
               {isPackageMode && matchedPackage && (
-                <div className="mt-4 overflow-hidden rounded-[5px] border border-slate-200/80 bg-[#F8FAFC]">
+                <div className="mt-4 overflow-hidden rounded-[10px] border border-slate-200/80 bg-[#F8FAFC]">
                   {(matchedPackage.imageUrl || matchedPackage.image) && (
                     <div className="relative h-40 w-full overflow-hidden bg-slate-100">
                       <img
@@ -507,7 +507,7 @@ export function AdminBookingsPage({ mode = 'packages' }) {
                         className="h-full w-full object-cover"
                       />
                       {matchedPackage.duration && (
-                        <span className="absolute left-2.5 top-2.5 rounded-[5px] bg-[#0F2744]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                        <span className="absolute left-2.5 top-2.5 rounded-[10px] bg-[#0F2744]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                           {matchedPackage.duration}
                         </span>
                       )}
@@ -570,7 +570,7 @@ export function AdminBookingsPage({ mode = 'packages' }) {
                     type="button"
                     onClick={handleSaveFare}
                     disabled={savingFare}
-                    className="h-9 rounded-[5px] bg-[#0F2744] px-4 text-xs font-bold text-white transition hover:bg-[#1B4978] disabled:opacity-60"
+                    className="h-9 rounded-[10px] bg-[#0F2744] px-4 text-xs font-bold text-white transition hover:bg-[#1B4978] disabled:opacity-60"
                   >
                     {savingFare ? 'Saving...' : 'Save'}
                   </button>

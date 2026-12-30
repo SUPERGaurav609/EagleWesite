@@ -242,7 +242,7 @@ export default function BookingStatusPage() {
             />
             <button
               type="submit"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-[5px] bg-[#C8962E] px-6 text-sm font-bold text-slate-950 transition hover:bg-[#b58624]"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-[#C8962E] px-6 text-sm font-bold text-slate-950 transition hover:bg-[#b58624]"
             >
               <Search className="h-4 w-4" /> Track Booking
             </button>
@@ -263,7 +263,7 @@ export default function BookingStatusPage() {
               Recent Bookings ({bookings.length})
             </h2>
             {bookings.length === 0 ? (
-              <div className="rounded-[5px] border border-slate-200/80 bg-white p-5 text-xs text-slate-500 shadow-[0_4px_14px_rgba(15,39,68,0.05)]">
+              <div className="rounded-[10px] border border-slate-200/80 bg-white p-5 text-xs text-slate-500 shadow-[0_4px_14px_rgba(15,39,68,0.05)]">
                 Enter your Booking ID above to check your live booking status.
               </div>
             ) : (
@@ -275,13 +275,13 @@ export default function BookingStatusPage() {
                     key={b.id}
                     type="button"
                     onClick={() => setSelected(b)}
-                    className={`group flex w-full items-center gap-3 rounded-[5px] border bg-white p-3 text-left shadow-[0_4px_14px_rgba(15,39,68,0.06)] transition ${
+                    className={`group flex w-full items-center gap-3 rounded-[10px] border bg-white p-3 text-left shadow-[0_4px_14px_rgba(15,39,68,0.06)] transition ${
                       isSelected
                         ? 'border-[#0F2744] ring-1 ring-[#0F2744]'
                         : 'border-slate-200/80 hover:border-[#1B4978]/50'
                     }`}
                   >
-                    <div className="h-14 w-16 shrink-0 overflow-hidden rounded-[5px] bg-[#EDF3FA]">
+                    <div className="h-14 w-16 shrink-0 overflow-hidden rounded-[10px] bg-[#EDF3FA]">
                       {media?.image ? (
                         <img
                           src={media.image}
@@ -304,7 +304,7 @@ export default function BookingStatusPage() {
                           {b.bookingRef}
                         </span>
                         <span
-                          className={`shrink-0 rounded-[5px] border px-1.5 py-0.5 text-[9px] font-bold uppercase ${
+                          className={`shrink-0 rounded-[10px] border px-1.5 py-0.5 text-[9px] font-bold uppercase ${
                             STATUS_BADGE[b.status] || 'bg-slate-100 text-slate-700 border-slate-200'
                           }`}
                         >
@@ -327,7 +327,7 @@ export default function BookingStatusPage() {
           {/* Right: Booking Details Card */}
           <div className="lg:sticky lg:top-24 lg:col-span-2 lg:self-start">
             {selected ? (
-              <div className="overflow-hidden rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_8px_28px_rgba(15,39,68,0.08)]">
+              <div className="overflow-hidden rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_8px_28px_rgba(15,39,68,0.08)]">
                 {/* Card Header */}
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-white px-6 py-4 sm:px-8">
                   <div>
@@ -339,7 +339,7 @@ export default function BookingStatusPage() {
                     </h2>
                   </div>
                   <span
-                    className={`rounded-[5px] border px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide ${
+                    className={`rounded-[10px] border px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide ${
                       STATUS_BADGE[selected.status] || 'bg-slate-100 text-slate-700 border-slate-200'
                     }`}
                   >
@@ -352,20 +352,20 @@ export default function BookingStatusPage() {
                   <div className="border-b border-slate-100 bg-[#F8FAFC] p-5 sm:px-8">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                       {selectedMedia.image ? (
-                        <div className="relative h-36 w-full shrink-0 overflow-hidden rounded-[5px] border border-slate-200/80 bg-white sm:h-28 sm:w-44">
+                        <div className="relative h-36 w-full shrink-0 overflow-hidden rounded-[10px] border border-slate-200/80 bg-white sm:h-28 sm:w-44">
                           <img
                             src={selectedMedia.image}
                             alt={selectedMedia.title || 'Booking'}
                             className="h-full w-full object-cover"
                           />
                           {selectedMedia.badge && (
-                            <span className="absolute left-2 top-2 rounded-[5px] bg-[#0F2744]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                            <span className="absolute left-2 top-2 rounded-[10px] bg-[#0F2744]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                               {selectedMedia.badge}
                             </span>
                           )}
                         </div>
                       ) : (
-                        <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978]">
+                        <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978]">
                           {isSelectedPkg ? (
                             <Compass className="h-8 w-8" />
                           ) : (
@@ -374,7 +374,7 @@ export default function BookingStatusPage() {
                         </div>
                       )}
                       <div className="min-w-0 flex-1">
-                        <span className="inline-block rounded-[5px] bg-[#EDF3FA] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1B4978]">
+                        <span className="inline-block rounded-[10px] bg-[#EDF3FA] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1B4978]">
                           {isSelectedPkg ? 'Tour Package' : 'Vehicle / Cab'}
                         </span>
                         <h3 className="mt-1.5 text-lg font-extrabold text-[#0F2744]">
@@ -393,8 +393,8 @@ export default function BookingStatusPage() {
                 {/* Details Grid */}
                 <div className="p-6 sm:p-8">
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="flex items-start gap-3 rounded-[5px] border border-slate-200/70 bg-[#F8FAFC] p-3.5">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978]">
+                    <div className="flex items-start gap-3 rounded-[10px] border border-slate-200/70 bg-[#F8FAFC] p-3.5">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978]">
                         <User className="h-4 w-4" />
                       </span>
                       <div className="min-w-0">
@@ -407,8 +407,8 @@ export default function BookingStatusPage() {
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3 rounded-[5px] border border-slate-200/70 bg-[#F8FAFC] p-3.5">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978]">
+                    <div className="flex items-start gap-3 rounded-[10px] border border-slate-200/70 bg-[#F8FAFC] p-3.5">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978]">
                         <Phone className="h-4 w-4" />
                       </span>
                       <div className="min-w-0">
@@ -422,8 +422,8 @@ export default function BookingStatusPage() {
                     </div>
 
                     {selected.customerEmail && (
-                      <div className="flex items-start gap-3 rounded-[5px] border border-slate-200/70 bg-[#F8FAFC] p-3.5 sm:col-span-2">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978]">
+                      <div className="flex items-start gap-3 rounded-[10px] border border-slate-200/70 bg-[#F8FAFC] p-3.5 sm:col-span-2">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978]">
                           <Mail className="h-4 w-4" />
                         </span>
                         <div className="min-w-0">
@@ -437,8 +437,8 @@ export default function BookingStatusPage() {
                       </div>
                     )}
 
-                    <div className="flex items-start gap-3 rounded-[5px] border border-slate-200/70 bg-[#F8FAFC] p-3.5 sm:col-span-2">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978]">
+                    <div className="flex items-start gap-3 rounded-[10px] border border-slate-200/70 bg-[#F8FAFC] p-3.5 sm:col-span-2">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978]">
                         <MapPin className="h-4 w-4" />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -457,8 +457,8 @@ export default function BookingStatusPage() {
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3 rounded-[5px] border border-slate-200/70 bg-[#F8FAFC] p-3.5">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978]">
+                    <div className="flex items-start gap-3 rounded-[10px] border border-slate-200/70 bg-[#F8FAFC] p-3.5">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978]">
                         <Calendar className="h-4 w-4" />
                       </span>
                       <div>
@@ -476,8 +476,8 @@ export default function BookingStatusPage() {
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3 rounded-[5px] border border-slate-200/70 bg-[#F8FAFC] p-3.5">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978]">
+                    <div className="flex items-start gap-3 rounded-[10px] border border-slate-200/70 bg-[#F8FAFC] p-3.5">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978]">
                         <Users className="h-4 w-4" />
                       </span>
                       <div>
@@ -494,8 +494,8 @@ export default function BookingStatusPage() {
                     </div>
 
                     {selected.additionalRequirements && (
-                      <div className="flex items-start gap-3 rounded-[5px] border border-slate-200/70 bg-[#F8FAFC] p-3.5 sm:col-span-2">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978]">
+                      <div className="flex items-start gap-3 rounded-[10px] border border-slate-200/70 bg-[#F8FAFC] p-3.5 sm:col-span-2">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978]">
                           <FileText className="h-4 w-4" />
                         </span>
                         <div className="min-w-0">
@@ -511,7 +511,7 @@ export default function BookingStatusPage() {
                   </div>
 
                   {/* Fare Summary Strip */}
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[5px] border border-[#0F2744]/15 bg-[#EDF3FA] px-5 py-4">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[#0F2744]/15 bg-[#EDF3FA] px-5 py-4">
                     <div>
                       <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                         Total Estimated Fare
@@ -527,7 +527,7 @@ export default function BookingStatusPage() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-[5px] border border-slate-200/80 bg-white p-10 text-center text-sm text-slate-500 shadow-[0_6px_22px_rgba(15,39,68,0.06)]">
+              <div className="rounded-[10px] border border-slate-200/80 bg-white p-10 text-center text-sm text-slate-500 shadow-[0_6px_22px_rgba(15,39,68,0.06)]">
                 Select a booking from the left or enter your Booking Reference ID above.
               </div>
             )}

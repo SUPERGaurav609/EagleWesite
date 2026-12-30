@@ -74,7 +74,7 @@ export default function AdminDriversPage() {
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`rounded-[5px] px-3.5 py-1.5 text-xs font-bold uppercase transition ${
+              className={`rounded-[10px] px-3.5 py-1.5 text-xs font-bold uppercase transition ${
                 statusFilter === st
                   ? 'bg-[#0F2744] text-white'
                   : 'border border-slate-200 bg-white text-slate-600 hover:border-[#1B4978]'
@@ -89,14 +89,14 @@ export default function AdminDriversPage() {
       {loading ? (
         <p className="text-sm text-slate-500">Loading applications...</p>
       ) : applications.length === 0 ? (
-        <div className="rounded-[5px] border border-slate-200 bg-white p-12 text-center shadow-[0_6px_22px_rgba(15,39,68,0.06)]">
+        <div className="rounded-[10px] border border-slate-200 bg-white p-12 text-center shadow-[0_6px_22px_rgba(15,39,68,0.06)]">
           <CarFront className="mx-auto h-10 w-10 text-slate-300" />
           <p className="mt-3 text-sm font-semibold text-slate-500">
             No driver applications found.
           </p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_6px_22px_rgba(15,39,68,0.08)]">
+        <div className="overflow-hidden rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_6px_22px_rgba(15,39,68,0.08)]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -153,7 +153,7 @@ export default function AdminDriversPage() {
                           onClick={() => setViewApp(app)}
                           title="View application details"
                           aria-label="View application details"
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[5px] border border-slate-200 bg-slate-50 text-[#1B4978] transition hover:bg-[#EDF3FA]"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] border border-slate-200 bg-slate-50 text-[#1B4978] transition hover:bg-[#EDF3FA]"
                         >
                           <Eye className="h-4 w-4" />
                         </button>
@@ -162,7 +162,7 @@ export default function AdminDriversPage() {
                           onClick={() => handleDelete(app.id)}
                           title="Delete application"
                           aria-label="Delete application"
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[5px] text-rose-600 transition hover:bg-rose-50"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] text-rose-600 transition hover:bg-rose-50"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -204,7 +204,7 @@ export default function AdminDriversPage() {
               <button
                 type="button"
                 onClick={() => setViewApp(null)}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-[5px] bg-white/10 text-white hover:bg-white/20"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/10 text-white hover:bg-white/20"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
@@ -221,7 +221,7 @@ export default function AdminDriversPage() {
                   <img
                     src={viewApp.driverImage}
                     alt={`${viewApp.name} driver photo`}
-                    className="h-48 w-full rounded-[5px] bg-white object-contain"
+                    className="h-48 w-full rounded-[10px] bg-white object-contain"
                   />
                 </div>
                 <div className="rounded-[8px] border border-slate-200 bg-slate-50 p-3">
@@ -231,7 +231,7 @@ export default function AdminDriversPage() {
                   <img
                     src={viewApp.vehicleImage}
                     alt={`${viewApp.vehicleModel || 'Vehicle'} photo`}
-                    className="h-48 w-full rounded-[5px] bg-white object-contain"
+                    className="h-48 w-full rounded-[10px] bg-white object-contain"
                   />
                 </div>
               </div>
@@ -273,14 +273,14 @@ export default function AdminDriversPage() {
               <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
                 <a
                   href={`tel:${viewApp.mobile}`}
-                  className="rounded-[5px] border border-[#1B4978]/30 bg-[#EDF3FA] px-4 py-2 text-xs font-bold text-[#0F2744] hover:bg-[#1B4978] hover:text-white"
+                  className="rounded-[10px] border border-[#1B4978]/30 bg-[#EDF3FA] px-4 py-2 text-xs font-bold text-[#0F2744] hover:bg-[#1B4978] hover:text-white"
                 >
                   Call Driver
                 </a>
                 <button
                   type="button"
                   onClick={() => setViewApp(null)}
-                  className="rounded-[5px] bg-[#0F2744] px-5 py-2 text-xs font-bold text-white hover:bg-[#1B4978]"
+                  className="rounded-[10px] bg-[#0F2744] px-5 py-2 text-xs font-bold text-white hover:bg-[#1B4978]"
                 >
                   Close
                 </button>

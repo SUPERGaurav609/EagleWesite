@@ -179,25 +179,25 @@ export default function RouteDetailsPage() {
               return (
               <div
                 key={`${vp.type}-${idx}`}
-                className="flex flex-col justify-between overflow-hidden rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_8px_24px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(15,39,68,0.14)]"
+                className="flex flex-col justify-between overflow-hidden rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white shadow-[0_8px_24px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(15,39,68,0.14)]"
               >
                 {imgSrc && (
                   <div className="border-b border-slate-100 bg-slate-50 p-3">
                     <img
                       src={imgSrc}
                       alt={vp.name}
-                      className="h-36 w-full rounded-[5px] bg-white object-contain"
+                      className="h-36 w-full rounded-[10px] bg-white object-contain"
                     />
                   </div>
                 )}
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <span className="inline-block rounded-[5px] bg-[#EDF3FA] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1B4978]">
+                    <span className="inline-block rounded-[10px] bg-[#EDF3FA] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1B4978]">
                       {vp.type}
                     </span>
                     <div className="mt-2.5 flex items-center gap-2.5">
                       {!imgSrc && (
-                        <div className="flex h-10 w-10 items-center justify-center rounded-[5px] bg-[#0F2744] text-[#C8962E]">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#0F2744] text-[#C8962E]">
                           <Car className="h-5 w-5" />
                         </div>
                       )}
@@ -224,7 +224,7 @@ export default function RouteDetailsPage() {
                       setSuccess(null);
                       setSelectedVehicle(vp);
                     }}
-                    className="mt-5 w-full rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] py-2.5 text-xs font-bold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110"
+                    className="mt-5 w-full rounded-[10px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] py-2.5 text-xs font-bold text-white shadow-[0_6px_16px_rgba(15,39,68,0.22)] transition hover:brightness-110"
                   >
                     Book Now
                   </button>
@@ -261,7 +261,7 @@ export default function RouteDetailsPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedVehicle(null)}
-                  className="rounded-[5px] border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-100"
+                  className="rounded-[10px] border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-100"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -269,7 +269,7 @@ export default function RouteDetailsPage() {
 
               <div className="p-6">
                 {success ? (
-                  <div className="rounded-[5px] border border-emerald-200 bg-emerald-50 p-5 text-center">
+                  <div className="rounded-[10px] border border-emerald-200 bg-emerald-50 p-5 text-center">
                     <CheckCircle2 className="mx-auto h-9 w-9 text-emerald-600" />
                     <h4 className="mt-2 text-base font-extrabold text-emerald-900">
                       Booking Submitted!
@@ -295,14 +295,14 @@ export default function RouteDetailsPage() {
                       ).waLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-[5px] bg-[#22C55E] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#16A34A]"
+                      className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-[10px] bg-[#22C55E] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#16A34A]"
                     >
                       <MessageCircle className="h-4 w-4" />
                       Send on WhatsApp
                     </a>
                     <Link
                       to={`/booking-status?ref=${success.bookingRef}`}
-                      className="mt-2.5 inline-block rounded-[5px] bg-[#0F2744] px-5 py-2 text-xs font-bold text-white"
+                      className="mt-2.5 inline-block rounded-[10px] bg-[#0F2744] px-5 py-2 text-xs font-bold text-white"
                     >
                       Track Booking Status →
                     </Link>
@@ -381,7 +381,7 @@ export default function RouteDetailsPage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] py-3 text-xs font-bold text-white shadow-md hover:brightness-110"
+                      className="w-full rounded-[10px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] py-3 text-xs font-bold text-white shadow-md hover:brightness-110"
                     >
                       {submitting
                         ? 'Confirming...'

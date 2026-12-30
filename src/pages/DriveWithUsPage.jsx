@@ -158,7 +158,7 @@ export default function DriveWithUsPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#09192D]/75 via-[#0F2744]/60 to-[#09192D]/70" />
 
         <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-block rounded-[5px] bg-[#C8962E] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-950">
+          <span className="inline-block rounded-[10px] bg-[#C8962E] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-950">
             Partner &amp; Chauffeur Onboarding
           </span>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white drop-shadow-sm sm:text-4xl">
@@ -178,7 +178,7 @@ export default function DriveWithUsPage() {
             {/* LEFT COLUMN */}
             <div className="min-w-0 space-y-6">
               {/* Main Card 1: Partner Benefits */}
-              <div className="rounded-[5px] border border-slate-200/80 border-l-4 border-l-[#1B4978] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
+              <div className="rounded-[10px] border border-slate-200/80 border-l-4 border-l-[#1B4978] bg-white p-6 shadow-[0_10px_32px_rgba(15,39,68,0.10)] sm:p-8">
                 <h2 className="text-2xl font-semibold text-[#0F2744]">
                   Why Fleet Owners &amp; Chauffeurs <span className="text-[#1B4978]">Prefer Us</span>
                 </h2>
@@ -190,9 +190,9 @@ export default function DriveWithUsPage() {
                     return (
                       <div
                         key={b.title}
-                        className="flex gap-4 rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] p-5 shadow-[0_4px_16px_rgba(15,39,68,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:bg-white hover:shadow-[0_10px_24px_rgba(15,39,68,0.12)]"
+                        className="flex gap-4 rounded-[10px] border border-slate-200/80 bg-[#F8FAFC] p-5 shadow-[0_4px_16px_rgba(15,39,68,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/40 hover:bg-white hover:shadow-[0_10px_24px_rgba(15,39,68,0.12)]"
                       >
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978]">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-[#EDF3FA] text-[#1B4978]">
                           <Icon className="h-5 w-5" />
                         </div>
                         <div>
@@ -206,7 +206,7 @@ export default function DriveWithUsPage() {
               </div>
 
               {/* Main Card 2: Onboarding Steps */}
-              <div className="rounded-[5px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_28px_rgba(15,39,68,0.08)] sm:p-8">
+              <div className="rounded-[10px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_28px_rgba(15,39,68,0.08)] sm:p-8">
                 <h2 className="text-xl font-semibold text-[#0F2744]">
                   4-Step Quick <span className="text-[#1B4978]">Onboarding</span>
                 </h2>
@@ -216,9 +216,9 @@ export default function DriveWithUsPage() {
                   {onboardingSteps.map((s) => (
                     <div
                       key={s.step}
-                      className="rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] p-4 shadow-[0_4px_14px_rgba(15,39,68,0.05)]"
+                      className="rounded-[10px] border border-slate-200/80 bg-[#F8FAFC] p-4 shadow-[0_4px_14px_rgba(15,39,68,0.05)]"
                     >
-                      <span className="inline-block rounded-[5px] bg-[#0F2744] px-2.5 py-1 text-[11px] font-bold text-[#C8962E]">
+                      <span className="inline-block rounded-[10px] bg-[#0F2744] px-2.5 py-1 text-[11px] font-bold text-[#C8962E]">
                         Step {s.step}
                       </span>
                       <h3 className="mt-3 text-sm font-semibold text-[#0F2744]">{s.title}</h3>
@@ -230,7 +230,7 @@ export default function DriveWithUsPage() {
 
               {/* Main Card 3: Eligible Vehicles & Requirements (Dynamic from /api/fleet) */}
               {fleet.length > 0 && (
-              <div className="rounded-[5px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_28px_rgba(15,39,68,0.08)] sm:p-8">
+              <div className="rounded-[10px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_28px_rgba(15,39,68,0.08)] sm:p-8">
                 <h2 className="text-xl font-semibold text-[#0F2744]">
                   Eligible <span className="text-[#1B4978]">Commercial Vehicles</span>
                 </h2>
@@ -240,7 +240,7 @@ export default function DriveWithUsPage() {
                   {fleet.map((v) => (
                     <li
                       key={v.id}
-                      className="flex items-center justify-between gap-3 rounded-[5px] border border-slate-200/70 bg-[#F8FAFC] px-3.5 py-2.5 text-xs font-semibold text-slate-700"
+                      className="flex items-center justify-between gap-3 rounded-[10px] border border-slate-200/70 bg-[#F8FAFC] px-3.5 py-2.5 text-xs font-semibold text-slate-700"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         {v.imageUrl ? (
@@ -268,7 +268,7 @@ export default function DriveWithUsPage() {
 
             {/* RIGHT STICKY APPLICATION FORM CARD */}
             <aside className="min-w-0 lg:sticky lg:top-20 lg:self-start">
-              <div className="rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_16px_42px_rgba(15,39,68,0.12)] sm:p-7">
+              <div className="rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_16px_42px_rgba(15,39,68,0.12)] sm:p-7">
                 <h2 className="text-xl font-semibold text-[#0F2744]">
                   Partner / Driver <span className="text-[#1B4978]">Application</span>
                 </h2>
@@ -278,7 +278,7 @@ export default function DriveWithUsPage() {
                 </p>
 
                 {submitted ? (
-                  <div className="mt-6 rounded-[5px] border border-emerald-200 bg-emerald-50 p-6 text-emerald-900">
+                  <div className="mt-6 rounded-[10px] border border-emerald-200 bg-emerald-50 p-6 text-emerald-900">
                     <CheckCircle2 className="h-8 w-8 text-emerald-600" />
                     <h3 className="mt-3 text-lg font-semibold">Application Received!</h3>
                     <p className="mt-1 text-xs leading-relaxed">
@@ -515,7 +515,7 @@ export default function DriveWithUsPage() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="flex w-full items-center justify-center gap-2 rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] py-3.5 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(15,39,68,0.28)] transition hover:brightness-110 active:scale-[0.99]"
+                      className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] py-3.5 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(15,39,68,0.28)] transition hover:brightness-110 active:scale-[0.99]"
                     >
                       {loading ? 'Submitting Application...' : 'Submit Partner Application'}
                       <ArrowRight className="h-3.5 w-3.5" />

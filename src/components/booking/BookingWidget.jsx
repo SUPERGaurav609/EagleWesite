@@ -303,7 +303,7 @@ export default function BookingWidget({
       <div
         id="booking-widget"
         className={`border-2 border-[#1B4978]/25 bg-white shadow-[0_12px_35px_rgba(15,39,68,0.12)] ${
-          isSidebar ? 'rounded-[5px] p-5' : 'rounded-2xl p-6 sm:p-8'
+          isSidebar ? 'rounded-[10px] p-5' : 'rounded-2xl p-6 sm:p-8'
         }`}
       >
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
@@ -440,7 +440,7 @@ export default function BookingWidget({
     return (
       <div
         id="booking-widget"
-        className="w-full min-w-0 overflow-hidden rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-5 shadow-[0_18px_45px_rgba(15,39,68,0.12)] sm:p-6"
+        className="w-full min-w-0 overflow-hidden rounded-[10px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-5 shadow-[0_18px_45px_rgba(15,39,68,0.12)] sm:p-6"
       >
         {/* Top 3 Main Tabs */}
         <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-slate-100/85 p-1.5">
