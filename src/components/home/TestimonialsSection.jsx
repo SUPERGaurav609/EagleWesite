@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { Star, Send, CheckCircle2, ArrowRight, PenSquare, X } from 'lucide-react';
 import { reviewService } from '../../services/reviewService';
@@ -123,11 +124,12 @@ export default function TestimonialsSection() {
       </div>
 
       {/* Review Modal */}
-      {showFormModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
-          onClick={() => setShowFormModal(false)}
-        >
+      {showFormModal &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[120] !m-0 flex items-center justify-center bg-[#0F2744]/65 p-4 backdrop-blur-[2px]"
+            onClick={() => setShowFormModal(false)}
+          >
           <div
             className="relative w-full max-w-md rounded-[10px] bg-white p-6 shadow-elevated"
             onClick={(e) => e.stopPropagation()}
@@ -221,8 +223,9 @@ export default function TestimonialsSection() {
               </form>
             )}
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </section>
   );
 }

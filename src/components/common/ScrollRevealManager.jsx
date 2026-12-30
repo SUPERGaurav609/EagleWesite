@@ -27,7 +27,8 @@ export default function ScrollRevealManager() {
         el.classList.contains('fixed') ||
         el.classList.contains('sticky') ||
         el.classList.contains('lg:sticky') ||
-        el.closest('.fixed')
+        el.closest('.fixed') ||
+        el.querySelector('.fixed')
       ) {
         return true;
       }
