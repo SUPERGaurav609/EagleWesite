@@ -37,7 +37,10 @@ export default function PackagesPage() {
   const [bookingPkg, setBookingPkg] = useState(null);
 
   useEffect(() => {
-    packageService.getPackages().then((r) => setPackages(r?.data || []));
+    packageService
+      .getPackages()
+      .then((r) => setPackages((r?.data || []).filter((p) => p.isActive !== false)))
+      .catch(() => setPackages([]));
     routeService.getDestinations().then((r) => setCities(r?.data || []));
     routeService.getRoutes().then((r) => setRoutes(r?.data || []));
     seoService.getSeoMetaByRoute('/packages').then((r) => setSeoMeta(r?.data || null));
@@ -192,22 +195,20 @@ export default function PackagesPage() {
                         </div>
 
                         <div className="mt-5 flex flex-wrap items-center gap-3">
-                          <button
-                            type="button"
-                            onClick={() => setDetailPkg(pkg)}
+                          <Link
+                            to={`/packages/${pkg.slug}`}
                             className="inline-flex items-center gap-1.5 rounded-[5px] border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#0F2744] shadow-sm transition hover:border-[#1B4978] hover:bg-slate-50"
                           >
                             <Eye className="h-3.5 w-3.5 text-[#1B4978]" />
                             View Details
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleOpenBookingModal(pkg)}
+                          </Link>
+                          <Link
+                            to={`/packages/${pkg.slug}#book-package`}
                             className="inline-flex items-center gap-1.5 rounded-[5px] bg-[#0F2744] px-5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#1B4978]"
                           >
                             <CalendarCheck className="h-3.5 w-3.5 text-[#C8962E]" />
                             Book Now
-                          </button>
+                          </Link>
                         </div>
                       </div>
                     </article>

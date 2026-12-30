@@ -1,3 +1,6 @@
+import axios from 'axios';
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
 const TOKEN_STORAGE_KEY = 'eagle_cabs_auth_token';
 
 export function getAuthToken() {
@@ -20,8 +23,58 @@ export function setAuthToken(token) {
   }
 }
 
+export const apiClient = axios.create({
+  baseURL: API_BASE_URL,
+  timeout: 15000,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+apiClient.interceptors.request.use(
+  (config) => {
+    const token = getAuthToken();
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(normalizeApiError(error))
+);
+
+apiClient.interceptors.response.use(
+  (response) => response.data,
+  (error) => Promise.reject(normalizeApiError(error))
+);
+
+export function normalizeApiError(error) {
+  if (error?.response) {
+    const { status, data } = error.response;
+    return {
+      success: false,
+      status,
+      message: data?.message || `Request failed with status ${status}`,
+      errors: data?.errors || null,
+    };
+  }
+  if (error?.request) {
+    return {
+      success: false,
+      status: 0,
+      message: 'Unable to reach backend server. Make sure backend is running on port 5000.',
+      errors: null,
+    };
+  }
+  return {
+    success: false,
+    status: 500,
+    message: error?.message || 'Unexpected error occurred.',
+    errors: null,
+  };
+}
+
 /**
- * LocalStorage helper for persistent local data until backend APIs are connected.
+ * LocalStorage helper for persistent local data until remaining backend APIs are connected.
  */
 export function readMockStore(key, fallbackData) {
   try {

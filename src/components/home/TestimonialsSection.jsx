@@ -58,21 +58,21 @@ export default function TestimonialsSection() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={() => {
                 setSubmittedMsg('');
                 setShowFormModal(true);
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0F2744] px-5 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(15,39,68,0.22)] transition hover:bg-[#1B4978]"
+              className="inline-flex h-10 items-center gap-2 rounded-[5px] bg-gradient-to-r from-[#0F2744] to-[#1B4978] px-5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(15,39,68,0.20)] transition hover:brightness-110"
             >
               <PenSquare className="h-3.5 w-3.5" />
               Share Your Experience
             </button>
             <Link
               to="/contact"
-              className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-800 bg-white px-5 py-2 text-xs font-semibold text-slate-900 transition hover:bg-slate-900 hover:text-white"
+              className="inline-flex h-10 w-fit items-center gap-2 rounded-[5px] border border-slate-800 bg-white px-5 text-xs font-semibold text-slate-900 shadow-sm transition hover:bg-slate-900 hover:text-white"
             >
               View All <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -112,8 +112,7 @@ export default function TestimonialsSection() {
                       {rev.customerName}
                     </p>
                     <p className="mt-0.5 text-xs font-semibold text-[#1B4978]">
-                      {rev.city ? `${rev.city} • ` : ''}
-                      {rev.serviceUsed}
+                      {[rev.city, rev.serviceUsed].filter(Boolean).join(' • ')}
                     </p>
                   </div>
                 </div>

@@ -1,11 +1,24 @@
-import { readMockStore, writeMockStore, mockSuccess } from './apiClient';
-import { MOCK_BOOKINGS } from '../data/mockData';
+import { apiClient, mockSuccess } from './apiClient';
 
-const STORE_KEY = 'bookings';
+const MY_REFS_KEY = 'ec_my_booking_refs';
 
-function generateBookingRef() {
-  const num = Math.floor(1000 + Math.random() * 9000);
-  return `EC-${new Date().getFullYear()}-${num}`;
+export function getSavedBookingRefs() {
+  try {
+    const raw = localStorage.getItem(MY_REFS_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveBookingRefLocally(ref) {
+  if (!ref) return;
+  try {
+    const existing = getSavedBookingRefs().filter((r) => r !== ref);
+    localStorage.setItem(MY_REFS_KEY, JSON.stringify([ref, ...existing].slice(0, 10)));
+  } catch {
+    // Ignore storage errors
+  }
 }
 
 export const bookingService = {
@@ -58,45 +71,30 @@ export const bookingService = {
   },
 
   async createBooking(payload) {
-    const bookings = readMockStore(STORE_KEY, MOCK_BOOKINGS);
-    const created = {
-      ...payload,
-      id: `bk-${Date.now()}`,
-      bookingRef: generateBookingRef(),
-      status: 'pending',
-      paymentStatus: payload.paymentStatus || 'unpaid',
-      createdAt: new Date().toISOString(),
-    };
-    bookings.unshift(created);
-    writeMockStore(STORE_KEY, bookings);
-    return mockSuccess(created, 'Booking created successfully');
+    const res = await apiClient.post('/bookings', payload);
+    if (res?.data?.bookingRef) {
+      saveBookingRefLocally(res.data.bookingRef);
+    }
+    return res;
   },
 
   async getBookings(filters = {}) {
-    let list = readMockStore(STORE_KEY, MOCK_BOOKINGS);
-    if (filters.status) {
-      list = list.filter((b) => b.status === filters.status);
-    }
-    if (filters.bookingRef) {
-      const q = filters.bookingRef.trim().toLowerCase();
-      list = list.filter((b) => b.bookingRef.toLowerCase().includes(q) || b.customerMobile.includes(q));
-    }
-    return mockSuccess(list);
+    const params = new URLSearchParams();
+    if (filters.status) params.set('status', filters.status);
+    if (filters.search) params.set('search', filters.search);
+    const query = params.toString() ? `?${params.toString()}` : '';
+    return apiClient.get(`/bookings${query}`);
   },
 
   async getBookingByRef(bookingRef) {
-    const list = readMockStore(STORE_KEY, MOCK_BOOKINGS);
-    const found = list.find((b) => b.bookingRef.toLowerCase() === bookingRef.toLowerCase());
-    if (!found) {
-      return Promise.reject({ success: false, status: 404, message: `Booking ${bookingRef} not found.` });
-    }
-    return mockSuccess(found);
+    return apiClient.get(`/bookings/track/${encodeURIComponent(bookingRef.trim().toUpperCase())}`);
   },
 
-  async updateBookingStatus(id, updates) {
-    const list = readMockStore(STORE_KEY, MOCK_BOOKINGS);
-    const updatedList = list.map((item) => (item.id === id ? { ...item, ...updates } : item));
-    writeMockStore(STORE_KEY, updatedList);
-    return mockSuccess(updatedList.find((item) => item.id === id), 'Booking updated');
+  async updateBookingStatus(id, payload) {
+    return apiClient.patch(`/bookings/${id}/status`, payload);
+  },
+
+  async deleteBooking(id) {
+    return apiClient.delete(`/bookings/${id}`);
   },
 };

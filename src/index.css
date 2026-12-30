@@ -66,3 +66,48 @@
 .animate-marquee-gallery {
   animation: marqueeReviews 32s linear infinite;
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth Bidirectional Scroll Reveal (Left & Right) */
+html,
+body {
+  overflow-x: clip;
+}
+
+.scroll-reveal-left,
+.scroll-reveal-right {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal-left {
+  transform: translate3d(-38px, 0, 0);
+}
+
+.scroll-reveal-right {
+  transform: translate3d(38px, 0, 0);
+}
+
+.scroll-reveal-visible {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-left,
+  .scroll-reveal-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

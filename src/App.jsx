@@ -9,6 +9,8 @@ import FleetDetailsPage from './pages/FleetDetailsPage';
 import PackagesPage from './pages/PackagesPage';
 import PackageDetailsPage from './pages/PackageDetailsPage';
 import RoutesPage from './pages/RoutesPage';
+import CityRoutesPage from './pages/CityRoutesPage';
+import RouteDetailsPage from './pages/RouteDetailsPage';
 import DriveWithUsPage from './pages/DriveWithUsPage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
@@ -18,12 +20,15 @@ import { TermsPage, PrivacyPage } from './pages/LegalPages';
 import AdminLoginPage from './pages/admin/AdminLoginPage';
 import AdminLayout from './components/admin/AdminLayout';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
-import AdminHomepageLogoPage from './pages/admin/AdminHomepageLogoPage';
-import { AdminBookingsPage, AdminPaymentsPage } from './pages/admin/AdminBookingsPaymentsPages';
-import { AdminVehiclesPage, AdminCategoriesPage, AdminPricingPage } from './pages/admin/AdminFleetPricingPages';
-import { AdminRoutesPage, AdminPackagesPage, AdminDestinationsPage, AdminGalleryPage } from './pages/admin/AdminCatalogPages';
-import { AdminEnquiriesPage, AdminReviewsPage, AdminBannersPage, AdminOffersPage } from './pages/admin/AdminEngagementPages';
-import { AdminSeoPage, AdminNotificationsPage, AdminProfilePage } from './pages/admin/AdminSystemPages';
+import { AdminBookingsPage } from './pages/admin/AdminBookingsPaymentsPages';
+import { AdminVehiclesPage } from './pages/admin/AdminFleetPricingPages';
+import { AdminPackagesPage, AdminGalleryPage } from './pages/admin/AdminCatalogPages';
+import { AdminEnquiriesPage, AdminReviewsPage, AdminBannersPage } from './pages/admin/AdminEngagementPages';
+import AdminFaqsPage from './pages/admin/AdminFaqsPage';
+import AdminDriversPage from './pages/admin/AdminDriversPage';
+import { AdminCitiesPage, AdminRoutesPage } from './pages/admin/AdminCitiesRoutesPage';
+import AdminLegalPages from './pages/admin/AdminLegalPages';
+import { AdminProfilePage } from './pages/admin/AdminSystemPages';
 
 export default function App() {
   return (
@@ -40,6 +45,8 @@ export default function App() {
             <Route path="/packages" element={<PackagesPage />} />
             <Route path="/packages/:slug" element={<PackageDetailsPage />} />
             <Route path="/routes" element={<RoutesPage />} />
+            <Route path="/city/:citySlug" element={<CityRoutesPage />} />
+            <Route path="/routes/:slug" element={<RouteDetailsPage />} />
             <Route path="/drive-with-us" element={<DriveWithUsPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/contact" element={<ContactPage />} />
@@ -52,22 +59,21 @@ export default function App() {
           <Route path="/admin/login" element={<AdminLoginPage />} />
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboardPage />} />
-            <Route path="bookings" element={<AdminBookingsPage />} />
-            <Route path="payments" element={<AdminPaymentsPage />} />
+            <Route path="bookings" element={<AdminBookingsPage mode="packages" />} />
+            <Route path="fleet-bookings" element={<AdminBookingsPage mode="fleet" />} />
+            <Route path="route-bookings" element={<AdminBookingsPage mode="routes" />} />
+            <Route path="trip-bookings" element={<AdminBookingsPage mode="trips" />} />
             <Route path="vehicles" element={<AdminVehiclesPage />} />
-            <Route path="categories" element={<AdminCategoriesPage />} />
-            <Route path="pricing" element={<AdminPricingPage />} />
-            <Route path="routes" element={<AdminRoutesPage />} />
             <Route path="packages" element={<AdminPackagesPage />} />
-            <Route path="destinations" element={<AdminDestinationsPage />} />
             <Route path="gallery" element={<AdminGalleryPage />} />
             <Route path="enquiries" element={<AdminEnquiriesPage />} />
             <Route path="reviews" element={<AdminReviewsPage />} />
-            <Route path="homepage" element={<AdminHomepageLogoPage />} />
             <Route path="banners" element={<AdminBannersPage />} />
-            <Route path="offers" element={<AdminOffersPage />} />
-            <Route path="seo" element={<AdminSeoPage />} />
-            <Route path="notifications" element={<AdminNotificationsPage />} />
+            <Route path="faqs" element={<AdminFaqsPage />} />
+            <Route path="legal" element={<AdminLegalPages />} />
+            <Route path="cities" element={<AdminCitiesPage />} />
+            <Route path="routes" element={<AdminRoutesPage />} />
+            <Route path="drivers" element={<AdminDriversPage />} />
             <Route path="profile" element={<AdminProfilePage />} />
           </Route>
 

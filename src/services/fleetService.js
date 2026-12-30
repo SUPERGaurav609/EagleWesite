@@ -1,45 +1,29 @@
-import { readMockStore, writeMockStore, mockSuccess } from './apiClient';
-import { MOCK_FLEET, MOCK_VEHICLE_CATEGORIES } from '../data/mockData';
+import { apiClient, readMockStore, writeMockStore, mockSuccess } from './apiClient';
+import { MOCK_VEHICLE_CATEGORIES } from '../data/mockData';
 
-const FLEET_KEY = 'fleet';
 const CAT_KEY = 'vehicle_categories';
 
 export const fleetService = {
   async getFleet(category = '') {
-    const list = readMockStore(FLEET_KEY, MOCK_FLEET);
-    const filtered = category && category !== 'ALL' ? list.filter((f) => f.category === category) : list;
-    return mockSuccess(filtered);
+    const query =
+      category && category !== 'ALL' ? `?category=${encodeURIComponent(category)}` : '';
+    return apiClient.get(`/fleet${query}`);
   },
 
   async getFleetBySlug(slug) {
-    const list = readMockStore(FLEET_KEY, MOCK_FLEET);
-    const item = list.find((f) => f.slug === slug || f.id === slug);
-    if (!item) return Promise.reject({ success: false, status: 404, message: 'Vehicle not found' });
-    return mockSuccess(item);
+    return apiClient.get(`/fleet/${encodeURIComponent(slug)}`);
   },
 
   async saveVehicle(vehicle) {
-    const list = readMockStore(FLEET_KEY, MOCK_FLEET);
-    if (vehicle.id) {
-      const next = list.map((item) => (item.id === vehicle.id ? { ...item, ...vehicle } : item));
-      writeMockStore(FLEET_KEY, next);
-      return mockSuccess(vehicle, 'Vehicle updated');
+    if (vehicle?.id) {
+      const { id, ...payload } = vehicle;
+      return apiClient.put(`/fleet/${id}`, payload);
     }
-    const created = {
-      ...vehicle,
-      id: `flt-${Date.now()}`,
-      slug: vehicle.slug || vehicle.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      isActive: vehicle.isActive ?? true,
-    };
-    list.unshift(created);
-    writeMockStore(FLEET_KEY, list);
-    return mockSuccess(created, 'Vehicle created');
+    return apiClient.post('/fleet', vehicle);
   },
 
   async deleteVehicle(id) {
-    const list = readMockStore(FLEET_KEY, MOCK_FLEET).filter((item) => item.id !== id);
-    writeMockStore(FLEET_KEY, list);
-    return mockSuccess({ id }, 'Vehicle deleted');
+    return apiClient.delete(`/fleet/${id}`);
   },
 
   async getCategories() {

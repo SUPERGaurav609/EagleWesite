@@ -1,37 +1,39 @@
-import { setAuthToken, getAuthToken, mockSuccess } from './apiClient';
+import { apiClient, setAuthToken, getAuthToken } from './apiClient';
 
-const ADMIN_USER_KEY = 'ec_mock_admin_user';
+const ADMIN_USER_KEY = 'ec_admin_user';
 
-const DEFAULT_ADMIN = {
-  id: 'adm-1',
-  name: 'Rajesh Kumar',
-  email: 'admin@eaglecabs.in',
+const EMPTY_ADMIN = {
+  id: '',
+  name: '',
+  email: '',
   role: 'Super Admin',
-  phone: '+91 98765 43210',
+  phone: '',
+  address: '',
+  photo: '',
 };
 
 export const authService = {
   async login({ email, password }) {
-    if (!email || !password) {
-      return Promise.reject({ success: false, status: 400, message: 'Email and password are required.' });
+    const res = await apiClient.post('/auth/login', { email, password });
+    if (res?.data?.token) {
+      setAuthToken(res.data.token);
     }
-    if (email === 'admin@eaglecabs.in' && password === 'Eagle@2026') {
-      const token = 'mock_jwt_eagle_cabs_admin_token';
-      setAuthToken(token);
-      localStorage.setItem(ADMIN_USER_KEY, JSON.stringify(DEFAULT_ADMIN));
-      return mockSuccess({ token, user: DEFAULT_ADMIN }, 'Logged in successfully');
+    if (res?.data?.user) {
+      localStorage.setItem(ADMIN_USER_KEY, JSON.stringify(res.data.user));
     }
-    return Promise.reject({
-      success: false,
-      status: 401,
-      message: 'Invalid credentials. Try admin@eaglecabs.in / Eagle@2026',
-    });
+    return res;
   },
 
   async logout() {
-    setAuthToken('');
-    localStorage.removeItem(ADMIN_USER_KEY);
-    return mockSuccess(null, 'Logged out');
+    try {
+      await apiClient.post('/auth/logout');
+    } catch {
+      // Proceed with client logout even if server is unreachable
+    } finally {
+      setAuthToken('');
+      localStorage.removeItem(ADMIN_USER_KEY);
+    }
+    return { success: true, data: null, message: 'Logged out' };
   },
 
   isAuthenticated() {
@@ -41,26 +43,43 @@ export const authService = {
   getCurrentUser() {
     try {
       const raw = localStorage.getItem(ADMIN_USER_KEY);
-      return raw ? JSON.parse(raw) : DEFAULT_ADMIN;
+      return raw ? { ...EMPTY_ADMIN, ...JSON.parse(raw) } : EMPTY_ADMIN;
     } catch {
-      return DEFAULT_ADMIN;
+      return EMPTY_ADMIN;
     }
+  },
+
+  async getProfile() {
+    const res = await apiClient.get('/auth/profile');
+    if (res?.data) {
+      localStorage.setItem(ADMIN_USER_KEY, JSON.stringify(res.data));
+    }
+    return res;
   },
 
   async updateProfile(profile) {
-    const updated = { ...this.getCurrentUser(), ...profile };
-    localStorage.setItem(ADMIN_USER_KEY, JSON.stringify(updated));
-    return mockSuccess(updated, 'Profile updated');
+    const res = await apiClient.put('/auth/profile', {
+      name: profile.name,
+      email: profile.email,
+      phone: profile.phone,
+      address: profile.address,
+      photo: profile.photo,
+    });
+    if (res?.data) {
+      localStorage.setItem(ADMIN_USER_KEY, JSON.stringify(res.data));
+    }
+    return res;
+  },
+
+  async changeProfilePhoto(photo) {
+    const res = await apiClient.patch('/auth/profile/photo', { photo });
+    if (res?.data) {
+      localStorage.setItem(ADMIN_USER_KEY, JSON.stringify(res.data));
+    }
+    return res;
   },
 
   async changePassword({ currentPassword, newPassword }) {
-    if (!currentPassword || !newPassword || newPassword.length < 6) {
-      return Promise.reject({
-        success: false,
-        status: 400,
-        message: 'New password must be at least 6 characters.',
-      });
-    }
-    return mockSuccess(null, 'Password changed successfully');
+    return apiClient.post('/auth/change-password', { currentPassword, newPassword });
   },
 };

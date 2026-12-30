@@ -28,6 +28,7 @@ import { paymentAdapter } from '../../services/paymentAdapter';
 import { buildBookingWhatsAppPayload, buildBookingEmailPayload } from '../../services/notificationHooks';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { trackAnalyticsEvent } from '../../utils/seoUtils';
+import BookingSuccessModal from './BookingSuccessModal';
 
 const SIDEBAR_TABS = [
   { id: 'outstation', label: 'Outstation', icon: Globe },
@@ -212,8 +213,13 @@ export default function BookingWidget({
 
     setSubmitting(true);
     try {
+      const selectedPkg =
+        form.serviceType === 'packages' && form.packageId
+          ? packages.find((p) => (p.id || p._id) === form.packageId)
+          : null;
       const res = await bookingService.createBooking({
         ...form,
+        packageTitle: selectedPkg?.title || '',
         estimatedFare: estimate?.estimatedFare || 0,
         discountAmount,
         payableAmount: finalPayable,
@@ -314,14 +320,8 @@ export default function BookingWidget({
               </h3>
             </div>
           </div>
-          <span
-            className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wide ${
-              confirmedBooking.paymentStatus === 'paid'
-                ? 'bg-emerald-100 text-emerald-800'
-                : 'bg-amber-100 text-amber-800'
-            }`}
-          >
-            {confirmedBooking.paymentStatus}
+          <span className="rounded-full bg-amber-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-amber-800">
+            {confirmedBooking.status || 'pending'}
           </span>
         </div>
 
@@ -363,53 +363,25 @@ export default function BookingWidget({
           </div>
         </div>
 
-        {confirmedBooking.paymentStatus !== 'paid' ? (
-          <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
-            <h4 className="font-display text-sm font-bold text-[#0F2744]">
-              Complete Payment
-            </h4>
-            <p className="mt-0.5 text-[11px] text-slate-500">
-              Test Razorpay/Stripe checkout or confirm on WhatsApp.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <button
-                type="button"
-                disabled={paymentProcessing}
-                onClick={() => handleSimulatedPayment('razorpay')}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#0F2744] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#1B4978]"
-              >
-                <CreditCard className="h-3.5 w-3.5" />
-                {paymentProcessing ? 'Processing...' : 'Razorpay (Test)'}
-              </button>
-              <button
-                type="button"
-                disabled={paymentProcessing}
-                onClick={() => handleSimulatedPayment('stripe')}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50"
-              >
-                <CreditCard className="h-3.5 w-3.5" />
-                Stripe (Test)
-              </button>
-              <a
-                href={waPayload.waLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#22C55E] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#16A34A]"
-              >
-                <MessageCircle className="h-3.5 w-3.5" />
-                Send on WhatsApp
-              </a>
-            </div>
+        <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
+          <h4 className="font-display text-sm font-bold text-[#0F2744]">
+            Booking Status: {(confirmedBooking.status || 'pending').toUpperCase()}
+          </h4>
+          <p className="mt-0.5 text-[11px] text-slate-500">
+            Save your Booking ID <strong className="text-[#0F2744]">{confirmedBooking.bookingRef}</strong> to track live status or share on WhatsApp.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <a
+              href={waPayload.waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#22C55E] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#16A34A]"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              Send on WhatsApp
+            </a>
           </div>
-        ) : (
-          <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900">
-            <strong>Payment Verified!</strong> ID:{' '}
-            <code className="rounded bg-white px-1.5 py-0.5 text-[11px]">
-              {paymentReceipt?.paymentId || confirmedBooking.paymentRef}
-            </code>{' '}
-            via <span className="uppercase">{confirmedBooking.paymentProvider}</span>.
-          </div>
-        )}
+        </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
           <button
@@ -431,6 +403,19 @@ export default function BookingWidget({
             Track Status →
           </a>
         </div>
+
+        <BookingSuccessModal
+          booking={confirmedBooking}
+          onClose={() => setConfirmedBooking(null)}
+          onBookAnother={() => {
+            setConfirmedBooking(null);
+            setPaymentReceipt(null);
+            setForm({
+              ...INITIAL_FORM,
+              serviceType: isSidebar ? 'local_taxi' : 'outstation',
+            });
+          }}
+        />
       </div>
     );
   }

@@ -1,4 +1,4 @@
-import { readMockStore, writeMockStore, mockSuccess } from './apiClient';
+import { apiClient, readMockStore, writeMockStore, mockSuccess } from './apiClient';
 import {
   MOCK_TRANSACTIONS,
   MOCK_BANNERS,
@@ -43,26 +43,19 @@ export const adminService = {
     return mockSuccess(created);
   },
 
-  async getBanners() {
-    return mockSuccess(readMockStore('banners', MOCK_BANNERS));
+  async getBanners(params = {}) {
+    return apiClient.get('/banners', { params });
   },
 
   async saveBanner(banner) {
-    const list = readMockStore('banners', MOCK_BANNERS);
     if (banner.id) {
-      const next = list.map((b) => (b.id === banner.id ? { ...b, ...banner } : b));
-      writeMockStore('banners', next);
-      return mockSuccess(banner);
+      return apiClient.put(`/banners/${banner.id}`, banner);
     }
-    const created = { ...banner, id: `ban-${Date.now()}` };
-    list.unshift(created);
-    writeMockStore('banners', list);
-    return mockSuccess(created);
+    return apiClient.post('/banners', banner);
   },
 
   async deleteBanner(id) {
-    writeMockStore('banners', readMockStore('banners', MOCK_BANNERS).filter((b) => b.id !== id));
-    return mockSuccess({ id });
+    return apiClient.delete(`/banners/${id}`);
   },
 
   async getOffers() {

@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   TrendingUp,
-  ChevronDown,
-  ChevronUp,
   MapPin,
   ShieldCheck,
   Clock,
@@ -24,7 +22,6 @@ export default function AboutPage() {
   const [seoMeta, setSeoMeta] = useState(null);
   const [cities, setCities] = useState([]);
   const [routes, setRoutes] = useState([]);
-  const [showAllCities, setShowAllCities] = useState(false);
   const [bannerSlide, setBannerSlide] = useState(0);
 
   const aboutBanners = [
@@ -41,11 +38,9 @@ export default function AboutPage() {
 
   useEffect(() => {
     seoService.getSeoMetaByRoute('/about').then((r) => setSeoMeta(r?.data || null));
-    routeService.getDestinations().then((r) => setCities(r?.data || []));
-    routeService.getRoutes().then((r) => setRoutes(r?.data || []));
+    routeService.getDestinations(true).then((r) => setCities(r?.data || []));
+    routeService.getRoutes({ active: true, popular: true }).then((r) => setRoutes(r?.data || []));
   }, []);
-
-  const visibleCities = showAllCities ? cities : cities.slice(0, 10);
 
   const achievements = [
     { value: '8+', label: 'Years Experience' },
@@ -202,44 +197,50 @@ export default function AboutPage() {
               </div>
 
               {/* Taxi Rental Services in Most Popular Cities */}
-              <div className="rounded-[5px] border border-slate-200/80 bg-white p-6 shadow-[0_4px_18px_rgba(15,39,68,0.08)] sm:p-8">
-                <h2 className="font-display text-2xl font-extrabold text-[#0F2744]">
-                  Taxi Rental Services in{' '}
-                  <span className="text-[#1B4978]">Most Popular Cities</span>
-                </h2>
-                <span className="mt-2.5 block h-1 w-12 rounded-full bg-[#C8962E]" />
+              <div className="rounded-[5px] border border-slate-200/80 border-t-4 border-t-[#0F2744] bg-white p-6 shadow-[0_6px_22px_rgba(15,39,68,0.08)] sm:p-8">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <h2 className="font-display text-2xl font-extrabold text-[#0F2744]">
+                      Taxi Rental Services in{' '}
+                      <span className="text-[#1B4978]">Most Popular Cities</span>
+                    </h2>
+                    <span className="mt-2.5 block h-1 w-12 rounded-full bg-[#C8962E]" />
+                    <p className="mt-2 text-xs text-slate-500 sm:text-sm">
+                      Select a city to view all available outstation cab routes and fixed fares.
+                    </p>
+                  </div>
+                  {cities.length > 0 && (
+                    <span className="inline-flex w-fit items-center gap-1.5 rounded-[5px] border border-[#1B4978]/20 bg-[#EDF3FA] px-3 py-1 text-xs font-bold text-[#1B4978]">
+                      <MapPin className="h-3.5 w-3.5" />
+                      {cities.length} Cities
+                    </span>
+                  )}
+                </div>
 
-                <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-                  {visibleCities.map((c) => (
+                <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+                  {cities.map((c) => (
                     <Link
-                      key={c.id}
-                      to="/routes"
-                      className="rounded-[5px] border border-slate-200/80 bg-white px-3 py-3 text-center text-xs font-semibold text-[#0F2744] shadow-[0_4px_14px_rgba(15,39,68,0.07)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/50 hover:text-[#1B4978] hover:shadow-[0_10px_22px_rgba(15,39,68,0.13)]"
+                      key={c.id || c._id}
+                      to={`/city/${c.slug || (c.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                      className="group flex items-center justify-between gap-2.5 rounded-[5px] border border-slate-200/80 bg-[#F8FAFC] px-3.5 py-3 shadow-[0_2px_8px_rgba(15,39,68,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/50 hover:bg-white hover:shadow-[0_8px_20px_rgba(15,39,68,0.10)]"
                     >
-                      {c.name}
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[5px] bg-[#EDF3FA] text-[#1B4978] transition group-hover:bg-[#0F2744] group-hover:text-white">
+                          <MapPin className="h-4 w-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-bold text-[#0F2744] group-hover:text-[#1B4978]">
+                            {c.name}
+                          </p>
+                          <p className="truncate text-[11px] font-medium text-slate-500">
+                            {c.state || 'Outstation Cab Hub'}
+                          </p>
+                        </div>
+                      </div>
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#1B4978]" />
                     </Link>
                   ))}
                 </div>
-
-                {cities.length > 10 && (
-                  <div className="mt-6 text-center">
-                    <button
-                      type="button"
-                      onClick={() => setShowAllCities((prev) => !prev)}
-                      className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#1B4978] bg-white px-5 py-2 text-xs font-bold text-[#1B4978] shadow-[0_3px_10px_rgba(15,39,68,0.08)] transition hover:bg-[#1B4978] hover:text-white"
-                    >
-                      {showAllCities ? (
-                        <>
-                          View Less <ChevronUp className="h-3.5 w-3.5" />
-                        </>
-                      ) : (
-                        <>
-                          View More <ChevronDown className="h-3.5 w-3.5" />
-                        </>
-                      )}
-                    </button>
-                  </div>
-                )}
               </div>
             </div>
 
@@ -392,7 +393,7 @@ export default function AboutPage() {
             {routes.map((rt) => (
               <Link
                 key={rt.id}
-                to="/routes"
+                to={`/routes/${rt.slug || `${rt.origin}-to-${rt.destination}-cab`.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                 className="group flex items-center justify-between gap-3 rounded-[5px] border border-slate-200/80 bg-white px-4 py-3.5 shadow-[0_4px_18px_rgba(15,39,68,0.08)] transition duration-200 hover:-translate-y-0.5 hover:border-[#1B4978]/50 hover:shadow-[0_12px_28px_rgba(15,39,68,0.15)]"
               >
                 <div className="flex min-w-0 items-center gap-3">

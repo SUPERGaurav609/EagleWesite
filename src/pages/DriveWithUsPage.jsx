@@ -13,9 +13,11 @@ import {
   ArrowRight,
   Award,
   RotateCcw,
+  Upload,
 } from 'lucide-react';
 import SeoHead from '../components/seo/SeoHead';
-import { enquiryService } from '../services/enquiryService';
+import { driverService } from '../services/driverService';
+import { fleetService } from '../services/fleetService';
 import { seoService } from '../services/seoService';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 
@@ -31,10 +33,14 @@ export default function DriveWithUsPage() {
     licenseNumber: '',
     experienceYears: 3,
     message: '',
+    driverImage: '',
+    vehicleImage: '',
   });
+  const [formError, setFormError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [bannerSlide, setBannerSlide] = useState(0);
+  const [fleet, setFleet] = useState([]);
 
   const heroBanners = [
     siteSettings.heroBannerUrl || '/image.png',
@@ -50,18 +56,41 @@ export default function DriveWithUsPage() {
 
   useEffect(() => {
     seoService.getSeoMetaByRoute('/drive-with-us').then((r) => setSeoMeta(r?.data || null));
+    fleetService
+      .getFleet()
+      .then((r) => setFleet((r?.data || []).filter((v) => v.isActive !== false)))
+      .catch(() => setFleet([]));
   }, []);
+
+  const handlePhotoUpload = (field, file) => {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setFormError('Photo size must be smaller than 5MB.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setForm((p) => ({ ...p, [field]: reader.result }));
+        setFormError('');
+      }
+    };
+    reader.readAsDataURL(file);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setFormError('');
+    if (!form.driverImage || !form.vehicleImage) {
+      setFormError('Please upload both Driver Photo and Vehicle Photo (mandatory).');
+      return;
+    }
     setLoading(true);
     try {
-      await enquiryService.createEnquiry({
-        ...form,
-        type: 'driver',
-        subject: 'Driver / Fleet Partner Application',
-      });
+      await driverService.submitApplication(form);
       setSubmitted(true);
+    } catch (err) {
+      setFormError(err?.message || 'Failed to submit application. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -199,7 +228,8 @@ export default function DriveWithUsPage() {
                 </div>
               </div>
 
-              {/* Main Card 3: Eligible Vehicles & Requirements */}
+              {/* Main Card 3: Eligible Vehicles & Requirements (Dynamic from /api/fleet) */}
+              {fleet.length > 0 && (
               <div className="rounded-[5px] border border-slate-200/80 bg-white p-6 shadow-[0_8px_28px_rgba(15,39,68,0.08)] sm:p-8">
                 <h2 className="text-xl font-semibold text-[#0F2744]">
                   Eligible <span className="text-[#1B4978]">Commercial Vehicles</span>
@@ -207,17 +237,33 @@ export default function DriveWithUsPage() {
                 <span className="mt-2 block h-1 w-12 rounded-full bg-[#C8962E]" />
 
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {eligibleVehicles.map((item) => (
+                  {fleet.map((v) => (
                     <li
-                      key={item}
-                      className="flex items-center gap-2.5 rounded-[5px] border border-slate-200/70 bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-slate-700"
+                      key={v.id}
+                      className="flex items-center justify-between gap-3 rounded-[5px] border border-slate-200/70 bg-[#F8FAFC] px-3.5 py-2.5 text-xs font-semibold text-slate-700"
                     >
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1B4978]" />
-                      <span>{item}</span>
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        {v.imageUrl ? (
+                          <img
+                            src={v.imageUrl}
+                            alt={v.title || v.name}
+                            className="h-9 w-12 shrink-0 rounded bg-white object-contain border border-slate-200"
+                          />
+                        ) : (
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1B4978]" />
+                        )}
+                        <span className="truncate font-bold text-[#0F2744]">
+                          {v.title || v.name}
+                        </span>
+                      </div>
+                      <span className="shrink-0 rounded bg-[#0F2744] px-2 py-0.5 text-[9px] font-bold uppercase text-[#C8962E]">
+                        {v.type || v.category || 'Cab'}
+                      </span>
                     </li>
                   ))}
                 </ul>
               </div>
+              )}
             </div>
 
             {/* RIGHT STICKY APPLICATION FORM CARD */}
@@ -252,6 +298,8 @@ export default function DriveWithUsPage() {
                           licenseNumber: '',
                           experienceYears: 3,
                           message: '',
+                          driverImage: '',
+                          vehicleImage: '',
                         });
                       }}
                       className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 hover:underline"
@@ -398,6 +446,71 @@ export default function DriveWithUsPage() {
                         required
                       />
                     </div>
+
+                    {/* Mandatory Photo Uploads: Driver Photo & Vehicle Photo */}
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          Driver Photo *
+                        </label>
+                        <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#1B4978]/35 bg-[#EDF3FA]/60 p-2.5 text-center transition hover:border-[#0F2744] hover:bg-[#EDF3FA]">
+                          {form.driverImage ? (
+                            <img
+                              src={form.driverImage}
+                              alt="Driver preview"
+                              className="h-20 w-full rounded-lg bg-white object-contain"
+                            />
+                          ) : (
+                            <div className="py-2">
+                              <Upload className="mx-auto h-4 w-4 text-[#1B4978]" />
+                              <span className="mt-1 block text-[11px] font-semibold text-[#0F2744]">
+                                Upload Driver Photo
+                              </span>
+                            </div>
+                          )}
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            className="hidden"
+                            onChange={(e) => handlePhotoUpload('driverImage', e.target.files?.[0])}
+                          />
+                        </label>
+                      </div>
+
+                      <div>
+                        <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          Vehicle Photo *
+                        </label>
+                        <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#1B4978]/35 bg-[#EDF3FA]/60 p-2.5 text-center transition hover:border-[#0F2744] hover:bg-[#EDF3FA]">
+                          {form.vehicleImage ? (
+                            <img
+                              src={form.vehicleImage}
+                              alt="Vehicle preview"
+                              className="h-20 w-full rounded-lg bg-white object-contain"
+                            />
+                          ) : (
+                            <div className="py-2">
+                              <Upload className="mx-auto h-4 w-4 text-[#1B4978]" />
+                              <span className="mt-1 block text-[11px] font-semibold text-[#0F2744]">
+                                Upload Vehicle Photo
+                              </span>
+                            </div>
+                          )}
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            className="hidden"
+                            onChange={(e) => handlePhotoUpload('vehicleImage', e.target.files?.[0])}
+                          />
+                        </label>
+                      </div>
+                    </div>
+
+                    {formError && (
+                      <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+                        {formError}
+                      </div>
+                    )}
 
                     <button
                       type="submit"

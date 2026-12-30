@@ -1,71 +1,51 @@
-import { readMockStore, writeMockStore, mockSuccess } from './apiClient';
-import { MOCK_ROUTES, MOCK_POPULAR_CITIES } from '../data/mockData';
-
-const ROUTES_KEY = 'routes';
-const CITIES_KEY = 'destinations';
+import { apiClient } from './apiClient';
 
 export const routeService = {
-  async getRoutes() {
-    return mockSuccess(readMockStore(ROUTES_KEY, MOCK_ROUTES));
+  // ===== ROUTES =====
+  async getRoutes(params = {}) {
+    const qs = new URLSearchParams();
+    if (params.citySlug) qs.set('citySlug', params.citySlug);
+    if (params.popular) qs.set('popular', 'true');
+    if (params.active) qs.set('active', 'true');
+    const query = qs.toString() ? `?${qs.toString()}` : '';
+    return apiClient.get(`/routes${query}`);
+  },
+
+  async getRouteBySlug(slug) {
+    return apiClient.get(`/routes/${encodeURIComponent(slug)}`);
   },
 
   async saveRoute(route) {
-    const list = readMockStore(ROUTES_KEY, MOCK_ROUTES);
-    if (route.id) {
-      const next = list.map((r) => (r.id === route.id ? { ...r, ...route } : r));
-      writeMockStore(ROUTES_KEY, next);
-      return mockSuccess(route);
+    if (route?.id) {
+      const { id, ...payload } = route;
+      return apiClient.put(`/routes/${id}`, payload);
     }
-    const created = {
-      ...route,
-      id: `rte-${Date.now()}`,
-      slug: route.slug || `${route.origin}-to-${route.destination}-cab`.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-    };
-    list.unshift(created);
-    writeMockStore(ROUTES_KEY, list);
-    return mockSuccess(created);
+    return apiClient.post('/routes', route);
   },
 
   async deleteRoute(id) {
-    const list = readMockStore(ROUTES_KEY, MOCK_ROUTES).filter((r) => r.id !== id);
-    writeMockStore(ROUTES_KEY, list);
-    return mockSuccess({ id });
+    return apiClient.delete(`/routes/${id}`);
   },
 
-  async getDestinations() {
-    let list = readMockStore(CITIES_KEY, MOCK_POPULAR_CITIES);
-    try {
-      if (!localStorage.getItem('ec_mock_destinations_v2')) {
-        const existingIds = new Set(list.map((c) => c.id));
-        const missing = MOCK_POPULAR_CITIES.filter((c) => !existingIds.has(c.id));
-        if (missing.length > 0) {
-          list = [...list, ...missing];
-          writeMockStore(CITIES_KEY, list);
-        }
-        localStorage.setItem('ec_mock_destinations_v2', '1');
-      }
-    } catch {
-      // Ignore storage errors
-    }
-    return mockSuccess(list);
+  // ===== CITIES (Destinations) =====
+  async getDestinations(activeOnly = false) {
+    const query = activeOnly ? '?active=true' : '';
+    return apiClient.get(`/cities${query}`);
   },
 
-  async saveDestination(dest) {
-    const list = readMockStore(CITIES_KEY, MOCK_POPULAR_CITIES);
-    if (dest.id) {
-      const next = list.map((d) => (d.id === dest.id ? { ...d, ...dest } : d));
-      writeMockStore(CITIES_KEY, next);
-      return mockSuccess(dest);
+  async getCityBySlug(slug) {
+    return apiClient.get(`/cities/${encodeURIComponent(slug)}`);
+  },
+
+  async saveDestination(city) {
+    if (city?.id) {
+      const { id, ...payload } = city;
+      return apiClient.put(`/cities/${id}`, payload);
     }
-    const created = { ...dest, id: `city-${Date.now()}` };
-    list.unshift(created);
-    writeMockStore(CITIES_KEY, list);
-    return mockSuccess(created);
+    return apiClient.post('/cities', city);
   },
 
   async deleteDestination(id) {
-    const list = readMockStore(CITIES_KEY, MOCK_POPULAR_CITIES).filter((d) => d.id !== id);
-    writeMockStore(CITIES_KEY, list);
-    return mockSuccess({ id });
+    return apiClient.delete(`/cities/${id}`);
   },
 };
